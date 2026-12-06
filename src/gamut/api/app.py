@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from gamut.api.experiments import router as experiments_router
 from gamut.api.mutations import router as mutations_router
 
 
@@ -19,8 +20,9 @@ def _error_payload(
 
 def create_app() -> FastAPI:
     """Create and configure the GAMuT FastAPI application."""
-    application = FastAPI(title="GAMuT API", version="0.2.0")
+    application = FastAPI(title="GAMuT API", version="0.3.0")
     application.include_router(mutations_router)
+    application.include_router(experiments_router)
 
     @application.exception_handler(HTTPException)
     async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONResponse:
