@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/vuln_permissions.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "runtime_ms": 304,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "vuln_permissions",
+  "input_shape": "file",
+  "input_sha256": "83168441ce2723b6d09f3a0010a4eb26d9c0f04a613d231170beeca512145c8a",
+  "network": "none"
+}

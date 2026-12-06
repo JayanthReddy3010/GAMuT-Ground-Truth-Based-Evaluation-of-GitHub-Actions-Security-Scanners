@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/vuln_privileged_trigger.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "runtime_ms": 263,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "vuln_privileged_trigger",
+  "input_shape": "file",
+  "input_sha256": "a19a948835ecb692c4d2773aa76e55308d68bbba8a8432d2063599ce4a0467b2",
+  "network": "none"
+}

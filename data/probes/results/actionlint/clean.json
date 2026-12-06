@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/clean.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "runtime_ms": 298,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "clean",
+  "input_shape": "file",
+  "input_sha256": "d85095c45950ffcff5bec7d6bb7c7dda5427726c935e83628632651b1a30b771",
+  "network": "none"
+}

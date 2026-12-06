@@ -1,0 +1,11 @@
+scanner: octoscan
+version: "0.1.7"
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: expression-injection
+    class: injection
+    evidence: "probe:vuln_injection"
+  - rule_id: dangerous-checkout
+    class: privileged_triggers
+    evidence: "probe:vuln_privileged_trigger"

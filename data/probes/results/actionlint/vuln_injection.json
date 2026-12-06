@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/vuln_injection.yml"
+  ],
+  "exit_code": 1,
+  "stdout": "[{\"message\":\"\\\"github.event.pull_request.title\\\" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details\",\"filepath\":\"vuln_injection.yml\",\"line\":13,\"column\":33,\"kind\":\"expression\",\"snippet\":\"        run: echo \\\"Title is ${{ github.event.pull_request.title }}\\\"\\n                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\",\"end_column\":63}]\n",
+  "stderr": "",
+  "runtime_ms": 314,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "vuln_injection",
+  "input_shape": "file",
+  "input_sha256": "491636acca06f5d662a9a7e4535168307a4b48b4ddad9eec1dacbe447dcf9024",
+  "network": "none"
+}

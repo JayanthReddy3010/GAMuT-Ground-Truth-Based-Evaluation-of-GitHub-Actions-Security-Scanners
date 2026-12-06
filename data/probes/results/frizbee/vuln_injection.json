@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_zolgifra:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/.github/workflows"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Processed: workflows/vuln_injection.yml\n",
+  "runtime_ms": 309,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "vuln_injection",
+  "input_shape": "repo",
+  "input_sha256": "491636acca06f5d662a9a7e4535168307a4b48b4ddad9eec1dacbe447dcf9024",
+  "network": "none"
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--format",
+    "json",
+    "/work/empty.yml"
+  ],
+  "exit_code": 3,
+  "stdout": "",
+  "stderr": " INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n WARN collect_inputs: zizmor::registry::input: failed to validate file:///work/empty.yml as workflow: input does not match expected validation schema\nfatal: no audit was performed\nerror: no inputs collected\n |\n = help: collection yielded no auditable inputs\n = help: at least one valid, auditable input must be given\n\nCaused by:\n    no inputs collected\n",
+  "runtime_ms": 305,
+  "timed_out": false,
+  "scanner": "zizmor",
+  "probe_id": "empty",
+  "input_shape": "file",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "network": "none"
+}

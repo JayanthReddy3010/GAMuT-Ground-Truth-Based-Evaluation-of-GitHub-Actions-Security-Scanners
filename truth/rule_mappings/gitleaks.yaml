@@ -1,0 +1,9 @@
+scanner: gitleaks
+version: "8.30.1"
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: github-pat
+    class: secrets_exposure
+    probe_confirmed: true
+    evidence: "probe:vuln_secrets (synthetic [SYNTHETIC_GITHUB_TOKEN] detected with --redact)"

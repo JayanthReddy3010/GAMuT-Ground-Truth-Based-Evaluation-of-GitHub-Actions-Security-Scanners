@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_yz8r9_2e:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/.github/workflows"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Processed: workflows/malformed.yml\n",
+  "runtime_ms": 305,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "malformed",
+  "input_shape": "repo",
+  "input_sha256": "a0ad20608c99ed584d67832d54845a48a9fb26a9a01daa56139c19925586522d",
+  "network": "none"
+}

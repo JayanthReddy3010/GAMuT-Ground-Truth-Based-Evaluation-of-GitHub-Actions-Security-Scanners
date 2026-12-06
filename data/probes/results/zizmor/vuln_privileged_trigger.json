@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--format",
+    "json",
+    "/work/vuln_privileged_trigger.yml"
+  ],
+  "exit_code": 14,
+  "stdout": "[\n  {\n    \"ident\": \"artipacked\",\n    \"desc\": \"credential persistence through GitHub Actions artifacts\",\n    \"url\": \"https://docs.zizmor.sh/audits/#artipacked\",\n    \"determinations\": {\n      \"confidence\": \"Low\",\n      \"severity\": \"Medium\",\n      \"persona\": \"Regular\"\n    },\n    \"locations\": [\n      {\n        \"symbolic\": {\n          \"key\": {\n            \"Local\": {\n              \"verbatim_path\": \"/work/vuln_privileged_trigger.yml\"\n            }\n          },\n          \"annotation\": \"does not set persist-credentials: false\",\n          \"route\": {\n            \"route\": [\n              {\n                \"Key\": \"jobs\"\n              },\n              {\n                \"Key\": \"build\"\n              },\n              {\n                \"Key\": \"steps\"\n              },\n              {\n                \"Index\": 0\n              }\n            ]\n          },\n          \"feature_kind\": \"Normal\",\n          \"kind\": \"Primary\"\n        },\n        \"concrete\": {\n          \"location\": {\n            \"start_point\": {\n              \"row\": 10,\n              \"column\": 8\n            },\n            \"end_point\": {\n              \"row\": 12,\n              \"column\": 56\n            },\n            \"offset_span\": {\n              \"start\": 181,\n              \"end\": 315\n            }\n          },\n          \"feature\": \"uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\",\n          \"comments\": []\n        }\n      }\n    ],\n    \"ignored\": false,\n    \"fixes\": [\n      {\n        \"title\": \"set persist-credentials: false\",\n        \"key\": {\n          \"Local\": {\n            \"verbatim_path\": \"/work/vuln_privileged_trigger.yml\"\n          }\n        },\n        \"disposition\": \"unsafe\"\n      }\n    ]\n  },\n  {\n    \"ident\": \"dangerous-triggers\",\n    \"desc\": \"use of fundamentally insecure workflow trigger\",\n    \"url\": \"https://docs.zizmor.sh/audits/#dangerous-triggers\",\n    \"determinations\": {\n      \"confidence\": \"Medium\",\n      \"severity\": \"High\",\n      \"persona\": \"Regular\"\n    },\n    \"locations\": [\n      {\n        \"symbolic\": {\n          \"key\": {\n            \"Local\": {\n              \"verbatim_path\": \"/work/vuln_privileged_trigger.yml\"\n            }\n          },\n          \"annotation\": \"this workflow\",\n          \"route\": {\n            \"route\": [\n              {\n                \"Key\": \"on\"\n              }\n            ]\n          },\n          \"feature_kind\": \"Normal\",\n          \"kind\": \"Hidden\"\n        },\n        \"concrete\": {\n          \"location\": {\n            \"start_point\": {\n              \"row\": 1,\n              \"column\": 0\n            },\n            \"end_point\": {\n              \"row\": 3,\n              \"column\": 20\n            },\n            \"offset_span\": {\n              \"start\": 42,\n              \"end\": 89\n            }\n          },\n          \"feature\": \"on:\\n  pull_request_target:\\n    branches: [main]\",\n          \"comments\": []\n        }\n      },\n      {\n        \"symbolic\": {\n          \"key\": {\n            \"Local\": {\n              \"verbatim_path\": \"/work/vuln_privileged_trigger.yml\"\n            }\n          },\n          \"annotation\": \"pull_request_target is almost always used insecurely\",\n          \"route\": {\n            \"route\": [\n              {\n                \"Key\": \"on\"\n              },\n              {\n                \"Key\": \"pull_request_target\"\n              }\n            ]\n          },\n          \"feature_kind\": \"KeyOnly\",\n          \"kind\": \"Primary\"\n        },\n        \"concrete\": {\n          \"location\": {\n            \"start_point\": {\n              \"row\": 2,\n              \"column\": 2\n            },\n            \"end_point\": {\n              \"row\": 2,\n              \"column\": 21\n            },\n            \"offset_span\": {\n              \"start\": 48,\n              \"end\": 67\n            }\n          },\n          \"feature\": \"pull_request_target\",\n          \"comments\": []\n        }\n      }\n    ],\n    \"ignored\": false,\n    \"fixes\": []\n  }\n]",
+  "stderr": " INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n INFO audit: zizmor: \ud83c\udf08 completed /work/vuln_privileged_trigger.yml\n",
+  "runtime_ms": 437,
+  "timed_out": false,
+  "scanner": "zizmor",
+  "probe_id": "vuln_privileged_trigger",
+  "input_shape": "file",
+  "input_sha256": "a19a948835ecb692c4d2773aa76e55308d68bbba8a8432d2063599ce4a0467b2",
+  "network": "none"
+}

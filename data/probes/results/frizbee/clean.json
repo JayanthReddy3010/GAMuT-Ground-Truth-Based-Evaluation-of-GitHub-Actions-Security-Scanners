@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_wt077wmk:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/.github/workflows"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Processed: workflows/clean.yml\n",
+  "runtime_ms": 273,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "clean",
+  "input_shape": "repo",
+  "input_sha256": "d85095c45950ffcff5bec7d6bb7c7dda5427726c935e83628632651b1a30b771",
+  "network": "none"
+}

@@ -1,0 +1,30 @@
+{
+  "scanner": "scharf",
+  "probe_id": "malformed",
+  "input_shape": "repo",
+  "input_sha256": "a0ad20608c99ed584d67832d54845a48a9fb26a9a01daa56139c19925586522d",
+  "network": "none",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_scharf_8o7czce_:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "exit_code": 1,
+  "stdout": "{\n  \"status\": \"incomplete\",\n  \"complete\": false,\n  \"outcome\": \"incomplete\",\n  \"findings\": [],\n  \"errors\": [\n    {\n      \"file\": \".github/workflows/malformed.yml\",\n      \"message\": \"parse workflow /work/.github/workflows/malformed.yml: yaml: line 1: did not find expected ',' or ']'\"\n    }\n  ],\n  \"violation_count\": 0\n}\n",
+  "stderr": "Scan error: /work/.github/workflows/malformed.yml: parse workflow /work/.github/workflows/malformed.yml: yaml: line 1: did not find expected ',' or ']'\nError: scan incomplete: /work/.github/workflows/malformed.yml: parse workflow /work/.github/workflows/malformed.yml: yaml: line 1: did not find expected ',' or ']'\n",
+  "runtime_ms": 297,
+  "timed_out": false
+}

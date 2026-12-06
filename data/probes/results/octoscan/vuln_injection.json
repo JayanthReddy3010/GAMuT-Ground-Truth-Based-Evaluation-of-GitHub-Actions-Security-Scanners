@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/vuln_injection.yml"
+  ],
+  "exit_code": 2,
+  "stdout": "[{\"message\":\"Expression injection, \\\"github.event.pull_request.title\\\" is potentially untrusted.\",\"filepath\":\"vuln_injection.yml\",\"line\":13,\"column\":33,\"kind\":\"expression-injection\",\"snippet\":\"        run: echo \\\"Title is ${{ github.event.pull_request.title }}\\\"\\n                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\",\"end_column\":63}]\n",
+  "stderr": "2026/12/06 16:22:46 [INFO] Could not connect to Internet, skipping \"repo-jacking\" rule.\n",
+  "runtime_ms": 286,
+  "timed_out": false,
+  "scanner": "octoscan",
+  "probe_id": "vuln_injection",
+  "input_shape": "file",
+  "input_sha256": "491636acca06f5d662a9a7e4535168307a4b48b4ddad9eec1dacbe447dcf9024",
+  "network": "none"
+}

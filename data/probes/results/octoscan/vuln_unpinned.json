@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/vuln_unpinned.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "2026/12/06 16:22:47 [INFO] Could not connect to Internet, skipping \"repo-jacking\" rule.\n",
+  "runtime_ms": 286,
+  "timed_out": false,
+  "scanner": "octoscan",
+  "probe_id": "vuln_unpinned",
+  "input_shape": "file",
+  "input_sha256": "39b0347df9041be7b6e2f9c4cd9cf613f49ec356391fa1cdb257623be4dbd110",
+  "network": "none"
+}

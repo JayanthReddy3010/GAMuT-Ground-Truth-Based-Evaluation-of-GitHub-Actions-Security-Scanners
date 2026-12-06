@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--format",
+    "json",
+    "/work/clean.yml"
+  ],
+  "exit_code": 13,
+  "stdout": "[\n  {\n    \"ident\": \"artipacked\",\n    \"desc\": \"credential persistence through GitHub Actions artifacts\",\n    \"url\": \"https://docs.zizmor.sh/audits/#artipacked\",\n    \"determinations\": {\n      \"confidence\": \"Low\",\n      \"severity\": \"Medium\",\n      \"persona\": \"Regular\"\n    },\n    \"locations\": [\n      {\n        \"symbolic\": {\n          \"key\": {\n            \"Local\": {\n              \"verbatim_path\": \"/work/clean.yml\"\n            }\n          },\n          \"annotation\": \"does not set persist-credentials: false\",\n          \"route\": {\n            \"route\": [\n              {\n                \"Key\": \"jobs\"\n              },\n              {\n                \"Key\": \"build\"\n              },\n              {\n                \"Key\": \"steps\"\n              },\n              {\n                \"Index\": 0\n              }\n            ]\n          },\n          \"feature_kind\": \"Normal\",\n          \"kind\": \"Primary\"\n        },\n        \"concrete\": {\n          \"location\": {\n            \"start_point\": {\n              \"row\": 12,\n              \"column\": 8\n            },\n            \"end_point\": {\n              \"row\": 12,\n              \"column\": 71\n            },\n            \"offset_span\": {\n              \"start\": 180,\n              \"end\": 243\n            }\n          },\n          \"feature\": \"uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\",\n          \"comments\": []\n        }\n      }\n    ],\n    \"ignored\": false,\n    \"fixes\": [\n      {\n        \"title\": \"set persist-credentials: false\",\n        \"key\": {\n          \"Local\": {\n            \"verbatim_path\": \"/work/clean.yml\"\n          }\n        },\n        \"disposition\": \"unsafe\"\n      }\n    ]\n  }\n]",
+  "stderr": " INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n INFO audit: zizmor: \ud83c\udf08 completed /work/clean.yml\n",
+  "runtime_ms": 443,
+  "timed_out": false,
+  "scanner": "zizmor",
+  "probe_id": "clean",
+  "input_shape": "file",
+  "input_sha256": "d85095c45950ffcff5bec7d6bb7c7dda5427726c935e83628632651b1a30b771",
+  "network": "none"
+}

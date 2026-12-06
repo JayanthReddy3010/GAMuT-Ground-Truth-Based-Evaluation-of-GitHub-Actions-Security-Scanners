@@ -1,0 +1,32 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_m1b2aq6l:/work:ro",
+    "gamut-scorecard:phase1",
+    "--local",
+    "/work/does_not_exist",
+    "--format",
+    "json",
+    "--show-details",
+    "--checks=Dangerous-Workflow,Pinned-Dependencies,Token-Permissions"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Skipping /work/does_not_exist: localdir: error in IsValid: stat /work/does_not_exist: no such file or directory\nError: processing /work/does_not_exist: localdir: error in IsValid: stat /work/does_not_exist: no such file or directory\n2026/12/06 16:22:43 error during command execution: processing /work/does_not_exist: localdir: error in IsValid: stat /work/does_not_exist: no such file or directory\n",
+  "runtime_ms": 344,
+  "timed_out": false,
+  "scanner": "scorecard",
+  "probe_id": "nonexistent",
+  "input_shape": "repo",
+  "input_sha256": null,
+  "network": "none"
+}

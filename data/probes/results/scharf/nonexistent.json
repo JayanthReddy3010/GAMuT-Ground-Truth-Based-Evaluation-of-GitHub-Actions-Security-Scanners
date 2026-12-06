@@ -1,0 +1,30 @@
+{
+  "scanner": "scharf",
+  "probe_id": "nonexistent",
+  "input_shape": "repo",
+  "input_sha256": null,
+  "network": "none",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_scharf_49zvne23:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work/does_not_exist"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error: The directory: /work/does_not_exist is not a Git repository\nUsage:\n  scharf audit [flags]\n\nFlags:\n      --baseline-ref string      Git revision used to classify existing findings\n      --changed-lines            Enforce only findings on lines changed since the baseline merge base\n      --dependencies             Read-only transitive uses graph (human, json or sarif; no policy/autofix)\n  -h, --help                     help for audit\n      --ignore stringArray       Transient exact owner/repo[/subpath][@ref] or regex:<RE2> exception; repeatable\n      --out string               Audit output format: human, github, sarif, or json (default \"human\")\n      --output string            Write audit output to a file instead of stdout\n      --policy string            Policy file path (defaults to .scharf-policy.yml in the repository)\n      --policy-from-ref string   Load .scharf-policy.yml from a trusted Git revision\n      --raise-error              Raise error on any matches. Useful for interrupting CI pipelines\n      --verify-provenance        Verify pinned and proposed action SHAs against current upstream history\n\n",
+  "runtime_ms": 288,
+  "timed_out": false
+}

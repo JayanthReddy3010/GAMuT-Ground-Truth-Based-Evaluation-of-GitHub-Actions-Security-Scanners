@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--format",
+    "json",
+    "/work/does_not_exist.yml"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": " INFO zizmor: \ud83c\udf08 zizmor v1.33.1\nfatal: no audit was performed\ninvalid input: /work/does_not_exist.yml\n",
+  "runtime_ms": 307,
+  "timed_out": false,
+  "scanner": "zizmor",
+  "probe_id": "nonexistent",
+  "input_shape": "file",
+  "input_sha256": null,
+  "network": "none"
+}

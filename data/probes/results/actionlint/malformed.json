@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/malformed.yml"
+  ],
+  "exit_code": 1,
+  "stdout": "[{\"message\":\"could not parse as YAML: did not find expected ',' or ']'\",\"filepath\":\"malformed.yml\",\"line\":1,\"column\":4,\"kind\":\"syntax-check\",\"snippet\":\"name: Malformed Probe\\n   ^~\",\"end_column\":5}]\n",
+  "stderr": "",
+  "runtime_ms": 317,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "malformed",
+  "input_shape": "file",
+  "input_sha256": "a0ad20608c99ed584d67832d54845a48a9fb26a9a01daa56139c19925586522d",
+  "network": "none"
+}

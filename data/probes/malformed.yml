@@ -1,0 +1,7 @@
+name: Malformed Probe
+on: [push
+jobs:
+  broken:
+    runs-on: ubuntu-latest
+    steps:
+      - run: [unclosed

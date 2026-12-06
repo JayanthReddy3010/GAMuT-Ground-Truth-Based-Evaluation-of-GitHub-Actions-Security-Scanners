@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/malformed.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "2026/12/06 16:22:46 [INFO] Could not connect to Internet, skipping \"repo-jacking\" rule.\n",
+  "runtime_ms": 294,
+  "timed_out": false,
+  "scanner": "octoscan",
+  "probe_id": "malformed",
+  "input_shape": "file",
+  "input_sha256": "a0ad20608c99ed584d67832d54845a48a9fb26a9a01daa56139c19925586522d",
+  "network": "none"
+}

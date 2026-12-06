@@ -1,0 +1,30 @@
+{
+  "scanner": "scharf",
+  "probe_id": "vuln_permissions",
+  "input_shape": "repo",
+  "input_sha256": "83168441ce2723b6d09f3a0010a4eb26d9c0f04a613d231170beeca512145c8a",
+  "network": "none",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_scharf_2lepp2wr:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"complete-clean\",\n  \"complete\": true,\n  \"outcome\": \"pass\",\n  \"findings\": [],\n  \"violation_count\": 0\n}\n",
+  "stderr": "",
+  "runtime_ms": 314,
+  "timed_out": false
+}

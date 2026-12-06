@@ -1,0 +1,7 @@
+scanner: frizbee
+version: "0.1.12"
+status: retired_replaced_by_scharf
+review_status: approved
+frozen: true
+mappings: []
+notes: "Retired under Section 5 fallback rule: 'actions --dry-run' panics offline (GitHub API); 'actions list' is inventory-only. Replaced by scharf v1.4.2."

@@ -1,0 +1,26 @@
+scanner: zizmor
+version: "1.33.1"
+persona: regular
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: template-injection
+    class: injection
+    probe_confirmed: true
+    evidence: "probe:vuln_injection (--persona=regular)"
+  - rule_id: unpinned-uses
+    class: unpinned_dependencies
+    probe_confirmed: true
+    evidence: "probe:vuln_unpinned (--persona=regular)"
+  - rule_id: dangerous-triggers
+    class: privileged_triggers
+    probe_confirmed: true
+    evidence: "probe:vuln_privileged_trigger (--persona=regular)"
+  - rule_id: secrets-inherit
+    class: secrets_exposure
+    probe_confirmed: true
+    evidence: "probe:vuln_secrets (--persona=regular)"
+  - rule_id: artipacked
+    class: null
+    probe_confirmed: true
+    evidence: "probe:clean (informational/hardening; excluded from core 5 classes)"

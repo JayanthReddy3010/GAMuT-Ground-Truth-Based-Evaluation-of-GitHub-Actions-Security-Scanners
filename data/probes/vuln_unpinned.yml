@@ -1,0 +1,14 @@
+name: Vulnerable Unpinned Dependencies Probe
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@main
+      - name: Run build
+        run: echo "unpinned probe"
