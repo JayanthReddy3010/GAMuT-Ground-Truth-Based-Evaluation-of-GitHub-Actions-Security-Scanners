@@ -1,0 +1,115 @@
+"""Audit and FindingLabel ORM models."""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Identity,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from gamut.db.base import Base
+
+
+class Audit(Base):
+    """Append-only human case audit submission and R3 adjudication."""
+
+    __tablename__ = "audit"
+    __table_args__ = (
+        UniqueConstraint("case_id", "reviewer", "revision", name="uq_audit_case_rev"),
+        CheckConstraint("revision >= 1", name="revision_positive"),
+        CheckConstraint("realistic IN ('yes', 'no', 'unsure')", name="realistic"),
+        CheckConstraint(
+            "weakness_present IN ('yes', 'no', 'unsure')", name="weakness_present"
+        ),
+        CheckConstraint("twin_clean IN ('yes', 'no', 'unsure')", name="twin_clean"),
+        CheckConstraint(
+            "final_realistic IS NULL OR final_realistic IN ('yes', 'no', 'unsure')",
+            name="final_realistic",
+        ),
+        CheckConstraint(
+            "final_weakness_present IS NULL OR "
+            "final_weakness_present IN ('yes', 'no', 'unsure')",
+            name="final_weakness_present",
+        ),
+        CheckConstraint(
+            "final_twin_clean IS NULL OR final_twin_clean IN ('yes', 'no', 'unsure')",
+            name="final_twin_clean",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    case_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("case.id", ondelete="CASCADE"), nullable=False
+    )
+    reviewer: Mapped[str] = mapped_column(String(16), nullable=False)
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
+    realistic: Mapped[str] = mapped_column(String(16), nullable=False)
+    weakness_present: Mapped[str] = mapped_column(String(16), nullable=False)
+    twin_clean: Mapped[str] = mapped_column(String(16), nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    final_realistic: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    final_weakness_present: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    final_twin_clean: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    adjudicated_by: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    adjudicated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class FindingLabel(Base):
+    """Append-only Part B finding precision sample label and R3 adjudication."""
+
+    __tablename__ = "finding_label"
+    __table_args__ = (
+        UniqueConstraint(
+            "finding_id", "reviewer", "revision", name="uq_finding_label_rev"
+        ),
+        CheckConstraint("revision >= 1", name="revision_positive"),
+        CheckConstraint(
+            "label IN ('true_positive', 'false_alarm', 'unclear')", name="label"
+        ),
+        CheckConstraint(
+            "final_label IS NULL OR "
+            "final_label IN ('true_positive', 'false_alarm', 'unclear')",
+            name="final_label",
+        ),
+        CheckConstraint(
+            "false_alarm_reason IS NULL OR false_alarm_reason IN ("
+            "'not_exploitable_in_context', 'informational_or_lint', "
+            "'wrong_location', 'duplicate', 'other')",
+            name="false_alarm_reason",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    finding_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("finding.id", ondelete="CASCADE"), nullable=False
+    )
+    reviewer: Mapped[str] = mapped_column(String(16), nullable=False)
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
+    label: Mapped[str] = mapped_column(String(16), nullable=False)
+    false_alarm_reason: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    final_label: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    adjudicated_by: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    adjudicated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
