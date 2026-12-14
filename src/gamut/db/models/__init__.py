@@ -1,6 +1,6 @@
 """Re-export all 14 GAMuT ORM models for Alembic autogenerate and runtime use."""
 
-from gamut.db.models.audit import Audit, FindingLabel
+from gamut.db.models.audit import Audit, FindingLabel, FindingSampleItem
 from gamut.db.models.execution import Execution, Finding, Match
 from gamut.db.models.ops import AiCall, Experiment, Job
 from gamut.db.models.scanner import Capability, RuleMapping, Scanner
@@ -15,6 +15,7 @@ __all__ = [
     "Experiment",
     "Finding",
     "FindingLabel",
+    "FindingSampleItem",
     "Job",
     "Match",
     "RuleMapping",

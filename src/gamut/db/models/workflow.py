@@ -33,6 +33,8 @@ class Workflow(Base):
     __table_args__ = (
         CheckConstraint("part IN ('A', 'B', 'upload', 'synthetic')", name="part"),
         Index("ix_workflow_part_valid", "part", "valid"),
+        Index("ix_workflow_duplicate_of", "duplicate_of_workflow_id"),
+        Index("ix_workflow_part_source_repo", "part", "source_repo"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -58,6 +60,12 @@ class Workflow(Base):
     )
     expires_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
+    )
+    has_unresolved_local_refs: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    duplicate_of_workflow_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("workflow.id", ondelete="SET NULL"), nullable=True
     )
 
     variants: Mapped[list[Variant]] = relationship(back_populates="workflow")

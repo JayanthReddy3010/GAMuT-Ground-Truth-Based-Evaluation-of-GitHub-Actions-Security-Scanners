@@ -10,6 +10,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Identity,
+    Index,
     Integer,
     String,
     Text,
@@ -110,6 +111,38 @@ class FindingLabel(Base):
         DateTime(timezone=True), nullable=True
     )
     sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sample_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class FindingSampleItem(Base):
+    """Persisted Part B finding-label sample queue item (§27.2)."""
+
+    __tablename__ = "finding_sample_item"
+    __table_args__ = (
+        UniqueConstraint(
+            "sample_id", "finding_id", name="uq_finding_sample_item_finding"
+        ),
+        Index("ix_finding_sample_item_sample_rank", "sample_id", "presentation_rank"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    sample_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    experiment_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("experiment.id", ondelete="CASCADE"), nullable=False
+    )
+    finding_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("finding.id", ondelete="CASCADE"), nullable=False
+    )
+    scanner_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("scanner.id", ondelete="RESTRICT"), nullable=False
+    )
+    weakness_class: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    presentation_rank: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
