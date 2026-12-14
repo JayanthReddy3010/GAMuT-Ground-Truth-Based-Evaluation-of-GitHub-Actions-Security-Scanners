@@ -33,7 +33,12 @@ def enqueue_scan_jobs(
     return jobs
 
 
-def claim_next_job(session: Session, *, worker_id: str) -> Job | None:
+def claim_next_job(
+    session: Session,
+    *,
+    worker_id: str,
+    experiment_id: int | None = None,
+) -> Job | None:
     """Atomically claim the oldest queued job via SELECT ... FOR UPDATE SKIP LOCKED."""
     stmt = (
         select(Job)
@@ -42,6 +47,38 @@ def claim_next_job(session: Session, *, worker_id: str) -> Job | None:
         .limit(1)
         .with_for_update(skip_locked=True)
     )
+    if experiment_id is not None:
+        stmt = stmt.where(Job.experiment_id == experiment_id)
+    job = session.scalars(stmt).first()
+    if job is None:
+        return None
+    job.state = "running"
+    job.locked_by = worker_id
+    job.attempts += 1
+    job.updated_at = datetime.now(UTC)
+    session.flush()
+    return job
+
+
+def claim_next_part_b_job(
+    session: Session,
+    *,
+    worker_id: str,
+    experiment_id: int | None = None,
+) -> Job | None:
+    """Atomically claim the oldest queued Part B batch job only (never scan_variant)."""
+    stmt = (
+        select(Job)
+        .where(
+            Job.state == "queued",
+            Job.type == "part_b_scan",
+        )
+        .order_by(Job.created_at.asc(), Job.id.asc())
+        .limit(1)
+        .with_for_update(skip_locked=True)
+    )
+    if experiment_id is not None:
+        stmt = stmt.where(Job.experiment_id == experiment_id)
     job = session.scalars(stmt).first()
     if job is None:
         return None
@@ -102,6 +139,7 @@ def recover_stale_jobs(
     *,
     stale_after_seconds: int = 300,
     max_attempts: int = 3,
+    experiment_id: int | None = None,
 ) -> int:
     """Recover running jobs whose worker lease appears abandoned."""
     cutoff = datetime.now(UTC) - timedelta(seconds=stale_after_seconds)
@@ -110,6 +148,8 @@ def recover_stale_jobs(
         .where(Job.state == "running", Job.updated_at < cutoff)
         .with_for_update(skip_locked=True)
     )
+    if experiment_id is not None:
+        stmt = stmt.where(Job.experiment_id == experiment_id)
     stale_jobs = session.scalars(stmt).all()
     now = datetime.now(UTC)
     for job in stale_jobs:

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ErrorDetail(BaseModel):
@@ -103,3 +103,31 @@ class ValidateEditResponse(BaseModel):
     predicate_reason: str
     checks: list[ValidationCheckItem]
     reasons: list[str]
+
+
+class StructuredWorkflowFilter(BaseModel):
+    """Closed, whitelisted §23.3 workflow filter schema (unknown keys rejected)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    part: Literal["A", "B", "upload", "synthetic"] | None = None
+    triggers_any: list[str] = Field(default_factory=list)
+    classes_eligible_any: list[
+        Literal[
+            "injection",
+            "excessive_permissions",
+            "unpinned_dependencies",
+            "privileged_triggers",
+            "secrets_exposure",
+        ]
+    ] = Field(default_factory=list)
+    archetypes_any: list[str] = Field(default_factory=list)
+    min_jobs: int | None = Field(default=None, ge=0, le=100)
+    max_jobs: int | None = Field(default=None, ge=0, le=100)
+    source_orgs_any: list[str] = Field(default_factory=list)
+    licence_in: list[str] = Field(default_factory=list)
+    has_reusable_workflow: bool | None = None
+    has_matrix: bool | None = None
+    text: str | None = Field(default=None, max_length=200)
+    limit: int = Field(default=50, ge=1, le=200)
+    offset: int = Field(default=0, ge=0)

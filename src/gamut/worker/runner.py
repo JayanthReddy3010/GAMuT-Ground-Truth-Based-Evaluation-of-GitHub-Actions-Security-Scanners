@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -40,6 +41,7 @@ class WorkerConfig:
     max_attempts: int = 3
     runs_root: Path | None = None
     verify_digest: bool = True
+    experiment_id: int | None = None
 
 
 def _claim_or_reuse_execution(
@@ -88,22 +90,6 @@ def _claim_or_reuse_execution(
         # incomplete: lease_expires_at is None if finished as 'incomplete', else active lease
         if existing.lease_expires_at is None:
             return existing.id, True
-        if existing.worker_id == worker_id:
-            ex_id = session.execute(
-                text(
-                    "SELECT public.gamut_claim_execution(:exp, :sid, :var, :ih, :ch, :wid, :lease)"
-                ),
-                {
-                    "exp": experiment_id,
-                    "sid": scanner_id,
-                    "var": variant_id,
-                    "ih": input_hash,
-                    "ch": config_hash,
-                    "wid": worker_id,
-                    "lease": lease_seconds,
-                },
-            ).scalar_one()
-            return int(ex_id), False
         ex_id = session.execute(
             text(
                 "SELECT public.gamut_retry_execution(:exp, :sid, :var, :wid, :lease)"
@@ -176,8 +162,13 @@ def process_one_job(engine: Engine, cfg: WorkerConfig) -> bool:
             session,
             stale_after_seconds=cfg.stale_job_seconds,
             max_attempts=cfg.max_attempts,
+            experiment_id=cfg.experiment_id,
         )
-        job = claim_next_job(session, worker_id=cfg.worker_id)
+        job = claim_next_job(
+            session,
+            worker_id=cfg.worker_id,
+            experiment_id=cfg.experiment_id,
+        )
         if job is None:
             return False
         job_id = job.id
@@ -229,6 +220,19 @@ def process_one_job(engine: Engine, cfg: WorkerConfig) -> bool:
         scanner_name = scanner.name
         config_hash = scanner.config_hash
         input_hash = variant.content_hash
+        bundle_files: dict[str, bytes] | None = None
+        if variant.bundle_hash:
+            bundle_dir = storage_path.parent / "bundle"
+            if bundle_dir.is_dir():
+                bundle_files = {}
+                bundle_root_real = bundle_dir.resolve()
+                for entry in sorted(bundle_dir.rglob("*")):
+                    if entry.is_symlink() or not entry.is_file():
+                        continue
+                    if bundle_root_real not in entry.resolve().parents:
+                        continue
+                    rel_bundle = entry.relative_to(bundle_dir).as_posix()
+                    bundle_files[rel_bundle] = entry.read_bytes()
 
         execution_id, already_terminal = _claim_or_reuse_execution(
             session,
@@ -249,6 +253,7 @@ def process_one_job(engine: Engine, cfg: WorkerConfig) -> bool:
         workflow_yaml=workflow_yaml,
         input_shape=input_shape,
         primary_rel_path=primary_rel,
+        bundle_files=bundle_files,
     )
     try:
         exec_cfg = ExecutionConfig(timeout_seconds=DEFAULT_TIMEOUTS.get(scanner_name, 60))
@@ -314,15 +319,21 @@ def run_worker_loop(
     *,
     max_jobs: int | None = None,
     stop_when_empty: bool = False,
+    stop_event: threading.Event | None = None,
 ) -> int:
     """Poll PostgreSQL job queue and execute jobs until stopped or max_jobs reached."""
     processed = 0
     while max_jobs is None or processed < max_jobs:
+        if stop_event is not None and stop_event.is_set():
+            break
         did_work = process_one_job(engine, cfg)
         if did_work:
             processed += 1
             continue
         if stop_when_empty:
             break
-        time.sleep(cfg.poll_interval_seconds)
+        if stop_event is not None and stop_event.wait(cfg.poll_interval_seconds):
+            break
+        if stop_event is None:
+            time.sleep(cfg.poll_interval_seconds)
     return processed
