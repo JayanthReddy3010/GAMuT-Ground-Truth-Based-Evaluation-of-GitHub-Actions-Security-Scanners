@@ -42,6 +42,17 @@ def redact_secrets(text: str) -> str:
     return out
 
 
+def _redact_value(value: Any) -> Any:
+    """Recursively redact secrets in strings, lists, tuples, and dicts."""
+    if isinstance(value, str):
+        return redact_secrets(value)
+    if isinstance(value, dict):
+        return {k: _redact_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_redact_value(v) for v in value]
+    return value
+
+
 def _canonical_payload_bytes(
     *,
     redacted_stdout: str,
@@ -113,7 +124,10 @@ def store_raw_evidence(
             "raw_output_hash": raw_hash,
             "error": result.error,
         }
-        metadata_path.write_text(json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
+        redacted_meta = _redact_value(meta)
+        metadata_path.write_text(
+            json.dumps(redacted_meta, indent=2, sort_keys=True), encoding="utf-8"
+        )
 
     return StoredEvidence(
         raw_output_hash=raw_hash,

@@ -10,11 +10,12 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from gamut.db.models.scanner import Scanner
+from gamut.db.models.scanner import Capability, RuleMapping, Scanner
 from gamut.scanners.models import ScannerSpec
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_LOCK_PATH = _REPO_ROOT / "scanners.lock"
+DEFAULT_CAPABILITY_PATH = _REPO_ROOT / "truth" / "capability.yaml"
 DEFAULT_MAPPINGS_DIR = _REPO_ROOT / "truth" / "rule_mappings"
 DEFAULT_SEMGREP_RULES_DIR = _REPO_ROOT / "data" / "semgrep_rules" / "github-actions"
 
@@ -77,7 +78,7 @@ def load_rule_mappings(
 
 
 def sync_scanners_to_db(session: Session, lock_path: Path | None = None) -> dict[str, Scanner]:
-    """Ensure all 8 pinned scanners from scanners.lock exist in the scanner table."""
+    """Register pinned scanners and sync frozen capability/rule_mapping rows into PostgreSQL."""
     specs = load_scanners_lock(lock_path)
     out: dict[str, Scanner] = {}
     for name, spec in specs.items():
@@ -100,4 +101,35 @@ def sync_scanners_to_db(session: Session, lock_path: Path | None = None) -> dict
             session.add(existing)
             session.flush()
         out[name] = existing
+
+    if DEFAULT_CAPABILITY_PATH.is_file():
+        cap_data = yaml.safe_load(DEFAULT_CAPABILITY_PATH.read_text(encoding="utf-8")) or {}
+        for s_name, s_info in (cap_data.get("scanners") or {}).items():
+            sc_row = out.get(s_name)
+            if sc_row is None:
+                continue
+            for cls_name, cls_info in (s_info.get("classes") or {}).items():
+                if session.get(Capability, (sc_row.id, cls_name)) is None:
+                    session.add(
+                        Capability(
+                            scanner_id=sc_row.id,
+                            weakness_class=cls_name,
+                            level=str(cls_info["level"]),
+                            rule_ids=list(cls_info.get("rule_ids") or []),
+                            evidence_ref=str(cls_info.get("evidence_ref") or ""),
+                        )
+                    )
+            for rule_id, mapped_cls in load_rule_mappings(s_name).items():
+                if mapped_cls is None:
+                    continue
+                if session.get(RuleMapping, (sc_row.id, rule_id, mapped_cls)) is None:
+                    session.add(
+                        RuleMapping(
+                            scanner_id=sc_row.id,
+                            rule_id=rule_id,
+                            weakness_class=mapped_cls,
+                            reviewed_by="human_phase1_freeze",
+                        )
+                    )
+        session.flush()
     return out

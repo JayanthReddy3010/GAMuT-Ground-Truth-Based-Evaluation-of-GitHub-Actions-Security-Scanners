@@ -24,10 +24,16 @@ EXPECTED_TABLES = {
 }
 
 
+ADDITIVE_TABLES = {
+    "finding_sample_item",  # Phase 7 (Part B finding-label queue)
+    "promotion_audit_log",  # Phase 8 (atomic interactive promotion audit)
+}
+
+
 def test_all_14_tables_exist(admin_engine: Engine) -> None:
     insp = inspect(admin_engine)
     tables = set(insp.get_table_names(schema="public")) - {"alembic_version"}
-    assert tables == EXPECTED_TABLES
+    assert tables == EXPECTED_TABLES | ADDITIVE_TABLES
 
 
 def test_check_constraints_reject_invalid_values(admin_engine: Engine) -> None:

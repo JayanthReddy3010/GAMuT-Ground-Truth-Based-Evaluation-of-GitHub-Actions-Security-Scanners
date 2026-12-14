@@ -191,3 +191,39 @@ def test_raw_evidence_storage_redaction_and_hash_verification(tmp_path: pathlib.
     # Modifying an evidence file must cause hash verification to fail
     stored.result_path.write_text('[{"tampered": true}]', encoding="utf-8")
     assert verify_evidence_hash(stored.run_dir, stored.raw_output_hash) is False
+
+
+def test_raw_evidence_metadata_redacts_argv_env_and_error(tmp_path: pathlib.Path) -> None:
+    fake_ghp = "ghp_GamutProbe9xKp2LmN4qRs7TuVwXyZ123456"
+    fake_aws = "AKIA1234567890ABCDEF"
+    res = AdapterResult(
+        scanner_name="gitleaks",
+        scanner_version="8.30.1",
+        image_digest="sha256:01878c672dbd7b4d9053c5f2bf320a7f03f103d3ea4aa527fab833b9ba6e226d",
+        adapter_version="1.0.0",
+        config_hash="9" * 64,
+        argv=("docker", "run", "-e", f"TOK={fake_ghp}"),
+        env={"AWS_KEY": fake_aws, "SAFE": "ok"},
+        mounts=(),
+        timeout_seconds=60,
+        cpus="1.0",
+        memory="1g",
+        network="none",
+        output_format="json",
+        input_hash="2" * 64,
+        started_at=datetime.now(UTC),
+        runtime_ms=10,
+        exit_code=1,
+        files_analysed=1,
+        status="failed",
+        stdout="",
+        stderr="",
+        machine_output=None,
+        error=f"command failed with token {fake_ghp} and {fake_aws}",
+    )
+    stored = store_raw_evidence(res, runs_root=tmp_path)
+    meta_text = stored.metadata_path.read_text(encoding="utf-8")
+    assert fake_ghp not in meta_text
+    assert fake_aws not in meta_text
+    assert "[REDACTED_SECRET]" in meta_text
+    assert verify_evidence_hash(stored.run_dir, stored.raw_output_hash) is True

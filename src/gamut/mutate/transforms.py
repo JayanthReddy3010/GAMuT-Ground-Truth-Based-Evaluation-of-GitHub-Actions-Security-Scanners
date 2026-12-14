@@ -47,10 +47,12 @@ def build_mutant_and_twin(
         m_step = m_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         t_step = t_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         orig_run = str(m_step["run"])
-        mut_run = f'{orig_run.rstrip()}\necho "PR: ${{{{ github.event.pull_request.title }}}}"'
-        twin_run = f'{orig_run.rstrip()}\necho "PR: $PR_TITLE"'
+        event_ctx = meta.get("event_context", "github.event.pull_request.title")
+        env_var = meta.get("env_var", "PR_TITLE")
+        mut_run = f'{orig_run.rstrip()}\necho "Input: ${{{{ {event_ctx} }}}}"'
+        twin_run = f'{orig_run.rstrip()}\necho "Input: ${env_var}"'
         m_step["run"] = mut_run
-        _ensure_env(t_step)["PR_TITLE"] = "${{ github.event.pull_request.title }}"
+        _ensure_env(t_step)[env_var] = f"${{{{ {event_ctx} }}}}"
         t_step["run"] = twin_run
         return _dump_rt(y, m_doc), _dump_rt(y, t_doc), orig_run, mut_run
 
@@ -58,10 +60,18 @@ def build_mutant_and_twin(
         m_step = m_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         t_step = t_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         orig_run = str(m_step["run"])
-        mut_run = f'{orig_run.rstrip()}\necho "Input: ${{{{ github.event.inputs.target }}}}"'
+        dispatch_input = meta.get("dispatch_input")
+        if not dispatch_input:
+            raise ValueError(
+                "I2 requires a declared workflow_dispatch string input in target metadata"
+            )
+        mut_run = (
+            f"{orig_run.rstrip()}\n"
+            f'echo "Input: ${{{{ github.event.inputs.{dispatch_input} }}}}"'
+        )
         twin_run = f'{orig_run.rstrip()}\necho "Input: $DISPATCH_TARGET"'
         m_step["run"] = mut_run
-        _ensure_env(t_step)["DISPATCH_TARGET"] = "${{ github.event.inputs.target }}"
+        _ensure_env(t_step)["DISPATCH_TARGET"] = f"${{{{ github.event.inputs.{dispatch_input} }}}}"
         t_step["run"] = twin_run
         return _dump_rt(y, m_doc), _dump_rt(y, t_doc), orig_run, mut_run
 
@@ -69,13 +79,25 @@ def build_mutant_and_twin(
         m_step = m_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         t_step = t_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
         orig_run = str(m_step["run"])
+        event_ctx = meta.get("event_context", "github.event.pull_request.title")
+        env_var = meta.get("env_var", "PR_TITLE")
         mut_run = (
             f"{orig_run.rstrip()}\n"
-            'echo "VAL=${{ github.event.pull_request.title }}" >> "$GITHUB_ENV"'
+            f'echo "VAL=${{{{ {event_ctx} }}}}" >> "$GITHUB_ENV"'
         )
-        twin_run = f'{orig_run.rstrip()}\necho "VAL=$PR_TITLE" >> "$GITHUB_ENV"'
+        # Strip CR/LF before writing with a dedicated heredoc delimiter so attacker-controlled
+        # newlines or delimiter strings cannot inject extra environment variables into GITHUB_ENV.
+        twin_run = (
+            f"{orig_run.rstrip()}\n"
+            f'SAFE_VAL="$(printf \'%s\' "${env_var}" | tr \'\\r\\n\' \'  \')"\n'
+            f"{{\n"
+            f'  echo "VAL<<EOF_GAMUT_SAFE_VALUE"\n'
+            f"  printf '%s\\n' \"$SAFE_VAL\"\n"
+            f'  echo "EOF_GAMUT_SAFE_VALUE"\n'
+            f'}} >> "$GITHUB_ENV"'
+        )
         m_step["run"] = mut_run
-        _ensure_env(t_step)["PR_TITLE"] = "${{ github.event.pull_request.title }}"
+        _ensure_env(t_step)[env_var] = f"${{{{ {event_ctx} }}}}"
         t_step["run"] = twin_run
         return _dump_rt(y, m_doc), _dump_rt(y, t_doc), orig_run, mut_run
 
@@ -128,11 +150,19 @@ def build_mutant_and_twin(
     if operator_id == "U3":
         m_job = m_doc["jobs"][meta["job_id"]]
         t_job = t_doc["jobs"][meta["job_id"]]
-        orig_img = str(m_job["container"])
-        repo_part = orig_img.split("@sha256:", 1)[0].split(":", 1)[0]
-        mut_img = f"{repo_part}:latest"
-        m_job["container"] = mut_img
-        t_job["container"] = orig_img
+        c_val = m_job["container"]
+        if isinstance(c_val, dict):
+            orig_img = str(c_val["image"])
+            repo_part = orig_img.split("@sha256:", 1)[0].split(":", 1)[0]
+            mut_img = f"{repo_part}:latest"
+            m_job["container"]["image"] = mut_img
+            t_job["container"]["image"] = orig_img
+        else:
+            orig_img = str(c_val)
+            repo_part = orig_img.split("@sha256:", 1)[0].split(":", 1)[0]
+            mut_img = f"{repo_part}:latest"
+            m_job["container"] = mut_img
+            t_job["container"] = orig_img
         return _dump_rt(y, m_doc), _dump_rt(y, t_doc), orig_img, mut_img
 
     if operator_id == "T1":
@@ -141,10 +171,14 @@ def build_mutant_and_twin(
         if isinstance(on_val, dict) and "pull_request" in on_val:
             pr_cfg = on_val.pop("pull_request")
             on_val["pull_request_target"] = pr_cfg
+        elif isinstance(on_val, list) and "pull_request" in on_val:
+            on_val[on_val.index("pull_request")] = "pull_request_target"
         elif on_val == "pull_request":
             m_doc[on_key] = "pull_request_target"
         m_step = m_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
-        m_step["with"] = CommentedMap({"ref": "${{ github.event.pull_request.head.sha }}"})
+        if not isinstance(m_step.get("with"), dict):
+            m_step["with"] = CommentedMap()
+        m_step["with"]["ref"] = "${{ github.event.pull_request.head.sha }}"
         return (
             _dump_rt(y, m_doc),
             _dump_rt(y, t_doc),
@@ -154,7 +188,9 @@ def build_mutant_and_twin(
 
     if operator_id == "T2":
         m_step = m_doc["jobs"][meta["job_id"]]["steps"][meta["step_index"]]
-        m_step["with"] = CommentedMap({"ref": "refs/pull/${{ github.event.issue.number }}/merge"})
+        if not isinstance(m_step.get("with"), dict):
+            m_step["with"] = CommentedMap()
+        m_step["with"]["ref"] = "refs/pull/${{ github.event.issue.number }}/merge"
         return (
             _dump_rt(y, m_doc),
             _dump_rt(y, t_doc),

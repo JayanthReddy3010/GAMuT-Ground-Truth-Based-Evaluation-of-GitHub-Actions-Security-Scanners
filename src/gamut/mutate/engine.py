@@ -60,18 +60,67 @@ def unified_diff_text(a_text: str, b_text: str, a_name: str, b_name: str) -> str
 
 
 def _changed_line_span(diff_text: str, fallback_start: int, fallback_end: int) -> tuple[int, int]:
-    starts: list[int] = []
-    ends: list[int] = []
+    """Compute tight 1-based [start, end] line span from actual changed lines in unified diff.
+
+    Avoids unified-diff context padding and multi-hunk spanning (e.g. T1 modifying both
+    ``on:`` and a distant step) by collecting changed lines per hunk and selecting the
+    hunk(s) associated with ``[fallback_start, fallback_end]``.
+    """
+    hunk_spans: list[tuple[int, int]] = []
+    cur_new: int | None = None
+    hunk_changed: list[int] = []
+    hunk_deleted: list[int] = []
+
+    def _flush_hunk() -> None:
+        if hunk_changed:
+            hunk_spans.append((min(hunk_changed), max(hunk_changed)))
+        elif hunk_deleted:
+            pt = max(1, min(hunk_deleted))
+            hunk_spans.append((pt, pt))
+
     for line in diff_text.splitlines():
         m = HUNK_RE.match(line)
         if m:
-            s = int(m.group(1))
-            count = int(m.group(2)) if m.group(2) is not None else 1
-            starts.append(s)
-            ends.append(max(s, s + max(count, 1) - 1))
-    if not starts:
+            if cur_new is not None:
+                _flush_hunk()
+            cur_new = int(m.group(1))
+            hunk_changed = []
+            hunk_deleted = []
+            continue
+        if cur_new is None:
+            continue
+        if line.startswith("+++") or line.startswith("---"):
+            continue
+        if line.startswith("+"):
+            hunk_changed.append(max(1, cur_new))
+            cur_new += 1
+        elif line.startswith("-"):
+            hunk_deleted.append(max(1, cur_new))
+        elif line.startswith(" ") or line == "":
+            cur_new += 1
+
+    if cur_new is not None:
+        _flush_hunk()
+
+    if not hunk_spans:
         return fallback_start, fallback_end
-    return min(starts), max(ends)
+    if len(hunk_spans) == 1:
+        return hunk_spans[0]
+
+    overlapping = [
+        (s, e) for s, e in hunk_spans if not (e < fallback_start or s > fallback_end)
+    ]
+    if overlapping:
+        return min(s for s, _ in overlapping), max(e for _, e in overlapping)
+
+    # Otherwise pick the hunk closest to [fallback_start, fallback_end]
+    return min(
+        hunk_spans,
+        key=lambda se: (
+            max(0, max(se[0] - fallback_end, fallback_start - se[1])),
+            se[0],
+        ),
+    )
 
 
 def generate_mutation(

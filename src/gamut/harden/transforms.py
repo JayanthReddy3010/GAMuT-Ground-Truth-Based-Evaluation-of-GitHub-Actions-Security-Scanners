@@ -8,7 +8,12 @@ from typing import Any
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap
 
-from gamut.mutate.contexts import ATTACKER_CONTEXTS, EXPR_RE, SYNTHETIC_TOKEN_RE
+from gamut.mutate.contexts import (
+    ATTACKER_CONTEXTS,
+    DISPATCH_INPUT_PREFIXES,
+    EXPR_RE,
+    SYNTHETIC_TOKEN_RE,
+)
 from gamut.mutate.registry import TargetCandidate, get_operator
 
 
@@ -55,7 +60,9 @@ def harden_workflow(
         step = jobs[meta["job_id"]]["steps"][meta["step_index"]]
         run_val = step.get("run", "")
         for expr in EXPR_RE.findall(run_val):
-            if any(ctx in expr for ctx in ATTACKER_CONTEXTS):
+            if any(ctx in expr for ctx in ATTACKER_CONTEXTS) or any(
+                p in expr for p in DISPATCH_INPUT_PREFIXES
+            ):
                 raise ValueError(
                     f"Target {target.target_path} already contains untrusted expression: {expr}"
                 )
@@ -77,11 +84,12 @@ def harden_workflow(
                 sc["GAMUT_TOKEN"] = "${{ secrets.GAMUT_TOKEN }}"
                 job["secrets"] = sc
         else:
-            step = jobs[meta["job_id"]]["steps"][meta["step_index"]]
-            env_map = step.get("env")
-            if isinstance(env_map, dict):
-                for k, v in list(env_map.items()):
-                    if isinstance(v, str) and SYNTHETIC_TOKEN_RE.search(v):
-                        env_map[k] = "${{ secrets.GAMUT_TOKEN }}"
+            job = jobs[meta["job_id"]]
+            step = job["steps"][meta["step_index"]]
+            for env_map in (doc.get("env"), job.get("env"), step.get("env")):
+                if isinstance(env_map, dict):
+                    for k, v in list(env_map.items()):
+                        if isinstance(v, str) and SYNTHETIC_TOKEN_RE.search(v):
+                            env_map[k] = "${{ secrets.GAMUT_TOKEN }}"
 
     return _dump_rt(y, doc)

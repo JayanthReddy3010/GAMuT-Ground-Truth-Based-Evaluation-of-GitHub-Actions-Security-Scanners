@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -134,6 +135,57 @@ def _line_of(node: Any, fallback: int = 1) -> int:
     return (lc.line + 1) if lc is not None else fallback
 
 
+def _select_dispatch_input(on_block: Any) -> str | None:
+    """Return the first declared string-compatible workflow_dispatch input name, if any."""
+    if not isinstance(on_block, dict):
+        return None
+    wd = on_block.get("workflow_dispatch")
+    if not isinstance(wd, dict):
+        return None
+    inputs = wd.get("inputs")
+    if not isinstance(inputs, dict):
+        return None
+    for name, spec in inputs.items():
+        if not isinstance(name, str) or not name:
+            continue
+        if spec is None or not isinstance(spec, dict):
+            return name
+        in_type = spec.get("type")
+        if in_type is None or str(in_type) in ("string", "choice"):
+            return name
+    return None
+
+
+def _select_event_context(on_block: Any) -> tuple[str, str] | None:
+    """Return (attacker_context, env_var) valid for the workflow's triggers."""
+    if isinstance(on_block, dict):
+        keys = set(on_block.keys())
+    elif isinstance(on_block, list):
+        keys = set(str(k) for k in on_block)
+    elif isinstance(on_block, str):
+        keys = {on_block}
+    else:
+        return None
+
+    if "pull_request" in keys or "pull_request_target" in keys:
+        return "github.event.pull_request.title", "PR_TITLE"
+    if "issue_comment" in keys:
+        return "github.event.comment.body", "COMMENT_BODY"
+    if "issues" in keys:
+        return "github.event.issue.title", "ISSUE_TITLE"
+    return None
+
+
+def _ends_with_terminating_exit(run_script: str) -> bool:
+    """Return True if the last non-empty, non-comment line is an unconditional exit/return."""
+    for raw_line in reversed(run_script.splitlines()):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        return bool(re.match(r"^(?:exit|return)(?:\s|;|$)", stripped))
+    return False
+
+
 def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandidate]:
     """Discover eligible targets for operator_id in a workflow YAML."""
     op = get_operator(operator_id)
@@ -161,7 +213,20 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
         if not isinstance(job, dict):
             continue
         j_line = _line_of(job)
-        if op.operator_id in ("P2", "P3"):
+        if op.operator_id == "P2":
+            # Exclude external/local reusable-workflow caller jobs (§25.3: callee is not inspected).
+            if not isinstance(job.get("uses"), str):
+                targets.append(
+                    TargetCandidate(
+                        f"jobs.{job_id}.permissions",
+                        f"jobs.{job_id}.permissions",
+                        f"Job {job_id} permissions",
+                        j_line,
+                        j_line,
+                        {"job_id": job_id},
+                    )
+                )
+        elif op.operator_id == "P3":
             targets.append(
                 TargetCandidate(
                     f"jobs.{job_id}.permissions",
@@ -187,21 +252,24 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                     {"job_id": job_id},
                 )
             )
-        elif (
-            op.operator_id == "U3"
-            and isinstance(job.get("container"), str)
-            and IMAGE_DIGEST_RE.search(job["container"])
-        ):
-            targets.append(
-                TargetCandidate(
-                    f"jobs.{job_id}.container",
-                    f"jobs.{job_id}.container",
-                    f"Pinned container in {job_id}",
-                    j_line,
-                    j_line,
-                    {"job_id": job_id},
-                )
+        elif op.operator_id == "U3":
+            container = job.get("container")
+            container_img = (
+                container
+                if isinstance(container, str)
+                else (container.get("image") if isinstance(container, dict) else None)
             )
+            if isinstance(container_img, str) and IMAGE_DIGEST_RE.search(container_img):
+                targets.append(
+                    TargetCandidate(
+                        f"jobs.{job_id}.container",
+                        f"jobs.{job_id}.container",
+                        f"Pinned container in {job_id}",
+                        j_line,
+                        j_line,
+                        {"job_id": job_id},
+                    )
+                )
 
         steps = job.get("steps") or []
         if not isinstance(steps, list):
@@ -211,11 +279,10 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                 continue
             s_line = _line_of(step, j_line)
             meta = {"job_id": job_id, "step_index": idx}
-            pr_triggers = ("pull_request", "pull_request_target", "issues", "issue_comment")
             if op.operator_id in ("I1", "I3") and isinstance(step.get("run"), str):
-                if (
-                    isinstance(on_block, dict) and any(k in on_block for k in pr_triggers)
-                ) or on_block in pr_triggers:
+                ev = _select_event_context(on_block)
+                if ev is not None:
+                    event_ctx, env_var = ev
                     targets.append(
                         TargetCandidate(
                             f"jobs.{job_id}.steps[{idx}]",
@@ -223,11 +290,12 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                             f"run: step {idx} in {job_id}",
                             s_line,
                             s_line,
-                            meta,
+                            {**meta, "event_context": event_ctx, "env_var": env_var},
                         )
                     )
             elif op.operator_id == "I2" and isinstance(step.get("run"), str):
-                if isinstance(on_block, dict) and "workflow_dispatch" in on_block:
+                dispatch_input = _select_dispatch_input(on_block)
+                if dispatch_input is not None:
                     targets.append(
                         TargetCandidate(
                             f"jobs.{job_id}.steps[{idx}]",
@@ -235,7 +303,7 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                             f"dispatch run: step {idx} in {job_id}",
                             s_line,
                             s_line,
-                            meta,
+                            {**meta, "dispatch_input": dispatch_input},
                         )
                     )
             elif (
@@ -261,11 +329,15 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                 and "actions/checkout" in step["uses"]
             ):
                 has_pr = (
-                    isinstance(on_block, dict) and "pull_request" in on_block
-                ) or on_block == "pull_request"
+                    (isinstance(on_block, dict) and "pull_request" in on_block)
+                    or (isinstance(on_block, list) and "pull_request" in on_block)
+                    or on_block == "pull_request"
+                )
                 has_ic = (
-                    isinstance(on_block, dict) and "issue_comment" in on_block
-                ) or on_block == "issue_comment"
+                    (isinstance(on_block, dict) and "issue_comment" in on_block)
+                    or (isinstance(on_block, list) and "issue_comment" in on_block)
+                    or on_block == "issue_comment"
+                )
                 if (op.operator_id == "T1" and has_pr) or (op.operator_id == "T2" and has_ic):
                     targets.append(
                         TargetCandidate(
@@ -277,7 +349,7 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                             meta,
                         )
                     )
-            elif op.operator_id in ("S1", "S3") and isinstance(step.get("run"), str):
+            elif op.operator_id == "S1" and isinstance(step.get("run"), str):
                 targets.append(
                     TargetCandidate(
                         f"jobs.{job_id}.steps[{idx}]",
@@ -288,4 +360,16 @@ def discover_targets(workflow_yaml: str, operator_id: str) -> list[TargetCandida
                         meta,
                     )
                 )
+            elif op.operator_id == "S3" and isinstance(step.get("run"), str):
+                if not _ends_with_terminating_exit(step["run"]):
+                    targets.append(
+                        TargetCandidate(
+                            f"jobs.{job_id}.steps[{idx}]",
+                            f"jobs.{job_id}.steps[{idx}].env",
+                            f"Step {idx} in {job_id}",
+                            s_line,
+                            s_line,
+                            meta,
+                        )
+                    )
     return targets

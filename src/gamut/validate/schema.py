@@ -16,6 +16,7 @@ from ruamel.yaml.error import YAMLError
 
 MAX_WORKFLOW_BYTES = 512 * 1024
 MAX_ALIAS_TOKENS = 64
+MAX_YAML_DEPTH = 64
 _ALIAS_OR_ANCHOR_RE = re.compile(r"(?:^|[\s\[{,])([&*][A-Za-z0-9_-]+)")
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SCHEMA_PATH = _REPO_ROOT / "data" / "schemas" / "github-workflow.json"
@@ -30,17 +31,42 @@ class SchemaCheckResult:
     errors: tuple[str, ...] = ()
 
 
-def _to_json_compatible(value: Any) -> Any:
-    """Normalize YAML-parsed Python structures for JSON Schema validation."""
+class _YamlSafetyError(ValueError):
+    """Raised when parsed YAML contains cyclic aliases or excessive nesting."""
+
+
+def _to_json_compatible(
+    value: Any,
+    _seen: set[int] | None = None,
+    _depth: int = 0,
+) -> Any:
+    """Normalize YAML-parsed Python structures with cycle and depth guards."""
+    if _depth > MAX_YAML_DEPTH:
+        raise _YamlSafetyError("yaml_nesting_depth_exceeded")
+    seen = _seen if _seen is not None else set()
     if isinstance(value, dict):
-        normalized: dict[str, Any] = {}
-        for k, v in value.items():
-            # YAML 1.1 unquoted `on:` parses as boolean True in some loaders.
-            key = "on" if k is True else ("off" if k is False else str(k))
-            normalized[key] = _to_json_compatible(v)
-        return normalized
+        obj_id = id(value)
+        if obj_id in seen:
+            raise _YamlSafetyError("yaml_recursive_alias_detected")
+        seen.add(obj_id)
+        try:
+            normalized: dict[str, Any] = {}
+            for k, v in value.items():
+                # YAML 1.1 unquoted `on:` parses as boolean True in some loaders.
+                key = "on" if k is True else ("off" if k is False else str(k))
+                normalized[key] = _to_json_compatible(v, seen, _depth + 1)
+            return normalized
+        finally:
+            seen.discard(obj_id)
     if isinstance(value, list):
-        return [_to_json_compatible(item) for item in value]
+        obj_id = id(value)
+        if obj_id in seen:
+            raise _YamlSafetyError("yaml_recursive_alias_detected")
+        seen.add(obj_id)
+        try:
+            return [_to_json_compatible(item, seen, _depth + 1) for item in value]
+        finally:
+            seen.discard(obj_id)
     if isinstance(value, (datetime, date)):
         return value.isoformat()
     return value
@@ -74,7 +100,13 @@ def parse_safe_yaml(workflow_yaml: str) -> tuple[dict[str, Any] | None, SchemaCh
             reason="workflow_root_must_be_mapping",
         )
 
-    normalized = _to_json_compatible(loaded)
+    try:
+        normalized = _to_json_compatible(loaded)
+    except _YamlSafetyError as exc:
+        return None, SchemaCheckResult(
+            passed=False,
+            reason=str(exc),
+        )
     return normalized, SchemaCheckResult(passed=True, reason="ok")
 
 

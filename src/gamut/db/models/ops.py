@@ -16,11 +16,13 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    and_,
     func,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.sql.elements import ColumnElement
 
 from gamut.db.base import Base
 
@@ -59,6 +61,14 @@ class Experiment(Base):
     promotion_log: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+def part_a_benchmark_predicate() -> ColumnElement[bool]:
+    """Match Part A benchmark experiments, excluding Part B (manifest.part == 'B')."""
+    return and_(
+        Experiment.source == "benchmark",
+        Experiment.manifest["part"].astext.is_distinct_from("B"),
     )
 
 

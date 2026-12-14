@@ -207,6 +207,29 @@ CREATE TRIGGER trg_finding_label_immutability
   FOR EACH ROW EXECUTE FUNCTION public.trg_fn_finding_label_immutability();
 
 -- 6. match: helper + full differential-evidence validation trigger
+CREATE OR REPLACE FUNCTION public._gamut_normalise_match_path(
+  p_path TEXT
+) RETURNS TEXT
+LANGUAGE plpgsql
+IMMUTABLE
+AS $$
+DECLARE
+  v_p TEXT;
+BEGIN
+  IF p_path IS NULL THEN
+    RETURN '';
+  END IF;
+  v_p := replace(btrim(p_path), '\', '/');
+  IF left(v_p, 6) = '/work/' THEN
+    v_p := substr(v_p, 7);
+  END IF;
+  WHILE left(v_p, 2) = './' LOOP
+    v_p := substr(v_p, 3);
+  END LOOP;
+  RETURN ltrim(v_p, '/');
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION public._gamut_finding_matches_case(
   p_finding_id BIGINT,
   p_case_id    BIGINT,
@@ -229,12 +252,19 @@ BEGIN
     INTO v_c FROM public."case" WHERE id = p_case_id;
 
   IF v_f.mapped_class IS DISTINCT FROM v_c.class
-     OR v_f.file IS DISTINCT FROM v_c.expected_file
-     OR v_f.line_start IS NULL OR v_f.line_end IS NULL THEN
+     OR public._gamut_normalise_match_path(v_f.file)
+        IS DISTINCT FROM public._gamut_normalise_match_path(v_c.expected_file)
+     OR v_f.line_start IS NULL OR v_f.line_end IS NULL
+     OR v_f.line_start < 1 OR v_f.line_end < v_f.line_start THEN
     RETURN FALSE;
   END IF;
 
-  IF p_tolerance = 'whole_step' AND (v_c.validation ? 'step_range') THEN
+  IF p_tolerance = 'whole_step' THEN
+    IF NOT (v_c.validation ? 'step_range')
+       OR (v_c.validation->'step_range'->>'start') IS NULL
+       OR (v_c.validation->'step_range'->>'end') IS NULL THEN
+      RETURN FALSE;
+    END IF;
     v_s := (v_c.validation->'step_range'->>'start')::INT;
     v_e := (v_c.validation->'step_range'->>'end')::INT;
     v_tol := 0;
@@ -317,10 +347,10 @@ BEGIN
   IF NEW.outcome = 'failed_or_timed_out' THEN
     IF NEW.mutant_execution_id IS NOT NULL AND NEW.hardened_execution_id IS NOT NULL
        AND NEW.twin_execution_id IS NOT NULL
-       AND v_ex_m.status NOT IN ('failed', 'timed_out', 'incomplete')
-       AND v_ex_h.status NOT IN ('failed', 'timed_out', 'incomplete')
-       AND v_ex_t.status NOT IN ('failed', 'timed_out', 'incomplete') THEN
-      RAISE EXCEPTION 'failed_or_timed_out requires missing or failed/timed_out/incomplete execution';
+       AND v_ex_m.status NOT IN ('failed', 'timed_out', 'incomplete', 'skipped')
+       AND v_ex_h.status NOT IN ('failed', 'timed_out', 'incomplete', 'skipped')
+       AND v_ex_t.status NOT IN ('failed', 'timed_out', 'incomplete', 'skipped') THEN
+      RAISE EXCEPTION 'failed_or_timed_out requires missing or failed/timed_out/incomplete/skipped execution';
     END IF;
     RETURN NEW;
   END IF;
@@ -330,6 +360,14 @@ BEGIN
      OR v_ex_h.status NOT IN ('completed_with_findings', 'completed_zero_findings')
      OR v_ex_t.status NOT IN ('completed_with_findings', 'completed_zero_findings') THEN
     RAISE EXCEPTION 'Outcome % requires all 3 canonical executions to be completed', NEW.outcome;
+  END IF;
+
+  IF NEW.tolerance_used = 'whole_step' AND (
+       NOT (v_case.validation ? 'step_range')
+       OR (v_case.validation->'step_range'->>'start') IS NULL
+       OR (v_case.validation->'step_range'->>'end') IS NULL
+     ) THEN
+    RAISE EXCEPTION 'whole_step evaluable outcome requires validation.step_range';
   END IF;
 
   SELECT EXISTS (
@@ -368,7 +406,8 @@ BEGIN
     END IF;
     SELECT mapped_class, file INTO v_f_m FROM public.finding WHERE id = NEW.matched_finding_id;
     IF v_f_m.mapped_class IS DISTINCT FROM v_case.class
-       OR v_f_m.file IS DISTINCT FROM v_case.expected_file
+       OR public._gamut_normalise_match_path(v_f_m.file)
+          IS DISTINCT FROM public._gamut_normalise_match_path(v_case.expected_file)
        OR public._gamut_finding_matches_case(NEW.matched_finding_id, NEW.case_id, NEW.tolerance_used) THEN
       RAISE EXCEPTION 'wrong_location finding % must match class & expected_file outside tolerance', NEW.matched_finding_id;
     END IF;
@@ -377,7 +416,7 @@ BEGIN
       RAISE EXCEPTION 'related_non_matching prohibited when hardened or twin has a matching finding';
     END IF;
     SELECT file INTO v_f_m FROM public.finding WHERE id = NEW.matched_finding_id;
-    IF v_f_m.file = v_case.expected_file
+    IF public._gamut_normalise_match_path(v_f_m.file) = public._gamut_normalise_match_path(v_case.expected_file)
        AND public._gamut_finding_matches_case(NEW.matched_finding_id, NEW.case_id, NEW.tolerance_used) THEN
       RAISE EXCEPTION 'related_non_matching finding % cannot match the primary target', NEW.matched_finding_id;
     END IF;

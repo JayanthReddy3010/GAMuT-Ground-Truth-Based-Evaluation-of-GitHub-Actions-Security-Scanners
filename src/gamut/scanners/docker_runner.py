@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 import time
+import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -44,19 +45,26 @@ def build_docker_argv(
     mounts: tuple[str, ...],
     scanner_args: tuple[str, ...],
     env: dict[str, str] | None = None,
+    container_name: str | None = None,
 ) -> tuple[str, ...]:
     """Build a hardened, non-privileged `docker run` argument vector."""
     argv: list[str] = [
         "docker",
         "run",
         "--rm",
-        f"--network={cfg.network}",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges",
-        f"--cpus={cfg.cpus}",
-        f"--memory={cfg.memory}",
-        f"--pids-limit={cfg.pids_limit}",
     ]
+    if container_name:
+        argv.extend(["--name", container_name])
+    argv.extend(
+        [
+            f"--network={cfg.network}",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            f"--cpus={cfg.cpus}",
+            f"--memory={cfg.memory}",
+            f"--pids-limit={cfg.pids_limit}",
+        ]
+    )
     if cfg.read_only_root:
         argv.append("--read-only")
     for k, v in sorted((env or {}).items()):
@@ -66,6 +74,29 @@ def build_docker_argv(
     argv.append(spec.image)
     argv.extend(scanner_args)
     return tuple(argv)
+
+
+def _cleanup_docker_container(container_name: str) -> str | None:
+    """Stop and remove a timed-out scanner container by its unique name."""
+    errors: list[str] = []
+    for cmd in (
+        ["docker", "stop", "-t", "2", container_name],
+        ["docker", "rm", "-f", container_name],
+    ):
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if proc.returncode != 0:
+                msg = (proc.stderr or proc.stdout or "").strip()
+                if "No such container" not in msg:
+                    errors.append(f"{cmd[1]}:{msg or proc.returncode}")
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            errors.append(f"{cmd[1]}:{exc}")
+    return ";".join(errors) if errors else None
 
 
 def run_docker_scanner(
@@ -93,8 +124,14 @@ def run_docker_scanner(
             infra_error=f"image_digest_mismatch_or_missing:{spec.image}@{spec.image_digest}",
         )
 
+    container_name = f"gamut-scan-{uuid.uuid4().hex[:12]}"
     argv = build_docker_argv(
-        spec=spec, cfg=cfg, mounts=mounts, scanner_args=scanner_args, env=env
+        spec=spec,
+        cfg=cfg,
+        mounts=mounts,
+        scanner_args=scanner_args,
+        env=env,
+        container_name=container_name,
     )
     try:
         proc = subprocess.run(
@@ -117,6 +154,7 @@ def run_docker_scanner(
         )
     except subprocess.TimeoutExpired as exc:
         runtime_ms = max(0, int((time.monotonic() - t0) * 1000))
+        cleanup_err = _cleanup_docker_container(container_name)
         out_s = (
             exc.stdout.decode("utf-8", errors="replace")
             if isinstance(exc.stdout, bytes)
@@ -127,6 +165,9 @@ def run_docker_scanner(
             if isinstance(exc.stderr, bytes)
             else (exc.stderr or "")
         )
+        infra = f"timeout_after_{cfg.timeout_seconds}s"
+        if cleanup_err:
+            infra = f"{infra};cleanup_error:{cleanup_err}"
         return DockerRunOutput(
             argv=argv,
             started_at=started_at,
@@ -135,7 +176,7 @@ def run_docker_scanner(
             stdout=out_s,
             stderr=err_s,
             timed_out=True,
-            infra_error=f"timeout_after_{cfg.timeout_seconds}s",
+            infra_error=infra,
         )
     except OSError as exc:
         runtime_ms = max(0, int((time.monotonic() - t0) * 1000))

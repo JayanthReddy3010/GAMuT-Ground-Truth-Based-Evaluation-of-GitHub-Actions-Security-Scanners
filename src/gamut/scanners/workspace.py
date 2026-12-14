@@ -95,12 +95,12 @@ def prepare_workspace(
             is_repo = True
             rel_out = norm_primary
         else:
-            fname = Path(norm_primary).name
-            target_file = root / fname
+            target_file = root / norm_primary
+            target_file.parent.mkdir(parents=True, exist_ok=True)
             target_file.write_text(workflow_yaml, encoding="utf-8")
             files_count = 1
             is_repo = False
-            rel_out = fname
+            rel_out = norm_primary
 
         _make_world_readable(root)
         input_hash = hashlib.sha256(workflow_yaml.encode("utf-8")).hexdigest()

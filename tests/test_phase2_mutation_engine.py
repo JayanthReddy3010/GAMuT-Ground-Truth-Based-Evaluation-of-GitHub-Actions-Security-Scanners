@@ -246,3 +246,208 @@ jobs:
     artifact = generate_mutation(wf, "U1", targets[0].target_path)
     assert "actions/checkout@v4.1.1" in artifact.mutant_yaml
     assert "actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11" in artifact.twin_yaml
+
+
+def test_effective_job_permissions_merges_workflow_write_all() -> None:
+    wf = """\
+name: Perms
+on: [push]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+"""
+    hit, reason = evaluate_semantic_predicate(wf, "P2", "jobs.build.permissions")
+    assert hit is True
+    assert reason == "effective_permissions_write_all"
+
+
+def test_changed_line_span_handles_single_multi_adjacent_noop_and_boundary() -> None:
+    from gamut.mutate.engine import _changed_line_span, unified_diff_text
+
+    # 1. Single-hunk: tight span (no 3-line diff context padding)
+    a1 = "\n".join(f"line {i}" for i in range(1, 21)) + "\n"
+    b1 = "\n".join(
+        "MUTATED" if i == 10 else f"line {i}" for i in range(1, 21)
+    ) + "\n"
+    assert _changed_line_span(unified_diff_text(a1, b1, "h", "m"), 1, 20) == (10, 10)
+
+    # 2. Two-hunk (e.g., T1 changing `on:` at line 2 and step at lines 35-36)
+    a2 = "\n".join(f"line {i}" for i in range(1, 45)) + "\n"
+    b2 = "\n".join(
+        "on: pull_request_target"
+        if i == 2
+        else ("ref: head" if i in (35, 36) else f"line {i}")
+        for i in range(1, 45)
+    ) + "\n"
+    assert _changed_line_span(unified_diff_text(a2, b2, "h", "m"), 34, 38) == (35, 36)
+
+    # 3. Three-hunk: selects primary target hunk instead of spanning 2..42
+    b3 = "\n".join(
+        "hunk1"
+        if i == 2
+        else ("hunk2" if i == 20 else ("hunk3" if i == 42 else f"line {i}"))
+        for i in range(1, 45)
+    ) + "\n"
+    assert _changed_line_span(unified_diff_text(a2, b3, "h", "m"), 19, 22) == (20, 20)
+
+    # 4. Adjacent hunks both overlapping fallback target range merge tightly
+    b_adj = "\n".join(
+        "chg1" if i == 10 else ("chg2" if i == 19 else f"line {i}")
+        for i in range(1, 30)
+    ) + "\n"
+    assert _changed_line_span(unified_diff_text(a2[: len(b_adj)], b_adj, "h", "m"), 9, 21) == (
+        10,
+        19,
+    )
+
+    # 5. No-op diff falls back to target span
+    assert _changed_line_span("", 7, 11) == (7, 11)
+
+    # 6. Pure deletion at boundary (line 1 deleted) clamps to >= 1
+    diff_del = unified_diff_text("line 1\nline 2\nline 3\n", "line 2\nline 3\n", "h", "m")
+    assert _changed_line_span(diff_del, 1, 2) == (1, 1)
+
+
+def test_def06_harden_and_mutate_edge_cases() -> None:
+    import pytest
+
+    from gamut.harden.transforms import harden_workflow
+    from gamut.mutate.contexts import SYNTHETIC_GITHUB_TOKEN
+
+    # 1. I2 hardening rejects pre-existing dispatch input expression
+    wf_i2 = """\
+name: Dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      env_name:
+        type: string
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.env_name }}"
+"""
+    i2_targets = discover_targets(wf_i2, "I2")
+    assert len(i2_targets) == 1
+    with pytest.raises(ValueError, match="already contains untrusted expression"):
+        harden_workflow(wf_i2, "I2", i2_targets[0])
+
+    # 2. S1 hardening scrubs synthetic token in job.env
+    wf_s1 = f"""\
+name: Secrets
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: {SYNTHETIC_GITHUB_TOKEN}
+    steps:
+      - run: echo ok
+"""
+    s1_targets = discover_targets(wf_s1, "S1")
+    assert len(s1_targets) == 1
+    hardened_s1 = harden_workflow(wf_s1, "S1", s1_targets[0])
+    assert SYNTHETIC_GITHUB_TOKEN not in hardened_s1
+    assert "${{ secrets.GAMUT_TOKEN }}" in hardened_s1
+
+    # 3. T1 with list `on:` and existing `with:` keys preserves `fetch-depth: 0`
+    wf_t1 = """\
+name: ListTrigger
+on: [pull_request, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+        with:
+          fetch-depth: 0
+"""
+    t1_targets = discover_targets(wf_t1, "T1")
+    assert len(t1_targets) == 1
+    art_t1 = generate_mutation(wf_t1, "T1", t1_targets[0].target_path)
+    assert "pull_request_target" in art_t1.mutant_yaml
+    assert "fetch-depth: 0" in art_t1.mutant_yaml
+    assert "github.event.pull_request.head.sha" in art_t1.mutant_yaml
+
+    # 4. U3 with dict `container:` mutates image to :latest and preserves container.env
+    wf_u3 = """\
+name: DictContainer
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: node:20@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      env:
+        NODE_ENV: test
+    steps:
+      - run: node -v
+"""
+    u3_targets = discover_targets(wf_u3, "U3")
+    assert len(u3_targets) == 1
+    art_u3 = generate_mutation(wf_u3, "U3", u3_targets[0].target_path)
+    assert "node:latest" in art_u3.mutant_yaml
+    assert "NODE_ENV: test" in art_u3.mutant_yaml
+    assert "NODE_ENV: test" in art_u3.twin_yaml
+
+
+def test_def07_s3_same_line_heredoc_and_context_trigger_validation() -> None:
+    from gamut.validate.predicates import _is_context_valid_for_triggers
+
+    # Unrelated / unknown context fails closed
+    assert _is_context_valid_for_triggers("github.event.unknown.field", {"push"}) is False
+    assert (
+        _is_context_valid_for_triggers("github.event.pull_request.title", {"pull_request"})
+        is True
+    )
+    assert _is_context_valid_for_triggers("github.event.pull_request.title", {"push"}) is False
+
+    # S3 negative: unrelated echo + secret in comment or separate assignment does NOT trigger
+    wf_neg = """\
+name: S3Neg
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "starting"
+          # ${{ secrets.GAMUT_TOKEN }}
+          curl -H "Authorization: Bearer ${{ secrets.GAMUT_TOKEN }}" https://example.com
+"""
+    hit, _ = evaluate_semantic_predicate(wf_neg, "S3", "jobs.build.steps[0]")
+    assert hit is False
+
+    # S3 positive: echo on same line
+    wf_pos = """\
+name: S3Pos
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "${{ secrets.GAMUT_TOKEN }}"
+"""
+    hit_pos, _ = evaluate_semantic_predicate(wf_pos, "S3", "jobs.build.steps[0]")
+    assert hit_pos is True
+
+    # S3 positive: heredoc into GITHUB_ENV
+    wf_heredoc = """\
+name: S3Heredoc
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat <<EOF >> "$GITHUB_ENV"
+          TOKEN=${{ secrets.GAMUT_TOKEN }}
+          EOF
+"""
+    hit_hd, _ = evaluate_semantic_predicate(wf_heredoc, "S3", "jobs.build.steps[0]")
+    assert hit_hd is True

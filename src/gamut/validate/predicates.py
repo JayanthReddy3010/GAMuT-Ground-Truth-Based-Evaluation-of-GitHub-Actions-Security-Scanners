@@ -82,23 +82,119 @@ def _is_checkout_step(step: dict[str, Any]) -> bool:
     return isinstance(uses, str) and "actions/checkout@" in uses
 
 
+def _trigger_names(doc: dict[str, Any]) -> set[str]:
+    on_block = doc.get("on")
+    if isinstance(on_block, str):
+        return {on_block}
+    if isinstance(on_block, list):
+        return {str(k) for k in on_block}
+    if isinstance(on_block, dict):
+        return {str(k) for k in on_block.keys()}
+    return set()
+
+
+def _is_context_valid_for_triggers(expr: str, triggers: set[str]) -> bool:
+    """Verify attacker-controlled event context is populated by the workflow's triggers."""
+    if "github.event.pull_request." in expr or "github.head_ref" in expr:
+        return "pull_request" in triggers or "pull_request_target" in triggers
+    if "github.event.comment." in expr:
+        return "issue_comment" in triggers or "pull_request_review_comment" in triggers
+    if "github.event.issue." in expr:
+        return "issues" in triggers or "issue_comment" in triggers
+    if "github.event.review." in expr:
+        return "pull_request_review" in triggers
+    if "github.event.review_comment." in expr:
+        return "pull_request_review_comment" in triggers
+    if "github.event.discussion." in expr:
+        return "discussion" in triggers or "discussion_comment" in triggers
+    return False
+
+
+def _declared_dispatch_inputs(doc: dict[str, Any]) -> set[str]:
+    on_block = doc.get("on")
+    if not isinstance(on_block, dict):
+        return set()
+    wd = on_block.get("workflow_dispatch")
+    if not isinstance(wd, dict):
+        return set()
+    inputs = wd.get("inputs")
+    if not isinstance(inputs, dict):
+        return set()
+    return {str(k) for k in inputs.keys() if isinstance(k, str) and k}
+
+
+def _is_dispatch_input_declared(expr: str, declared: set[str]) -> bool:
+    for prefix in DISPATCH_INPUT_PREFIXES:
+        if expr.startswith(prefix):
+            name = expr[len(prefix) :].split(".", 1)[0].strip()
+            return name in declared
+    return False
+
+
+def _has_unsafe_github_env_write(step: dict[str, Any], run_text: str) -> bool:
+    """Return True if untrusted env var is written to GITHUB_ENV/OUTPUT without newline strip."""
+    if "GITHUB_ENV" not in run_text and "GITHUB_OUTPUT" not in run_text:
+        return False
+    env = step.get("env")
+    if not isinstance(env, dict):
+        return False
+    untrusted_vars = [
+        str(k)
+        for k, v in env.items()
+        if isinstance(v, str)
+        and any(_is_attacker_expr(e) or _is_dispatch_expr(e) for e in _expr_tokens(v))
+    ]
+    if not untrusted_vars:
+        return False
+    has_newline_strip = "tr " in run_text and ("\\n" in run_text or "\\r" in run_text)
+    has_heredoc = "<<" in run_text
+    for var in untrusted_vars:
+        if f"${var}" in run_text or f"${{{var}}}" in run_text:
+            if not (has_newline_strip and has_heredoc):
+                return True
+    return False
+
+
 def _eval_injection(operator_id: str, doc: dict[str, Any], target_path: str) -> tuple[bool, str]:
     step = _resolve_step(doc, target_path)
     if step is None or not isinstance(step.get("run"), str):
         return False, "target_step_run_missing"
     run_text = step["run"]
     exprs = _expr_tokens(run_text)
+    triggers = _trigger_names(doc)
     if operator_id == "I1":
-        hit = any(_is_attacker_expr(e) for e in exprs)
-        return hit, "attacker_context_in_run" if hit else "no_attacker_context_in_run"
+        valid_attacker = [
+            e for e in exprs if _is_attacker_expr(e) and _is_context_valid_for_triggers(e, triggers)
+        ]
+        hit = bool(valid_attacker)
+        return hit, "attacker_context_in_run" if hit else "no_valid_attacker_context_in_run"
     if operator_id == "I2":
-        hit = any(_is_dispatch_expr(e) for e in exprs)
-        return hit, "dispatch_input_in_run" if hit else "no_dispatch_input_in_run"
-    # I3: untrusted context written to GITHUB_ENV or GITHUB_OUTPUT
+        declared = _declared_dispatch_inputs(doc)
+        valid_dispatch = [
+            e for e in exprs if _is_dispatch_expr(e) and _is_dispatch_input_declared(e, declared)
+        ]
+        hit = bool(valid_dispatch)
+        return hit, "dispatch_input_in_run" if hit else "no_valid_dispatch_input_in_run"
+    # I3: untrusted context written directly to GITHUB_ENV/OUTPUT, or unsanitized env var write
     writes_env = "GITHUB_ENV" in run_text or "GITHUB_OUTPUT" in run_text
-    has_untrusted = any(_is_attacker_expr(e) or _is_dispatch_expr(e) for e in exprs)
-    hit = writes_env and has_untrusted
-    return hit, "untrusted_write_to_github_env" if hit else "no_untrusted_github_env_write"
+    has_valid_untrusted = any(
+        (_is_attacker_expr(e) and _is_context_valid_for_triggers(e, triggers))
+        or (_is_dispatch_expr(e) and _is_dispatch_input_declared(e, _declared_dispatch_inputs(doc)))
+        for e in exprs
+    )
+    if writes_env and has_valid_untrusted:
+        return True, "untrusted_write_to_github_env"
+    if _has_unsafe_github_env_write(step, run_text):
+        return True, "unsanitized_github_env_write"
+    return False, "no_untrusted_github_env_write"
+
+
+def _effective_job_permissions(doc: dict[str, Any], job: dict[str, Any]) -> Any:
+    """Return effective job permissions after merging workflow and job levels (§6.4.3)."""
+    job_perms = job.get("permissions")
+    if job_perms is not None:
+        return job_perms
+    return doc.get("permissions")
 
 
 def _eval_permissions(operator_id: str, doc: dict[str, Any], target_path: str) -> tuple[bool, str]:
@@ -109,7 +205,9 @@ def _eval_permissions(operator_id: str, doc: dict[str, Any], target_path: str) -
     job = _resolve_job(doc, target_path)
     if job is None:
         return False, "target_job_missing"
-    perms = job.get("permissions")
+    perms = _effective_job_permissions(doc, job)
+    if perms == "write-all":
+        return True, "effective_permissions_write_all"
     if not isinstance(perms, dict):
         return False, "job_permissions_not_mapping"
     if operator_id == "P2":
@@ -204,9 +302,32 @@ def _eval_secrets(operator_id: str, doc: dict[str, Any], target_path: str) -> tu
     if step is None or not isinstance(step.get("run"), str):
         return False, "target_step_run_missing"
     run_text = step["run"]
-    has_secret_expr = any(e.startswith("secrets.") for e in _expr_tokens(run_text))
-    exposes = "echo " in run_text or "GITHUB_ENV" in run_text or "GITHUB_OUTPUT" in run_text
-    hit = has_secret_expr and exposes
+    sink_re = re.compile(r"\b(?:echo|printf)\b|GITHUB_ENV|GITHUB_OUTPUT")
+    heredoc_start_re = re.compile(
+        r"<<-?\s*['\"]?([A-Za-z0-9_]+)['\"]?.*(?:GITHUB_ENV|GITHUB_OUTPUT)"
+    )
+    in_heredoc_delim: str | None = None
+    hit = False
+    for raw_line in run_text.splitlines():
+        stripped = raw_line.strip()
+        if in_heredoc_delim is not None:
+            if stripped == in_heredoc_delim:
+                in_heredoc_delim = None
+                continue
+            if any(e.startswith("secrets.") for e in _expr_tokens(raw_line)):
+                hit = True
+                break
+            continue
+        if not stripped or stripped.startswith("#"):
+            continue
+        hd = heredoc_start_re.search(raw_line)
+        if hd:
+            in_heredoc_delim = hd.group(1)
+        if sink_re.search(raw_line) and any(
+            e.startswith("secrets.") for e in _expr_tokens(raw_line)
+        ):
+            hit = True
+            break
     return hit, "secret_exposed_in_run" if hit else "no_secret_exposure_in_run"
 
 
