@@ -31,6 +31,24 @@ export default function AiInsightsTab() {
   const [mapRes, setMapRes] = useState<any>(null);
 
   const [scanners, setScanners] = useState<any[]>([]);
+  const [auditCallDetail, setAuditCallDetail] = useState<any>(null);
+  const [loadingOps, setLoadingOps] = useState<Record<string, boolean>>({});
+  const [lastFailedRetry, setLastFailedRetry] = useState<(() => void) | null>(null);
+
+  function setOpLoading(op: string, val: boolean) {
+    setLoadingOps((prev) => ({ ...prev, [op]: val }));
+  }
+
+  async function openAuditCall(callId: number) {
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/v1/ai/calls/${callId}`);
+      if (!res.ok) throw new Error(`Audit record HTTP ${res.status}`);
+      setAuditCallDetail(await res.json());
+    } catch (e: any) {
+      setErrorMsg(e?.message || "Failed to load AI audit record");
+    }
+  }
 
   useEffect(() => {
     fetch("/api/v1/ai/status")
@@ -55,27 +73,52 @@ export default function AiInsightsTab() {
 
   async function postJson(url: string, body: any) {
     setErrorMsg(null);
+    setLastFailedRetry(null);
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    const j = await res.json();
+    const rawText = await res.text();
+    let j: any = null;
+    try {
+      j = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      j = null;
+    }
     if (!res.ok) {
-      throw new Error(j?.error?.message || `HTTP ${res.status}`);
+      if (res.status === 502 && !j?.error) {
+        throw new Error(
+          "Backend API unreachable (HTTP 502 Bad Gateway). Ensure the FastAPI server is running on 127.0.0.1:8000."
+        );
+      }
+      if (j?.error?.code === "ai_provider_error") {
+        throw new Error(`AI provider error (HTTP 502): ${j.error.message}`);
+      }
+      throw new Error(j?.error?.message || `Request failed with HTTP ${res.status}`);
+    }
+    if (j === null) {
+      throw new Error("Received empty or invalid JSON response from backend.");
     }
     return j;
   }
 
   async function handleNarrative() {
+    if (loadingOps.narrative) return;
+    setOpLoading("narrative", true);
     try {
       setNarrativeRes(await postJson("/api/v1/ai/narrative", { scope: narScope, tolerance: narTol }));
     } catch (e: any) {
       setErrorMsg(e?.message || "Narrative failed");
+      setLastFailedRetry(() => () => handleNarrative());
+    } finally {
+      setOpLoading("narrative", false);
     }
   }
 
   async function handleWhyMissed() {
+    if (loadingOps.whyMissed) return;
+    setOpLoading("whyMissed", true);
     try {
       setWhyRes(
         await postJson("/api/v1/ai/why-missed", {
@@ -86,10 +129,15 @@ export default function AiInsightsTab() {
       );
     } catch (e: any) {
       setErrorMsg(e?.message || "Why-missed failed");
+      setLastFailedRetry(() => () => handleWhyMissed());
+    } finally {
+      setOpLoading("whyMissed", false);
     }
   }
 
   async function handleDraftFilter() {
+    if (loadingOps.filter) return;
+    setOpLoading("filter", true);
     try {
       const j = await postJson("/api/v1/ai/filter", { text: nlQuery });
       setFilterMeta(j);
@@ -97,35 +145,43 @@ export default function AiInsightsTab() {
       setExecutedWorkflows(null);
     } catch (e: any) {
       setErrorMsg(e?.message || "Filter draft failed");
+      setLastFailedRetry(() => () => handleDraftFilter());
+    } finally {
+      setOpLoading("filter", false);
     }
   }
 
   async function handleConfirmAndRunFilter() {
+    if (loadingOps.execFilter) return;
+    setOpLoading("execFilter", true);
     setErrorMsg(null);
+    setLastFailedRetry(null);
     try {
       const f = JSON.parse(draftedFilterJson);
-      const res = await fetch("/api/v1/workflows/filter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(f),
-      });
-      const j = await res.json();
-      if (!res.ok) throw new Error(j?.error?.message || `Workflow filter HTTP ${res.status}`);
-      setExecutedWorkflows(j);
+      setExecutedWorkflows(await postJson("/api/v1/workflows/filter", f));
     } catch (e: any) {
       setErrorMsg(e?.message || "Invalid edited filter JSON or query failed");
+    } finally {
+      setOpLoading("execFilter", false);
     }
   }
 
   async function handleCluster() {
+    if (loadingOps.cluster) return;
+    setOpLoading("cluster", true);
     try {
       setClusterRes(await postJson("/api/v1/ai/cluster", { part: clusterPart, limit: 30 }));
     } catch (e: any) {
       setErrorMsg(e?.message || "Clustering failed");
+      setLastFailedRetry(() => () => handleCluster());
+    } finally {
+      setOpLoading("cluster", false);
     }
   }
 
   async function handleMappingDraft() {
+    if (loadingOps.mapping) return;
+    setOpLoading("mapping", true);
     try {
       setMapRes(
         await postJson("/api/v1/ai/mapping-draft", {
@@ -136,6 +192,9 @@ export default function AiInsightsTab() {
       );
     } catch (e: any) {
       setErrorMsg(e?.message || "Mapping draft failed");
+      setLastFailedRetry(() => () => handleMappingDraft());
+    } finally {
+      setOpLoading("mapping", false);
     }
   }
 
@@ -150,8 +209,13 @@ export default function AiInsightsTab() {
       </div>
 
       {errorMsg && (
-        <div className="error-box" role="alert" data-testid="ai-error-box">
-          {errorMsg}
+        <div className="error-box" role="alert" data-testid="ai-error-box" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+          <span>{errorMsg}</span>
+          {lastFailedRetry && (
+            <button type="button" className="btn btn-sm" onClick={lastFailedRetry} disabled={Object.values(loadingOps).some(Boolean)} data-testid="ai-retry-btn">
+              Retry
+            </button>
+          )}
         </div>
       )}
 
@@ -169,8 +233,8 @@ export default function AiInsightsTab() {
             <option value="lines_5">lines_5</option>
             <option value="whole_step">whole_step</option>
           </select>
-          <button className="btn btn-primary" onClick={handleNarrative} data-testid="ai-narrative-btn">
-            Generate Narrative
+          <button className="btn btn-primary" onClick={handleNarrative} disabled={!!loadingOps.narrative} data-testid="ai-narrative-btn">
+            {loadingOps.narrative ? "Generating..." : "Generate Narrative"}
           </button>
         </div>
         {narrativeRes && (
@@ -178,7 +242,14 @@ export default function AiInsightsTab() {
             <span className="chip">{narrativeRes.label}</span>{" "}
             <span>Number Check: <strong>{String(narrativeRes.number_check?.passed)}</strong> ({narrativeRes.number_check?.checked_count} numbers verified)</span>
             <p style={{ whiteSpace: "pre-wrap" }}>{narrativeRes.narrative}</p>
-            <small>Call #{narrativeRes.call_id} | Evidence: <code>{JSON.stringify(narrativeRes.evidence_refs)}</code></small>
+            <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+              <small>Call #{narrativeRes.call_id} | Evidence: <code>{JSON.stringify(narrativeRes.evidence_refs)}</code></small>
+              {narrativeRes.call_id && (
+                <button type="button" className="btn btn-sm" onClick={() => openAuditCall(narrativeRes.call_id)} data-testid="ai-inspect-call-btn">
+                  Inspect Audit Record
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -191,8 +262,8 @@ export default function AiInsightsTab() {
           <select value={whyScannerId} onChange={(e) => setWhyScannerId(e.target.value)}>
             {scanners.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.version})</option>)}
           </select>
-          <button className="btn btn-primary" onClick={handleWhyMissed} data-testid="ai-why-missed-btn">
-            Analyze Case Result
+          <button className="btn btn-primary" onClick={handleWhyMissed} disabled={!!loadingOps.whyMissed} data-testid="ai-why-missed-btn">
+            {loadingOps.whyMissed ? "Analyzing..." : "Analyze Case Result"}
           </button>
         </div>
         {whyRes && (
@@ -212,8 +283,8 @@ export default function AiInsightsTab() {
         <h3>3. AI-Assisted Workflow Selection (&sect;23.3 Closed Schema)</h3>
         <div className="filters-row">
           <input style={{ minWidth: "min(100%, 260px)", width: "100%", flex: 1 }} value={nlQuery} onChange={(e) => setNlQuery(e.target.value)} data-testid="ai-filter-input" />
-          <button className="btn btn-primary" onClick={handleDraftFilter} data-testid="ai-filter-draft-btn">
-            Draft Structured Filter
+          <button className="btn btn-primary" onClick={handleDraftFilter} disabled={!!loadingOps.filter} data-testid="ai-filter-draft-btn">
+            {loadingOps.filter ? "Drafting..." : "Draft Structured Filter"}
           </button>
         </div>
         {filterMeta && (
@@ -226,8 +297,8 @@ export default function AiInsightsTab() {
               onChange={(e) => setDraftedFilterJson(e.target.value)}
               data-testid="ai-filter-json"
             />
-            <button className="btn btn-primary" style={{ marginTop: "8px" }} onClick={handleConfirmAndRunFilter} data-testid="ai-filter-confirm-btn">
-              Confirm &amp; Execute Deterministic SQL Query
+            <button className="btn btn-primary" style={{ marginTop: "8px" }} onClick={handleConfirmAndRunFilter} disabled={!!loadingOps.execFilter} data-testid="ai-filter-confirm-btn">
+              {loadingOps.execFilter ? "Executing..." : "Confirm & Execute Deterministic SQL Query"}
             </button>
           </div>
         )}
@@ -246,8 +317,8 @@ export default function AiInsightsTab() {
             <option value="B">Part B Corpus Findings</option>
             <option value="A">Part A Findings</option>
           </select>
-          <button className="btn btn-primary" onClick={handleCluster} data-testid="ai-cluster-btn">
-            Cluster Findings
+          <button className="btn btn-primary" onClick={handleCluster} disabled={!!loadingOps.cluster} data-testid="ai-cluster-btn">
+            {loadingOps.cluster ? "Clustering..." : "Cluster Findings"}
           </button>
         </div>
         {clusterRes && (
@@ -293,8 +364,8 @@ export default function AiInsightsTab() {
           </select>
           <input value={mapRuleId} onChange={(e) => setMapRuleId(e.target.value)} placeholder="Rule ID..." />
           <input value={mapDoc} onChange={(e) => setMapDoc(e.target.value)} placeholder="Rule documentation..." style={{ flex: 1 }} />
-          <button className="btn btn-primary" onClick={handleMappingDraft} data-testid="ai-mapping-btn">
-            Draft Mapping
+          <button className="btn btn-primary" onClick={handleMappingDraft} disabled={!!loadingOps.mapping} data-testid="ai-mapping-btn">
+            {loadingOps.mapping ? "Drafting..." : "Draft Mapping"}
           </button>
         </div>
         {mapRes && (
@@ -305,6 +376,21 @@ export default function AiInsightsTab() {
           </div>
         )}
       </div>
+
+      {auditCallDetail && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={`AI Audit Call #${auditCallDetail.id}`} onClick={() => setAuditCallDetail(null)}>
+          <div className="card modal-panel modal-panel-xl" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+              <h3 style={{ margin: 0 }}>AI Call Audit Record #{auditCallDetail.id}</h3>
+              <button type="button" className="btn btn-sm btn-primary" onClick={() => setAuditCallDetail(null)}>Close</button>
+            </div>
+            <p><strong>Purpose:</strong> <code>{auditCallDetail.purpose}</code> | <strong>Model:</strong> <code>{auditCallDetail.model}</code> ({auditCallDetail.model_version})</p>
+            <pre className="yaml-lines" style={{ padding: "10px", background: "var(--bg-code)", borderRadius: "var(--radius-md)" }}>
+              {JSON.stringify(auditCallDetail, null, 2)}
+            </pre>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

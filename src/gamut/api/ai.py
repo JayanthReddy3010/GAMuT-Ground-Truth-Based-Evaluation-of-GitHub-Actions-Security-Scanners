@@ -143,27 +143,36 @@ def _parse_json_object(
     try:
         obj = json.loads(cleaned)
     except ValueError as exc:
-        call = record_ai_call(
-            db,
-            purpose=purpose,
-            provider_name=cfg.provider,
-            model=cfg.model,
-            model_version=cfg.model_version,
-            prompt=user_prompt,
-            response=raw_text,
-            temperature=cfg.temperature,
-            input_evidence_refs=evidence_refs,
-            validation_result={"valid": False, "json_parse_error": True},
-            error="ai_invalid_response:non_json",
-        )
-        raise HTTPException(
-            status_code=502,
-            detail={
-                "code": "ai_invalid_response",
-                "message": "AI provider returned non-JSON output",
-                "details": {"call_id": call.id},
-            },
-        ) from exc
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        obj = None
+        if start != -1 and end > start:
+            try:
+                obj = json.loads(cleaned[start : end + 1])
+            except ValueError:
+                obj = None
+        if obj is None:
+            call = record_ai_call(
+                db,
+                purpose=purpose,
+                provider_name=cfg.provider,
+                model=cfg.model,
+                model_version=cfg.model_version,
+                prompt=user_prompt,
+                response=raw_text,
+                temperature=cfg.temperature,
+                input_evidence_refs=evidence_refs,
+                validation_result={"valid": False, "json_parse_error": True},
+                error="ai_invalid_response:non_json",
+            )
+            raise HTTPException(
+                status_code=502,
+                detail={
+                    "code": "ai_invalid_response",
+                    "message": "AI provider returned non-JSON output",
+                    "details": {"call_id": call.id},
+                },
+            ) from exc
     if not isinstance(obj, dict):
         call = record_ai_call(
             db,
@@ -261,7 +270,7 @@ def generate_narrative(
         "Only state numbers that appear verbatim in the provided JSON (or exact percentages from "
         "0..1 proportions). Never invent denominators, rankings, or combined scores."
     )
-    user_prompt = f"Metrics JSON:\n{json.dumps(metric_data, sort_keys=True)}"
+    user_prompt = f"Metrics JSON:\n{json.dumps(metric_data, sort_keys=True, separators=(',', ':'))}"
     raw_resp = _invoke_provider(
         db,
         purpose="narrative",

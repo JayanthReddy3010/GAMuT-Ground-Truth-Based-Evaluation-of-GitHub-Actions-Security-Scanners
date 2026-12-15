@@ -179,7 +179,7 @@ export default function CorpusPartBTab() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-        <h2 style={{ margin: 0 }}>Corpus (Part B)</h2>
+        <h2 style={{ margin: 0 }}>Real-World Corpus</h2>
         <div style={{ display: "flex", gap: "8px" }}>
           <a className="btn" href="/api/v1/corpus/exports/json" download="part_b_corpus_metrics.json">Export JSON</a>
           <a className="btn" href="/api/v1/corpus/exports/csv" download="part_b_corpus_summary.csv">Export CSV</a>

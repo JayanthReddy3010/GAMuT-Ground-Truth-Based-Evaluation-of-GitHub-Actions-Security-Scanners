@@ -7,33 +7,45 @@ import V1VsV2Tab from "./components/V1VsV2Tab";
 import CorpusPartBTab from "./components/CorpusPartBTab";
 import LabTab from "./components/LabTab";
 import AiInsightsTab from "./components/AiInsightsTab";
+import AboutTab from "./components/AboutTab";
+import GamutLogo from "./components/GamutLogo";
 
-type MainTab = "guide" | "benchmark" | "scanners" | "audit" | "v1v2" | "corpus" | "lab" | "ai";
+type MainTab =
+  | "guide"
+  | "benchmark"
+  | "scanners"
+  | "audit"
+  | "v1v2"
+  | "corpus"
+  | "lab"
+  | "ai"
+  | "about";
 type Theme = "light" | "dark";
 
 interface NavItem {
   id: MainTab;
   label: string;
   subtitle: string;
-  group: "Overview" | "Part A · Controlled" | "Part B · Corpus & Lab" | "Part C · Analysis";
+  group: "Explore" | "Controlled Evaluation" | "Corpus & Lab" | "Analysis & Reference";
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "guide", label: "Guide", subtitle: "Methodology, status legend, capability matrix & walkthrough", group: "Overview" },
-  { id: "benchmark", label: "Benchmark (Part A)", subtitle: "Controlled ground-truth evaluation (Experiment #3)", group: "Part A · Controlled" },
-  { id: "scanners", label: "Scanners", subtitle: "Capability heatmap, recall intervals, runtime & agreement", group: "Part A · Controlled" },
-  { id: "audit", label: "Audit & Quality", subtitle: "60-case audit sample & reviewer deviation records", group: "Part A · Controlled" },
-  { id: "v1v2", label: "v1 vs v2", subtitle: "Remediation lineage & frozen manifest comparison", group: "Part A · Controlled" },
-  { id: "corpus", label: "Corpus (Part B)", subtitle: "Native scanner findings on real workflows — no ground truth", group: "Part B · Corpus & Lab" },
-  { id: "lab", label: "Lab & Uploads", subtitle: "Interactive mutation preview, sandbox uploads & async scans", group: "Part B · Corpus & Lab" },
-  { id: "ai", label: "AI Insights", subtitle: "Stored-result narratives, filters & clustering (advisory)", group: "Part C · Analysis" },
+  { id: "guide", label: "Overview", subtitle: "Methodology, status legend, capability matrix & walkthrough", group: "Explore" },
+  { id: "benchmark", label: "Controlled Benchmark", subtitle: "Differential ground-truth evaluation across seeded weaknesses", group: "Controlled Evaluation" },
+  { id: "scanners", label: "Scanner Comparison", subtitle: "Capability matrix, recall intervals, runtime & agreement", group: "Controlled Evaluation" },
+  { id: "audit", label: "Validation & Quality", subtitle: "Case audit sample, disagreements & review disclosures", group: "Controlled Evaluation" },
+  { id: "v1v2", label: "Dataset Lineage", subtitle: "Manifest comparison & benchmark dataset evolution", group: "Controlled Evaluation" },
+  { id: "corpus", label: "Real-World Corpus", subtitle: "Native scanner findings on permissive open-source workflows", group: "Corpus & Lab" },
+  { id: "lab", label: "Interactive Lab", subtitle: "Mutation preview, custom edits, workflow uploads & scans", group: "Corpus & Lab" },
+  { id: "ai", label: "AI Analysis", subtitle: "Advisory narratives, why-missed hypotheses, filters & clustering", group: "Analysis & Reference" },
+  { id: "about", label: "About this Project", subtitle: "Objectives, pinned scanners, methodology & honest limitations", group: "Analysis & Reference" },
 ];
 
 const GROUPS: NavItem["group"][] = [
-  "Overview",
-  "Part A · Controlled",
-  "Part B · Corpus & Lab",
-  "Part C · Analysis",
+  "Explore",
+  "Controlled Evaluation",
+  "Corpus & Lab",
+  "Analysis & Reference",
 ];
 
 function NavIcon({ id }: { id: MainTab }) {
@@ -55,6 +67,8 @@ function NavIcon({ id }: { id: MainTab }) {
       return <svg {...common}><path d="M9 3h6" /><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" /></svg>;
     case "ai":
       return <svg {...common}><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a4 4 0 0 0 8 0v-2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z" /></svg>;
+    case "about":
+      return <svg {...common}><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>;
   }
 }
 
@@ -114,10 +128,10 @@ export default function App() {
       >
         <div className="sidebar-brand">
           <div className="sidebar-logo">
-            <span className="sidebar-logo-mark" aria-hidden="true">G</span>
+            <GamutLogo size={32} />
             <div className="sidebar-logo-info">
               <div className="sidebar-logo-text">GAMuT</div>
-              <div className="sidebar-logo-sub">GHA Security Benchmark</div>
+              <div className="sidebar-logo-sub">Workflow Security Evaluation</div>
             </div>
           </div>
           <button
@@ -155,7 +169,7 @@ export default function App() {
         </nav>
 
         <div className="sidebar-footer">
-          <span className="sidebar-item-label">Parts A · B · C · Localhost</span>
+          <span className="sidebar-item-label">GAMuT · Workflow Security Platform</span>
         </div>
       </aside>
 
@@ -200,6 +214,7 @@ export default function App() {
           {mainTab === "corpus" && <CorpusPartBTab />}
           {mainTab === "lab" && <LabTab />}
           {mainTab === "ai" && <AiInsightsTab />}
+          {mainTab === "about" && <AboutTab />}
         </main>
       </div>
     </div>

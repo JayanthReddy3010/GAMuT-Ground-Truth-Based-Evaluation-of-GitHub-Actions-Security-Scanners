@@ -128,7 +128,7 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
-        <h2 style={{ margin: 0 }}>Benchmark (Part A — Controlled Ground Truth)</h2>
+        <h2 style={{ margin: 0 }}>Controlled Benchmark (Ground-Truth Evaluation)</h2>
         <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
           <label htmlFor="tol-select">Tolerance:</label>
           <select id="tol-select" value={tolerance} onChange={(e) => setTolerance(e.target.value)}>
@@ -277,18 +277,23 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
           )}
 
           {!loadingDetail && caseDetail?.tab === "ground_truth" && (
-            <table>
-              <tbody>
-                <tr><th>Case ID</th><td>{caseDetail.case_id}</td></tr>
-                <tr><th>Weakness Class / Operator</th><td>{caseDetail.weakness_class} / {caseDetail.operator_id}</td></tr>
-                <tr><th>Expected File &amp; Lines</th><td><code>{caseDetail.expected_file}</code> (L{caseDetail.line_start}..L{caseDetail.line_end})</td></tr>
-                <tr><th>Target Path / Region</th><td><code>{caseDetail.target_path}</code> / <code>{caseDetail.region}</code></td></tr>
-                <tr><th>Original Value</th><td><code>{caseDetail.original_value}</code></td></tr>
-                <tr><th>Mutated Value</th><td><code>{caseDetail.mutated_value}</code></td></tr>
-                <tr><th>Explanation</th><td>{caseDetail.explanation}</td></tr>
-                <tr><th>Review Status</th><td>{caseDetail.review_status}</td></tr>
-              </tbody>
-            </table>
+            <div className="ground-truth-card" data-testid="ground-truth-section">
+              <span className="ground-truth-badge">Verified Ground-Truth Record</span>
+              <div className="table-wrap">
+                <table>
+                  <tbody>
+                    <tr><th>Case ID</th><td>{caseDetail.case_id}</td></tr>
+                    <tr><th>Weakness Class / Operator</th><td>{caseDetail.weakness_class} / {caseDetail.operator_id}</td></tr>
+                    <tr><th>Expected File &amp; Lines</th><td><code className="text-wrap-safe">{caseDetail.expected_file}</code> (L{caseDetail.line_start}..L{caseDetail.line_end})</td></tr>
+                    <tr><th>Target Path / Region</th><td><code className="text-wrap-safe">{caseDetail.target_path}</code> / <code className="text-wrap-safe">{caseDetail.region}</code></td></tr>
+                    <tr><th>Original Value</th><td><code className="text-wrap-safe">{caseDetail.original_value}</code></td></tr>
+                    <tr><th>Mutated Value</th><td><code className="text-wrap-safe">{caseDetail.mutated_value}</code></td></tr>
+                    <tr><th>Explanation</th><td className="text-wrap-safe">{caseDetail.explanation}</td></tr>
+                    <tr><th>Review Status</th><td>{caseDetail.review_status}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
 
           {!loadingDetail && caseDetail?.tab === "validation" && (
