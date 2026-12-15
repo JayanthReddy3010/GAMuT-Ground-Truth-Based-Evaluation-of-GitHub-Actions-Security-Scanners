@@ -211,7 +211,7 @@ export default function AiInsightsTab() {
       <div className="card" data-testid="ai-filter-card">
         <h3>3. AI-Assisted Workflow Selection (&sect;23.3 Closed Schema)</h3>
         <div className="filters-row">
-          <input style={{ minWidth: "360px", flex: 1 }} value={nlQuery} onChange={(e) => setNlQuery(e.target.value)} data-testid="ai-filter-input" />
+          <input style={{ minWidth: "min(100%, 260px)", width: "100%", flex: 1 }} value={nlQuery} onChange={(e) => setNlQuery(e.target.value)} data-testid="ai-filter-input" />
           <button className="btn btn-primary" onClick={handleDraftFilter} data-testid="ai-filter-draft-btn">
             Draft Structured Filter
           </button>
@@ -252,12 +252,34 @@ export default function AiInsightsTab() {
         </div>
         {clusterRes && (
           <div data-testid="ai-cluster-result">
-            <span className="chip">{clusterRes.label}</span>
-            {(clusterRes.clusters || []).map((cl: any, idx: number) => (
-              <div key={idx} style={{ marginTop: "8px", padding: "8px", border: "1px solid #e2e8f0", borderRadius: "6px" }}>
-                <strong>{cl.cluster_name}</strong> ({cl.finding_ids?.length || 0} findings) — {cl.description}
-              </div>
-            ))}
+            <span className="chip">{clusterRes.label}</span>{" "}
+            <small>
+              Part {clusterRes.part || clusterPart}
+              {clusterRes.experiment_id != null ? ` | Experiment #${clusterRes.experiment_id}` : ""}
+              {Array.isArray(clusterRes.unassigned_finding_ids) && clusterRes.unassigned_finding_ids.length > 0
+                ? ` | Unassigned: ${clusterRes.unassigned_finding_ids.length}`
+                : ""}
+              {" | Exploratory grouping only (not ground truth)"}
+            </small>
+            {(clusterRes.clusters || []).map((cl: any, idx: number) => {
+              const validIds: number[] = Array.from(
+                new Set<number>(
+                  (cl.finding_ids || []).filter(
+                    (id: any) => typeof id === "number" && Boolean(clusterRes.findings_by_id?.[id])
+                  )
+                )
+              );
+              return (
+                <div key={idx} style={{ marginTop: "8px", padding: "8px", border: "1px solid var(--border-subtle)", borderRadius: "6px" }}>
+                  <strong>{cl.cluster_name}</strong> ({validIds.length} findings) — {cl.description}
+                  {validIds.length > 0 && (
+                    <div>
+                      <small>Finding IDs: {validIds.join(", ")}</small>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

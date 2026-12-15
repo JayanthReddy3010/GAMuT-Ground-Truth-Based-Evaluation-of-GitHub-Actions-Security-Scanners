@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { UnifiedDiffViewer, YamlSourceViewer } from "./YamlCompareViewer";
 
 type LabMode = "operator" | "custom_edit" | "upload";
 const SLOW_SCANNERS = new Set(["semgrep", "scorecard"]);
@@ -132,7 +133,7 @@ export default function LabTab() {
         body: JSON.stringify({ workflow_id: selectedWf.id, operator_id: opId }),
       });
       if (!res.ok) throw new Error(`Targets HTTP ${res.status}`);
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       setTargets(j.targets || []);
     } catch (e: any) {
       setErrorMsg(e?.message || "Failed to discover targets");
@@ -154,7 +155,7 @@ export default function LabTab() {
           target: targetPath,
         }),
       });
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       if (!res.ok) throw new Error(j?.error?.message || `Preview HTTP ${res.status}`);
       setPreview(j);
     } catch (e: any) {
@@ -176,7 +177,7 @@ export default function LabTab() {
           expected_region: customRegion,
         }),
       });
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       if (!res.ok) throw new Error(j?.error?.message || `Validate HTTP ${res.status}`);
       setCustomVal(j);
     } catch (e: any) {
@@ -192,7 +193,7 @@ export default function LabTab() {
       const fd = new FormData();
       fd.append("file", file);
       const res = await fetch("/api/v1/uploads", { method: "POST", body: fd });
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       if (!res.ok) throw new Error(j?.error?.message || `Upload HTTP ${res.status}`);
       setUploadInfo(j);
     } catch (e: any) {
@@ -208,7 +209,7 @@ export default function LabTab() {
     try {
       const res = await fetch(`/api/v1/uploads/${uploadInfo.upload_id}`, { method: "DELETE" });
       if (!res.ok) {
-        const j = await res.json();
+        const j = await parseJsonSafe(res);
         throw new Error(j?.error?.message || `Delete upload HTTP ${res.status}`);
       }
       setUploadInfo(null);
@@ -236,24 +237,75 @@ export default function LabTab() {
     );
   }
 
-  async function refreshProgressAndResults(expId: number) {
+  const [submittingRun, setSubmittingRun] = useState(false);
+  const [pollingBackedOff, setPollingBackedOff] = useState(false);
+
+  async function parseJsonSafe(res: Response) {
+    try {
+      return await res.json();
+    } catch {
+      return {};
+    }
+  }
+
+  async function refreshProgressAndResults(expId: number): Promise<{ allTerminal: boolean; queuedWithoutWorker: boolean }> {
     try {
       const pRes = await fetch(`/api/v1/experiments/${expId}/progress`);
-      if (pRes.ok) setProgress(await pRes.json());
+      if (!pRes.ok) {
+        const errJ = await parseJsonSafe(pRes);
+        throw new Error(errJ?.error?.message || `Progress HTTP ${pRes.status}`);
+      }
+      const pJson = await pRes.json();
+      setProgress(pJson);
       const rRes = await fetch(`/api/v1/experiments/${expId}/results`);
-      if (rRes.ok) setResults(await rRes.json());
-    } catch {
-      // ignore transient poll errors
+      if (!rRes.ok) {
+        const errJ = await parseJsonSafe(rRes);
+        throw new Error(errJ?.error?.message || `Results HTTP ${rRes.status}`);
+      }
+      setResults(await rRes.json());
+      return {
+        allTerminal: Boolean(pJson?.all_terminal),
+        queuedWithoutWorker: Boolean(pJson?.queued_without_worker),
+      };
+    } catch (e: any) {
+      setErrorMsg(e?.message || "Failed to refresh experiment progress");
+      return { allTerminal: false, queuedWithoutWorker: false };
     }
   }
 
   useEffect(() => {
     if (!experimentId) return;
-    refreshProgressAndResults(experimentId);
-    const timer = window.setInterval(() => {
-      refreshProgressAndResults(experimentId);
-    }, 1500);
-    return () => window.clearInterval(timer);
+    let cancelled = false;
+    let timerId: number | null = null;
+    let idleQueuedPolls = 0;
+    setPollingBackedOff(false);
+    const poll = async () => {
+      const st = await refreshProgressAndResults(experimentId);
+      if (cancelled) return;
+      if (st.allTerminal) {
+        setPollingBackedOff(false);
+        return;
+      }
+      let nextDelayMs = 1500;
+      if (st.queuedWithoutWorker) {
+        idleQueuedPolls += 1;
+        if (idleQueuedPolls >= 4) {
+          setPollingBackedOff(true);
+          nextDelayMs = 5000;
+        }
+      } else {
+        idleQueuedPolls = 0;
+        setPollingBackedOff(false);
+      }
+      timerId = window.setTimeout(() => {
+        if (!cancelled) void poll();
+      }, nextDelayMs);
+    };
+    void poll();
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
   }, [experimentId]);
 
   async function runExperiment() {
@@ -307,18 +359,21 @@ export default function LabTab() {
         },
       };
     }
+    setSubmittingRun(true);
     try {
       const res = await fetch("/api/v1/experiments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       if (!res.ok) throw new Error(j?.error?.message || `Create experiment HTTP ${res.status}`);
       setExperimentId(j.experiment_id);
-      refreshProgressAndResults(j.experiment_id);
+      void refreshProgressAndResults(j.experiment_id);
     } catch (e: any) {
       setErrorMsg(e?.message || "Failed to start experiment");
+    } finally {
+      setSubmittingRun(false);
     }
   }
 
@@ -338,7 +393,7 @@ export default function LabTab() {
     setPromoteMsg(null);
     try {
       const res = await fetch(`/api/v1/experiments/${experimentId}/promote`, { method: "POST" });
-      const j = await res.json();
+      const j = await parseJsonSafe(res);
       if (!res.ok) throw new Error(j?.error?.message || `Promote HTTP ${res.status}`);
       setPromoteMsg(`Promoted Case #${j.case_id} (${j.new_review_status}) and logged to promotion audit log.`);
     } catch (e: any) {
@@ -369,7 +424,7 @@ export default function LabTab() {
       {mode === "upload" && (
         <div className="card" data-testid="lab-upload-card">
           <h3>1. Secure Workflow Upload Sandbox</h3>
-          <p style={{ fontSize: "0.9rem", color: "#475569" }}>
+          <p className="muted-text">
             Max size: 512 KiB. Safe YAML parser only (no arbitrary tags, max 64 alias tokens). Never executed; scanner containers run offline (<code>--network=none</code>) with read-only mounts.
           </p>
           <input
@@ -421,7 +476,7 @@ export default function LabTab() {
                 <thead><tr><th>ID</th><th>Part</th><th>Repo</th><th>Path</th><th>Source</th><th>Triggers</th><th>Eligible Classes</th><th>Action</th></tr></thead>
                 <tbody>
                   {wfData.items.map((w: any) => (
-                    <tr key={w.id} style={selectedWf?.id === w.id ? { background: "#eff6ff" } : undefined}>
+                    <tr key={w.id} className={selectedWf?.id === w.id ? "row-selected" : undefined}>
                       <td>{w.id}</td>
                       <td>{w.part}</td>
                       <td>{w.source_repo}</td>
@@ -475,15 +530,19 @@ export default function LabTab() {
           {preview && (
             <div data-testid="lab-preview-result">
               <p><strong>Pure Preview (Nothing Stored):</strong> Class=<code>{preview.weakness_class}</code> | Region=<code>{preview.region}</code> | Valid=<strong>{String(preview.validation?.valid)}</strong></p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                <div>
-                  <h4>Hardened &rarr; Mutant Diff</h4>
-                  <div className="code-block">{preview.diff_hardened_to_mutant || "(no diff)"}</div>
-                </div>
-                <div>
-                  <h4>Mutant &rarr; Safe Twin Diff</h4>
-                  <div className="code-block">{preview.diff_mutant_to_twin || "(no diff)"}</div>
-                </div>
+              <div className="grid-2">
+                <UnifiedDiffViewer
+                  title="Hardened → Mutant Diff"
+                  diffText={preview.diff_hardened_to_mutant || "(no diff)"}
+                  kind="mutant"
+                  downloadName="lab_hardened_to_mutant.diff"
+                />
+                <UnifiedDiffViewer
+                  title="Mutant → Safe Twin Diff"
+                  diffText={preview.diff_mutant_to_twin || "(no diff)"}
+                  kind="twin"
+                  downloadName="lab_mutant_to_twin.diff"
+                />
               </div>
               <h4 style={{ marginTop: "12px" }}>Variant YAML Content</h4>
               <div className="nav-tabs" style={{ marginBottom: "8px" }}>
@@ -499,15 +558,34 @@ export default function LabTab() {
                   </button>
                 ))}
               </div>
-              <div className="code-block" data-testid="preview-variant-yaml">
-                {variantTab === "original"
-                  ? originalYaml || "(loading original...)"
-                  : variantTab === "hardened"
-                  ? preview.hardened_yaml
-                  : variantTab === "mutant"
-                  ? preview.mutant_yaml
-                  : preview.twin_yaml}
-              </div>
+              <YamlSourceViewer
+                title={`Variant YAML (${variantTab})`}
+                yamlText={
+                  variantTab === "original"
+                    ? originalYaml || "(loading original...)"
+                    : variantTab === "hardened"
+                    ? preview.hardened_yaml
+                    : variantTab === "mutant"
+                    ? preview.mutant_yaml
+                    : preview.twin_yaml
+                }
+                diffForHighlights={
+                  variantTab === "mutant"
+                    ? preview.diff_hardened_to_mutant
+                    : variantTab === "twin"
+                    ? preview.diff_mutant_to_twin
+                    : undefined
+                }
+                highlightKind={
+                  variantTab === "mutant"
+                    ? "mutant"
+                    : variantTab === "twin"
+                    ? "twin"
+                    : undefined
+                }
+                downloadName={`lab_${variantTab}.yml`}
+                testId="preview-variant-yaml"
+              />
               <h4>Independent Validation Checks</h4>
               <table>
                 <thead><tr><th>Check</th><th>Passed</th><th>Reason</th></tr></thead>
@@ -560,7 +638,7 @@ export default function LabTab() {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginBottom: "12px" }}>
           {scanners.map((s) => (
-            <label key={s.id} style={{ border: "1px solid #cbd5e1", padding: "6px 10px", borderRadius: "6px" }}>
+            <label key={s.id} style={{ border: "1px solid var(--border-strong)", padding: "6px 10px", borderRadius: "6px" }}>
               <input
                 type="checkbox"
                 checked={selectedScannerIds.includes(s.id)}
@@ -570,8 +648,8 @@ export default function LabTab() {
             </label>
           ))}
         </div>
-        <button className="btn btn-primary" onClick={runExperiment} data-testid="lab-run-btn">
-          Run Async Scan (POST /api/v1/experiments)
+        <button className="btn btn-primary" disabled={submittingRun} onClick={runExperiment} data-testid="lab-run-btn">
+          {submittingRun ? "Submitting..." : "Run Async Scan (POST /api/v1/experiments)"}
         </button>
       </div>
 
@@ -597,13 +675,62 @@ export default function LabTab() {
             {results?.ground_truth_status && <> | Ground-truth status: <code>{results.ground_truth_status}</code></>}
           </div>
 
-          {promoteMsg && <div className="empty-box" style={{ background: "#dcfce7", borderColor: "#16a34a" }}>{promoteMsg}</div>}
+          {promoteMsg && <div className="caption-banner banner-ok">{promoteMsg}</div>}
 
           {progress && (
             <div style={{ marginBottom: "12px" }} data-testid="lab-progress-box">
               <strong>Total Jobs:</strong> {progress.total_jobs} | <strong>Job States:</strong>{" "}
               <code>{JSON.stringify(progress.job_states)}</code> | <strong>Execution Statuses:</strong>{" "}
               <code>{JSON.stringify(progress.execution_statuses)}</code>
+              {progress.queued_without_worker && (
+                <div
+                  className={
+                    progress.worker_status && !progress.worker_status.alive
+                      ? "error-box"
+                      : "caption-banner"
+                  }
+                  style={{ marginTop: "8px" }}
+                  data-testid="lab-worker-hint"
+                >
+                  {progress.worker_status?.alive ? (
+                    <>
+                      <strong>Background worker active</strong> (<code>{progress.worker_status.worker_id}</code>): All{" "}
+                      {progress.total_jobs} job(s) are queued and will be claimed automatically
+                      {pollingBackedOff ? " (auto-polling every 5s)" : ""}.
+                    </>
+                  ) : progress.worker_status && !progress.worker_status.alive ? (
+                    <>
+                      <strong>Background worker unavailable</strong>
+                      {progress.worker_status.enabled === false
+                        ? " (GAMUT_AUTO_WORKER is disabled)"
+                        : progress.worker_status.last_error
+                          ? `: ${progress.worker_status.last_error}`
+                          : ""}
+                      . All {progress.total_jobs} job(s) remain queued; auto-polling continues every 5s.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Waiting for background worker{pollingBackedOff ? " (polling every 5s)" : ""}:</strong> All{" "}
+                      {progress.total_jobs} job(s) are queued and no worker has claimed them yet.
+                    </>
+                  )}
+                </div>
+              )}
+              {!progress.all_terminal && progress.worker_status?.last_error && !progress.queued_without_worker && (
+                <div className="error-box" style={{ marginTop: "8px" }} data-testid="lab-worker-error">
+                  <strong>Worker Infrastructure Warning:</strong> {progress.worker_status.last_error}
+                </div>
+              )}
+              {(progress.job_errors || []).length > 0 && (
+                <div className="error-box" style={{ marginTop: "8px" }} data-testid="lab-job-errors">
+                  <strong>Job Errors:</strong>
+                  <ul style={{ margin: "4px 0 0 18px" }}>
+                    {(progress.job_errors || []).map((je: any) => (
+                      <li key={je.job_id}>Job #{je.job_id} ({je.state}, attempts={je.attempts}): {je.error}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 

@@ -28,6 +28,7 @@ from gamut.db.models import (
 from gamut.part_b.batch import enqueue_part_b_scan
 from gamut.part_b.metrics import PART_B_CAPTION, compute_part_b_metrics
 from gamut.part_b.sampling import (
+    adjudicate_finding_label,
     compute_finding_label_summary,
     generate_finding_label_sample,
     submit_finding_label,
@@ -69,6 +70,23 @@ class SubmitFindingLabelRequest(BaseModel):
     sample_id: str | None = None
 
 
+class AdjudicateFindingLabelRequest(BaseModel):
+    finding_id: int = Field(ge=1)
+    adjudicated_by: str = Field(min_length=2, max_length=16)
+    final_label: Literal["true_positive", "false_alarm", "unclear"]
+    false_alarm_reason: (
+        Literal[
+            "not_exploitable_in_context",
+            "informational_or_lint",
+            "wrong_location",
+            "duplicate",
+            "other",
+        ]
+        | None
+    ) = None
+    reason: str | None = None
+
+
 @router.get("/corpus/overview")
 def get_corpus_overview(
     dataset_id: str | None = None,
@@ -82,7 +100,9 @@ def get_corpus_overview(
 @router.get("/corpus/workflows")
 def list_corpus_workflows(
     page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=20, ge=1, le=100),
+    page_size: int = Query(default=20, ge=1, le=200),
+    limit: int | None = Query(default=None, ge=1, le=200),
+    offset: int | None = Query(default=None, ge=0),
     search: str | None = None,
     org: str | None = None,
     repo: str | None = None,
@@ -132,8 +152,9 @@ def list_corpus_workflows(
         filtered.append(wf)
 
     total = len(filtered)
-    start = (page - 1) * page_size
-    page_items = filtered[start : start + page_size]
+    eff_limit = limit if limit is not None else page_size
+    eff_offset = offset if offset is not None else (page - 1) * eff_limit
+    page_items = filtered[eff_offset : eff_offset + eff_limit]
 
     # Attach native finding counts for page items only
     wf_ids = [w.id for w in page_items]
@@ -154,7 +175,9 @@ def list_corpus_workflows(
     return {
         "caption": PART_B_CAPTION,
         "page": page,
-        "page_size": page_size,
+        "page_size": eff_limit,
+        "limit": eff_limit,
+        "offset": eff_offset,
         "total": total,
         "items": [
             {
@@ -225,13 +248,13 @@ def get_corpus_workflow_detail(
                 }
             )
         f_list = db.execute(
-            select(Finding, Scanner.name, Scanner.version)
+            select(Finding, Scanner.name, Scanner.version, Execution.raw_output_hash)
             .join(Execution, Execution.id == Finding.execution_id)
             .join(Scanner, Scanner.id == Finding.scanner_id)
             .where(Execution.variant_id == var.id, Execution.is_canonical.is_(True))
             .order_by(Scanner.name, Finding.line_start)
         ).all()
-        for f, sc_name, sc_ver in f_list:
+        for f, sc_name, sc_ver, raw_hash in f_list:
             finding_rows.append(
                 {
                     "id": f.id,
@@ -245,6 +268,7 @@ def get_corpus_workflow_detail(
                     "line_end": f.line_end,
                     "severity": f.severity,
                     "message": f.message,
+                    "raw_output_hash": raw_hash,
                 }
             )
 
@@ -298,6 +322,130 @@ def get_corpus_metrics(
 ) -> dict[str, Any]:
     """Return permitted Part B metrics, coverage, Jaccard agreement, and reliability."""
     return compute_part_b_metrics(db, experiment_id=experiment_id, dataset_id=dataset_id)
+
+
+@router.get("/corpus/workflows/{workflow_id}/findings")
+def get_corpus_workflow_findings(
+    workflow_id: int,
+    scanner_id: int | None = None,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return native findings for one Part B workflow (§23.2)."""
+    detail = get_corpus_workflow_detail(workflow_id=workflow_id, db=db)
+    findings = detail["native_findings"]
+    if scanner_id is not None:
+        sc = db.get(Scanner, scanner_id)
+        if sc is None:
+            raise HTTPException(
+                status_code=404,
+                detail={"code": "scanner_not_found", "message": f"Scanner {scanner_id} not found"},
+            )
+        findings = [f for f in findings if f["scanner"] == sc.name]
+    return {
+        "caption": PART_B_CAPTION,
+        "workflow_id": workflow_id,
+        "total": len(findings),
+        "items": findings,
+    }
+
+
+@router.get("/metrics/corpus/coverage")
+def get_corpus_coverage_metric(
+    experiment_id: int | None = None,
+    dataset_id: str | None = None,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return Part B coverage by weakness class using the frozen capability table (§23.2)."""
+    m = compute_part_b_metrics(db, experiment_id=experiment_id, dataset_id=dataset_id)
+    return {
+        "part": "B",
+        "caption": m["caption"],
+        "experiment_id": m["experiment_id"],
+        "dataset_id": m["dataset_id"],
+        "corpus_overview": m["corpus_overview"],
+        "coverage_by_scanner": {
+            name: {
+                "scanner_id": sc["scanner_id"],
+                "version": sc["version"],
+                "coverage_by_class": sc["coverage_by_class"],
+            }
+            for name, sc in m["scanners"].items()
+        },
+    }
+
+
+@router.get("/metrics/corpus/agreement")
+def get_corpus_agreement_metric(
+    experiment_id: int | None = None,
+    dataset_id: str | None = None,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return Part B pairwise workflow and class Jaccard agreement (§23.2)."""
+    m = compute_part_b_metrics(db, experiment_id=experiment_id, dataset_id=dataset_id)
+    return {
+        "part": "B",
+        "caption": m["caption"],
+        "experiment_id": m["experiment_id"],
+        "dataset_id": m["dataset_id"],
+        "pairwise_workflow_jaccard": m["pairwise_workflow_jaccard"],
+        "pairwise_class_jaccard": m["pairwise_class_jaccard"],
+    }
+
+
+@router.get("/metrics/corpus/runtime")
+def get_corpus_runtime_metric(
+    experiment_id: int | None = None,
+    dataset_id: str | None = None,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return Part B per-scanner runtime quantiles (§23.2)."""
+    m = compute_part_b_metrics(db, experiment_id=experiment_id, dataset_id=dataset_id)
+    return {
+        "part": "B",
+        "caption": m["caption"],
+        "experiment_id": m["experiment_id"],
+        "dataset_id": m["dataset_id"],
+        "runtime_by_scanner": {
+            name: {"scanner_id": sc["scanner_id"], "version": sc["version"], "runtime_ms": sc["runtime_ms"]}
+            for name, sc in m["scanners"].items()
+        },
+    }
+
+
+@router.get("/metrics/corpus/reliability")
+def get_corpus_reliability_metric(
+    experiment_id: int | None = None,
+    dataset_id: str | None = None,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return Part B execution reliability and density per scanner (§23.2)."""
+    m = compute_part_b_metrics(db, experiment_id=experiment_id, dataset_id=dataset_id)
+    return {
+        "part": "B",
+        "caption": m["caption"],
+        "experiment_id": m["experiment_id"],
+        "dataset_id": m["dataset_id"],
+        "reliability_by_scanner": {
+            name: {
+                "scanner_id": sc["scanner_id"],
+                "version": sc["version"],
+                "attempted": sc["attempted"],
+                "completed": sc["completed"],
+                "success_rate": sc["success_rate"],
+                "status_counts": sc["status_counts"],
+                "finding_count": sc["finding_count"],
+                "finding_density_per_100_workflows": sc["finding_density_per_100_workflows"],
+                "density_denominator_workflows": sc["density_denominator_workflows"],
+            }
+            for name, sc in m["scanners"].items()
+        },
+    }
+
+
+@router.get("/capability")
+def get_frozen_capability_endpoint(db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Return the frozen capability table (§23.2)."""
+    return get_corpus_capabilities(db)
 
 
 @router.get("/corpus/capabilities")
@@ -436,10 +584,13 @@ def post_finding_label_sample(
 def get_finding_label_queue(
     sample_id: str | None = None,
     blinded: bool = True,
+    reviewer: str | None = None,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Return the Part B finding-label sample queue with workflow context and flagged lines."""
-    q = (
+    """Return paginated Part B finding-label sample queue with workflow context (§23.1, §27.2)."""
+    base_q = (
         select(
             FindingSampleItem,
             Finding,
@@ -453,11 +604,16 @@ def get_finding_label_queue(
         .join(Execution, Execution.id == Finding.execution_id)
         .join(Variant, Variant.id == Execution.variant_id)
         .join(Workflow, Workflow.id == Variant.workflow_id)
-        .order_by(FindingSampleItem.presentation_rank)
     )
     if sample_id:
-        q = q.where(FindingSampleItem.sample_id == sample_id)
-    rows = db.execute(q).all()
+        base_q = base_q.where(FindingSampleItem.sample_id == sample_id)
+
+    total = int(
+        db.execute(select(func.count()).select_from(base_q.subquery())).scalar_one()
+    )
+    rows = db.execute(
+        base_q.order_by(FindingSampleItem.presentation_rank).offset(offset).limit(limit)
+    ).all()
 
     items = []
     for item, f, sc_name, spath, srepo, wpath in rows:
@@ -468,14 +624,11 @@ def get_finding_label_queue(
             le = min(len(all_lines), (f.line_end or f.line_start or 1) + 3)
             context_excerpt = "\n".join(f"L{i}: {all_lines[i - 1]}" for i in range(ls, le + 1))
 
+        lbl_q = select(FindingLabel).where(FindingLabel.finding_id == f.id)
+        if reviewer:
+            lbl_q = lbl_q.where(FindingLabel.reviewer == reviewer)
         latest_label = (
-            db.execute(
-                select(FindingLabel)
-                .where(FindingLabel.finding_id == f.id)
-                .order_by(FindingLabel.revision.desc())
-            )
-            .scalars()
-            .first()
+            db.execute(lbl_q.order_by(FindingLabel.revision.desc())).scalars().first()
         )
 
         items.append(
@@ -499,6 +652,8 @@ def get_finding_label_queue(
                     "revision": latest_label.revision,
                     "label": latest_label.label,
                     "false_alarm_reason": latest_label.false_alarm_reason,
+                    "final_label": latest_label.final_label,
+                    "adjudicated_by": latest_label.adjudicated_by,
                     "notes": latest_label.notes,
                     "created_at": latest_label.created_at.isoformat(),
                 }
@@ -507,7 +662,15 @@ def get_finding_label_queue(
             }
         )
 
-    return {"sample_id": sample_id, "blinded": blinded, "total": len(items), "items": items}
+    return {
+        "sample_id": sample_id,
+        "blinded": blinded,
+        "reviewer": reviewer,
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "items": items,
+    }
 
 
 @router.post("/finding-labels", status_code=201)
@@ -515,24 +678,39 @@ def post_finding_label(
     req: SubmitFindingLabelRequest,
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Submit a human finding label (append-only revision history)."""
+    """Submit a human finding label (append-only revision history; rejects identical duplicates)."""
     finding = db.get(Finding, req.finding_id)
     if finding is None:
         raise HTTPException(
             status_code=404,
             detail={"code": "finding_not_found", "message": f"Finding {req.finding_id} not found"},
         )
-    row = submit_finding_label(
-        db,
-        finding_id=req.finding_id,
-        reviewer=req.reviewer,
-        label=req.label,
-        false_alarm_reason=req.false_alarm_reason,
-        notes=req.notes,
-        sampling_seed=req.sampling_seed,
-        sample_id=req.sample_id,
-    )
-    db.commit()
+    try:
+        row = submit_finding_label(
+            db,
+            finding_id=req.finding_id,
+            reviewer=req.reviewer,
+            label=req.label,
+            false_alarm_reason=req.false_alarm_reason,
+            notes=req.notes,
+            sampling_seed=req.sampling_seed,
+            sample_id=req.sample_id,
+        )
+        db.commit()
+    except ValueError as exc:
+        db.rollback()
+        if str(exc) == "duplicate_reviewer_submission":
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "duplicate_reviewer_submission",
+                    "message": "Duplicate identical label submission for this finding and reviewer",
+                },
+            ) from exc
+        raise HTTPException(
+            status_code=400,
+            detail={"code": "invalid_finding_label", "message": str(exc)},
+        ) from exc
     return {
         "id": row.id,
         "finding_id": row.finding_id,
@@ -542,6 +720,42 @@ def post_finding_label(
         "false_alarm_reason": row.false_alarm_reason,
         "notes": row.notes,
         "created_at": row.created_at.isoformat(),
+    }
+
+
+@router.post("/finding-labels/adjudicate")
+def post_finding_label_adjudicate(
+    req: AdjudicateFindingLabelRequest,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Record R3 adjudication final_label on FindingLabel rows (§27.2)."""
+    try:
+        rows = adjudicate_finding_label(
+            db,
+            finding_id=req.finding_id,
+            adjudicated_by=req.adjudicated_by,
+            final_label=req.final_label,
+            false_alarm_reason=req.false_alarm_reason,
+            reason=req.reason,
+        )
+        db.commit()
+    except KeyError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "finding_labels_not_found", "message": str(exc)},
+        ) from exc
+    except ValueError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail={"code": "invalid_adjudication", "message": str(exc)},
+        ) from exc
+    return {
+        "finding_id": req.finding_id,
+        "final_label": req.final_label,
+        "adjudicated_by": req.adjudicated_by,
+        "updated_rows": len(rows),
     }
 
 

@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from gamut.db.models import (
@@ -21,6 +21,7 @@ from gamut.db.models import (
     Variant,
     Workflow,
 )
+from gamut.metrics.agreement import compute_cohens_kappa
 
 VALID_LABELS = ("true_positive", "false_alarm", "unclear")
 VALID_FALSE_ALARM_REASONS = (
@@ -173,18 +174,32 @@ def submit_finding_label(
     ):
         raise ValueError(f"Invalid false_alarm_reason {false_alarm_reason!r}")
 
-    max_rev = session.execute(
-        select(func.coalesce(func.max(FindingLabel.revision), 0)).where(
+    latest_existing = session.execute(
+        select(FindingLabel)
+        .where(
             FindingLabel.finding_id == finding_id,
             FindingLabel.reviewer == reviewer,
         )
-    ).scalar_one()
+        .order_by(FindingLabel.revision.desc())
+        .limit(1)
+    ).scalar_one_or_none()
+    norm_reason = false_alarm_reason if label == "false_alarm" else None
+    if latest_existing is not None:
+        if (
+            latest_existing.label == label
+            and latest_existing.false_alarm_reason == norm_reason
+            and (latest_existing.notes or None) == (notes or None)
+        ):
+            raise ValueError("duplicate_reviewer_submission")
+        max_rev = latest_existing.revision
+    else:
+        max_rev = 0
     row = FindingLabel(
         finding_id=finding_id,
         reviewer=reviewer,
         revision=int(max_rev) + 1,
         label=label,
-        false_alarm_reason=false_alarm_reason if label == "false_alarm" else None,
+        false_alarm_reason=norm_reason,
         sampling_seed=sampling_seed,
         notes=notes,
         sample_id=sample_id,
@@ -194,12 +209,68 @@ def submit_finding_label(
     return row
 
 
+def adjudicate_finding_label(
+    session: Session,
+    *,
+    finding_id: int,
+    adjudicated_by: str,
+    final_label: str,
+    false_alarm_reason: str | None = None,
+    reason: str | None = None,
+) -> list[FindingLabel]:
+    """Record R3 adjudication final_label on FindingLabel rows for finding_id (§27.2)."""
+    if final_label not in VALID_LABELS:
+        raise ValueError(f"Invalid final_label {final_label!r}")
+    if adjudicated_by != "R3":
+        raise ValueError(f"Unauthorized adjudicator {adjudicated_by!r}; expected 'R3'")
+    rows = (
+        session.execute(
+            select(FindingLabel)
+            .where(FindingLabel.finding_id == finding_id)
+            .order_by(FindingLabel.revision.asc())
+        )
+        .scalars()
+        .all()
+    )
+    if not rows:
+        raise KeyError(f"No FindingLabel rows exist for finding_id={finding_id}")
+    for row in rows:
+        if row.adjudicated_by is not None:
+            raise ValueError(f"Finding label {row.id} already adjudicated")
+        session.execute(
+            text("SELECT public.gamut_adjudicate_finding_label(:fid, :adj, :lbl)"),
+            {"fid": row.id, "adj": adjudicated_by, "lbl": final_label},
+        )
+    session.flush()
+    for row in rows:
+        session.refresh(row)
+    return list(rows)
+
+
+def _finalize_precision_bucket(b: dict[str, Any]) -> None:
+    if b["labelled"] > 0:
+        tp = b["true_positive"]
+        fa = b["false_alarm"]
+        uc = b["unclear"]
+        decided = tp + fa
+        ci_lo, ci_hi = _wilson_ci(tp, decided)
+        b["precision_excluding_unclear"] = round(tp / decided, 4) if decided > 0 else None
+        b["precision_wilson_95ci"] = [ci_lo, ci_hi]
+        b["precision_lower_bound_unclear_as_fa"] = round(tp / b["labelled"], 4)
+        b["precision_upper_bound_unclear_as_tp"] = round((tp + uc) / b["labelled"], 4)
+    else:
+        b["precision_excluding_unclear"] = None
+        b["precision_wilson_95ci"] = [None, None]
+        b["precision_lower_bound_unclear_as_fa"] = None
+        b["precision_upper_bound_unclear_as_tp"] = None
+
+
 def compute_finding_label_summary(
     session: Session,
     *,
     sample_id: str | None = None,
 ) -> dict[str, Any]:
-    """Summarize finding-label progress; compute precision only when actual human labels exist."""
+    """Summarize finding-label progress, reviewer agreement, and precision (§27.2)."""
     item_q = select(FindingSampleItem, Scanner.name).join(
         Scanner, Scanner.id == FindingSampleItem.scanner_id
     )
@@ -224,40 +295,75 @@ def compute_finding_label_summary(
 
     total_labels = sum(len(v) for v in labels_by_finding.values())
     by_scanner: dict[str, dict[str, Any]] = {}
+    by_class: dict[str, dict[str, Any]] = {}
+    r1_latest: dict[int, str] = {}
+    r2_latest: dict[int, str] = {}
+
     for it, sc_name in items:
-        bucket = by_scanner.setdefault(
+        cls_key = it.weakness_class or "unmapped"
+        sc_b = by_scanner.setdefault(
             sc_name,
             {"sampled": 0, "labelled": 0, "true_positive": 0, "false_alarm": 0, "unclear": 0},
         )
-        bucket["sampled"] += 1
+        cl_b = by_class.setdefault(
+            cls_key,
+            {"sampled": 0, "labelled": 0, "true_positive": 0, "false_alarm": 0, "unclear": 0},
+        )
+        sc_b["sampled"] += 1
+        cl_b["sampled"] += 1
+
         flist = labels_by_finding.get(it.finding_id, [])
         if flist:
+            for lr in flist:
+                if lr.reviewer == "R1":
+                    r1_latest[it.finding_id] = lr.label
+                elif lr.reviewer == "R2":
+                    r2_latest[it.finding_id] = lr.label
             latest = flist[-1]
             eff = latest.final_label or latest.label
-            bucket["labelled"] += 1
-            bucket[eff] += 1
+            sc_b["labelled"] += 1
+            sc_b[eff] += 1
+            cl_b["labelled"] += 1
+            cl_b[eff] += 1
 
-    for _sc_name, b in by_scanner.items():
-        if b["labelled"] > 0:
-            tp = b["true_positive"]
-            fa = b["false_alarm"]
-            uc = b["unclear"]
-            decided = tp + fa
-            ci_lo, ci_hi = _wilson_ci(tp, decided)
-            b["precision_excluding_unclear"] = round(tp / decided, 4) if decided > 0 else None
-            b["precision_wilson_95ci"] = [ci_lo, ci_hi]
-            b["precision_lower_bound_unclear_as_fa"] = round(tp / b["labelled"], 4)
-            b["precision_upper_bound_unclear_as_tp"] = round((tp + uc) / b["labelled"], 4)
-        else:
-            b["precision_excluding_unclear"] = None
-            b["precision_wilson_95ci"] = [None, None]
-            b["precision_lower_bound_unclear_as_fa"] = None
-            b["precision_upper_bound_unclear_as_tp"] = None
+    for b in by_scanner.values():
+        _finalize_precision_bucket(b)
+    for b in by_class.values():
+        _finalize_precision_bucket(b)
+
+    paired_ids = sorted(set(r1_latest) & set(r2_latest))
+    r1_seq = [r1_latest[fid] for fid in paired_ids]
+    r2_seq = [r2_latest[fid] for fid in paired_ids]
+    disagreements = sum(1 for a, b in zip(r1_seq, r2_seq, strict=True) if a != b)
+    if paired_ids:
+        mapped_pairs = [
+            ("unsure" if a == "unclear" else a, "unsure" if b == "unclear" else b)
+            for a, b in zip(r1_seq, r2_seq, strict=True)
+        ]
+        kres = compute_cohens_kappa(question="finding_label", pairs=mapped_pairs)
+        kappa_all = kres.kappa_with_unsure
+        kappa_no_unclear = kres.kappa_without_unsure
+    else:
+        kappa_all = None
+        kappa_no_unclear = None
+
+    n_items = len(items)
+    r1_cnt = len(r1_latest)
+    r2_cnt = len(r2_latest)
+    two_reviewer_complete = n_items > 0 and r1_cnt == n_items and r2_cnt == n_items
 
     return {
         "sample_id": sample_id,
-        "total_sampled_items": len(items),
+        "total_sampled_items": n_items,
         "total_human_labels": total_labels,
         "human_labels_present": total_labels > 0,
+        "r1_completed": r1_cnt,
+        "r2_completed": r2_cnt,
+        "paired_count": len(paired_ids),
+        "disagreement_count": disagreements,
+        "two_reviewer_complete": two_reviewer_complete,
+        "agreement_kappa_all": kappa_all,
+        "agreement_kappa_excluding_unclear": kappa_no_unclear,
         "by_scanner": by_scanner,
+        "by_class": by_class,
     }

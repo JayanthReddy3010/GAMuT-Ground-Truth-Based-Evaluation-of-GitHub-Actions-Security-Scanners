@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { YamlSourceViewer } from "./YamlCompareViewer";
 
 type SubTab = "overview" | "explorer" | "detail" | "comparison" | "sampling";
 
@@ -29,6 +30,11 @@ export default function CorpusPartBTab() {
   const [sampleQueue, setSampleQueue] = useState<any>(null);
   const [sampleSummary, setSampleSummary] = useState<any>(null);
   const [loadingSample, setLoadingSample] = useState(false);
+  const [sampleReviewer, setSampleReviewer] = useState<"R1" | "R2" | "R3">("R1");
+  const [samplePage, setSamplePage] = useState(1);
+  const [faReason, setFaReason] = useState("not_exploitable_in_context");
+  const [submittingFindingId, setSubmittingFindingId] = useState<number | null>(null);
+  const [labelFeedback, setLabelFeedback] = useState<string | null>(null);
 
   async function loadOverview() {
     setLoadingOverview(true);
@@ -87,12 +93,14 @@ export default function CorpusPartBTab() {
     }
   }
 
-  async function loadSampling() {
+  async function loadSampling(targetPage = samplePage, rev = sampleReviewer) {
     setLoadingSample(true);
     setErrorMsg(null);
     try {
+      const limit = 20;
+      const offset = (targetPage - 1) * limit;
       const [qRes, sRes] = await Promise.all([
-        fetch("/api/v1/finding-labels/queue?blinded=true"),
+        fetch(`/api/v1/finding-labels/queue?blinded=true&reviewer=${rev}&limit=${limit}&offset=${offset}`),
         fetch("/api/v1/finding-labels/summary"),
       ]);
       if (!qRes.ok) throw new Error(`Queue HTTP ${qRes.status}`);
@@ -106,14 +114,63 @@ export default function CorpusPartBTab() {
     }
   }
 
+  async function submitSampleLabel(findingId: number, label: "true_positive" | "false_alarm" | "unclear", sampleId?: string | null) {
+    setSubmittingFindingId(findingId);
+    setErrorMsg(null);
+    setLabelFeedback(null);
+    try {
+      const isAdj = sampleReviewer === "R3";
+      const url = isAdj ? "/api/v1/finding-labels/adjudicate" : "/api/v1/finding-labels";
+      const payload = isAdj
+        ? {
+            finding_id: findingId,
+            adjudicated_by: "R3",
+            final_label: label,
+            false_alarm_reason: label === "false_alarm" ? faReason : null,
+          }
+        : {
+            finding_id: findingId,
+            reviewer: sampleReviewer,
+            label,
+            false_alarm_reason: label === "false_alarm" ? faReason : null,
+            sample_id: sampleId || null,
+          };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `Submit HTTP ${res.status}`);
+      }
+      setLabelFeedback(
+        isAdj
+          ? `Recorded R3 adjudication (${label}) for finding #${findingId}.`
+          : `Saved ${sampleReviewer} label (${label}) for finding #${findingId}.`,
+      );
+      await loadSampling(samplePage, sampleReviewer);
+    } catch (e: any) {
+      setErrorMsg(e?.message || "Failed to submit label");
+    } finally {
+      setSubmittingFindingId(null);
+    }
+  }
+
   useEffect(() => {
     loadOverview();
   }, []);
 
   useEffect(() => {
     if (subTab === "explorer") loadExplorer(page);
-    if (subTab === "sampling") loadSampling();
-  }, [subTab, page]);
+    if (subTab === "sampling") loadSampling(samplePage, sampleReviewer);
+    if (subTab === "comparison" && !sampleSummary) {
+      fetch("/api/v1/finding-labels/summary")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) setSampleSummary(d); })
+        .catch(() => {});
+    }
+  }, [subTab, page, samplePage, sampleReviewer]);
 
   const ov = overview?.corpus_overview;
   const scannersObj = overview?.scanners || {};
@@ -152,6 +209,10 @@ export default function CorpusPartBTab() {
             <>
               <div className="kpi-grid">
                 <div className="card"><div className="kpi-label">Imported Workflows</div><div className="kpi-val" data-testid="kpi-total">{ov.total_workflows}</div></div>
+                <div className="card"><div className="kpi-label">Eligible Workflows</div><div className="kpi-val" data-testid="kpi-eligible">{ov.eligible_workflows ?? ov.unique_workflows}</div></div>
+                <div className="card"><div className="kpi-label">Excluded Workflows</div><div className="kpi-val" data-testid="kpi-excluded">{ov.excluded_workflows ?? 0}</div></div>
+                <div className="card"><div className="kpi-label">Repositories</div><div className="kpi-val" data-testid="kpi-repos">{ov.repository_count ?? "—"}</div></div>
+                <div className="card"><div className="kpi-label">Organisations</div><div className="kpi-val" data-testid="kpi-orgs">{ov.organisation_count ?? "—"}</div></div>
                 <div className="card"><div className="kpi-label">Unique Valid</div><div className="kpi-val" data-testid="kpi-unique">{ov.unique_workflows}</div></div>
                 <div className="card"><div className="kpi-label">Duplicates</div><div className="kpi-val" data-testid="kpi-duplicates">{ov.duplicate_workflows}</div></div>
                 <div className="card"><div className="kpi-label">Invalid YAML</div><div className="kpi-val" data-testid="kpi-invalid">{ov.invalid_yaml_workflows}</div></div>
@@ -165,21 +226,27 @@ export default function CorpusPartBTab() {
                 ) : (
                   <table>
                     <thead>
-                      <tr><th>Scanner</th><th>Version</th><th>Attempted</th><th>Completed</th><th>Success Rate</th><th>Native Findings</th><th>Density / 100 WFs</th><th>Median Runtime (ms)</th></tr>
+                      <tr><th>Scanner</th><th>Version</th><th>Attempted</th><th>Completed</th><th>Failed</th><th>Timed Out</th><th>Unsupported</th><th>Skipped</th><th>Success Rate</th><th>Native Findings</th><th>Density / 100 WFs</th><th>Median (ms)</th><th>p95 (ms)</th></tr>
                     </thead>
                     <tbody>
                       {scannerNames.map((name) => {
                         const s = scannersObj[name];
+                        const st = s.status_counts || {};
                         return (
                           <tr key={name}>
                             <td><strong>{name}</strong></td>
                             <td>{s.version}</td>
                             <td>{s.attempted}</td>
                             <td>{s.completed}</td>
+                            <td>{st.failed ?? 0}</td>
+                            <td>{st.timed_out ?? 0}</td>
+                            <td>{st.unsupported ?? 0}</td>
+                            <td>{st.skipped ?? 0}</td>
                             <td>{s.success_rate !== null ? `${(s.success_rate * 100).toFixed(1)}% (${s.completed}/${s.attempted})` : "—"}</td>
                             <td>{s.finding_count}</td>
                             <td>{s.finding_density_per_100_workflows ?? "—"}</td>
                             <td>{s.runtime_ms?.median ?? "—"}</td>
+                            <td>{s.runtime_ms?.p95 ?? "—"}</td>
                           </tr>
                         );
                       })}
@@ -187,6 +254,32 @@ export default function CorpusPartBTab() {
                   </table>
                 )}
               </div>
+              {Object.keys(overview.scanners || {}).length > 0 && (
+                <div className="card">
+                  <h3>Native Findings by Scanner (No Ground Truth)</h3>
+                  {(() => {
+                    const entries = Object.entries(overview.scanners || {}) as [string, any][];
+                    const maxFindings = Math.max(1, ...entries.map(([, s]) => Number(s.finding_count || 0)));
+                    return (
+                      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                        {entries.map(([name, s]) => {
+                          const cnt = Number(s.finding_count || 0);
+                          const pct = Math.round((cnt / maxFindings) * 100);
+                          return (
+                            <div key={name} style={{ display: "grid", gridTemplateColumns: "110px 1fr 70px", alignItems: "center", gap: "10px" }}>
+                              <strong>{name}</strong>
+                              <div style={{ background: "var(--bg-surface-subtle)", borderRadius: "4px", height: "14px", overflow: "hidden" }}>
+                                <div style={{ width: `${pct}%`, background: "var(--accent)", height: "100%" }} />
+                              </div>
+                              <span style={{ textAlign: "right", fontSize: "0.85rem" }}>{cnt}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
             </>
           )}
         </section>
@@ -242,15 +335,15 @@ export default function CorpusPartBTab() {
                         <td>{w.dedup_status}</td>
                         <td data-testid={`wf-context-${w.id}`}>
                           {isInvalid ? (
-                            <span style={{ color: "#991b1b", fontWeight: 600 }}>
+                            <span className="chip chip-err">
                               Invalid YAML (not scanned){hasUnresolved ? "; unresolved local refs" : ""}
                             </span>
                           ) : hasUnresolved ? (
-                            <span style={{ color: "#92400e", fontWeight: 600 }}>
+                            <span className="chip chip-warn">
                               Incomplete context (unresolved local refs)
                             </span>
                           ) : (
-                            <span style={{ color: "#166534" }}>Complete context</span>
+                            <span className="chip chip-ok">Complete context</span>
                           )}
                         </td>
                         <td>{w.native_finding_count}</td>
@@ -280,7 +373,7 @@ export default function CorpusPartBTab() {
               <div className="card">
                 <h3>Workflow #{wfDetail.workflow.id} — {wfDetail.workflow.source_repo}</h3>
                 <p><strong>Path:</strong> {wfDetail.workflow.path} | <strong>Licence:</strong> {wfDetail.workflow.licence} | <strong>Commit:</strong> {wfDetail.workflow.commit_sha || "N/A"}</p>
-                <p><strong>File SHA-256:</strong> <code>{wfDetail.workflow.file_hash}</code></p>
+                <p><strong>File SHA-256:</strong> <code>{wfDetail.workflow.file_hash}</code> | <strong>Normalised SHA-256:</strong> <code>{wfDetail.workflow.normalised_hash}</code></p>
                 {(() => {
                   const wf = wfDetail.workflow;
                   const isValid = wf.valid !== false;
@@ -297,28 +390,50 @@ export default function CorpusPartBTab() {
                         {invalidReason && <div><strong>Validation reason:</strong> {invalidReason}</div>}
                         {unsupported.length > 0 && <div><strong>Unsupported constructs:</strong> {unsupported.join(", ")}</div>}
                         {localDeps.length > 0 && (
-                          <div><strong>Unresolved local references:</strong> {localDeps.map((d) => <code key={d} style={{ marginRight: "6px" }}>{d}</code>)}</div>
+                          <div><strong>Unresolved local references:</strong> {localDeps.map((d, idx) => <span key={d}>{idx > 0 ? ", " : ""}<code>{d}</code></span>)}</div>
                         )}
                       </div>
                     );
                   }
                   if (hasUnresolved || unsupported.length > 0) {
                     return (
-                      <div className="caption-banner" data-testid="wf-detail-context-warning" style={{ background: "#fef3c7", borderColor: "#f59e0b", color: "#78350f" }}>
+                      <div className="caption-banner" data-testid="wf-detail-context-warning">
                         <strong>Incomplete Repository Context (Scanned: {execCount} scanner executions):</strong> Scanner results for workflows with unresolved local dependencies may be incomplete or affected by missing repository context. Native findings are unverified and are not confirmed vulnerabilities.
                         {unsupported.length > 0 && <div><strong>Unsupported constructs:</strong> {unsupported.join(", ")}</div>}
                         {localDeps.length > 0 && (
-                          <div><strong>Unresolved local references:</strong> {localDeps.map((d) => <code key={d} style={{ marginRight: "6px" }}>{d}</code>)}</div>
+                          <div><strong>Unresolved local references:</strong> {localDeps.map((d, idx) => <span key={d}>{idx > 0 ? ", " : ""}<code>{d}</code></span>)}</div>
                         )}
                       </div>
                     );
                   }
                   return (
-                    <div className="caption-banner" data-testid="wf-detail-context-ok" style={{ background: "#dcfce7", borderColor: "#86efac", color: "#14532d" }}>
+                    <div className="caption-banner banner-ok" data-testid="wf-detail-context-ok">
                       <strong>Complete Repository Context (Scanned: {execCount} scanner executions):</strong> No unresolved local references or unsupported constructs recorded for this workflow.
                     </div>
                   );
                 })()}
+              </div>
+              <div className="card">
+                <h4>Scanner Executions &amp; Raw Evidence References</h4>
+                {(wfDetail.executions || []).length === 0 ? (
+                  <div className="empty-box">No scanner executions recorded for this workflow.</div>
+                ) : (
+                  <table>
+                    <thead><tr><th>Scanner</th><th>Version</th><th>Status</th><th>Runtime (ms)</th><th>Exit Code</th><th>Raw Evidence Hash</th></tr></thead>
+                    <tbody>
+                      {(wfDetail.executions || []).map((ex: any) => (
+                        <tr key={ex.execution_id}>
+                          <td><strong>{ex.scanner}</strong></td>
+                          <td>{ex.scanner_version}</td>
+                          <td>{ex.status}</td>
+                          <td>{ex.runtime_ms ?? "—"}</td>
+                          <td>{ex.exit_code ?? "—"}</td>
+                          <td><code>{ex.raw_output_hash ? `${ex.raw_output_hash.slice(0, 16)}…` : "—"}</code></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </div>
               <div className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "8px" }}>
@@ -334,7 +449,7 @@ export default function CorpusPartBTab() {
                   <div className="empty-box">No native findings recorded for this workflow.</div>
                 ) : (
                   <table>
-                    <thead><tr><th>Scanner</th><th>Rule</th><th>Class</th><th>Lines</th><th>Severity</th><th>Message</th></tr></thead>
+                    <thead><tr><th>Scanner</th><th>Rule</th><th>Class</th><th>Lines</th><th>Severity</th><th>Message</th><th>Evidence Ref</th></tr></thead>
                     <tbody>
                       {wfDetail.native_findings
                         .filter((f: any) => !detailScannerFilter || f.scanner === detailScannerFilter)
@@ -346,6 +461,7 @@ export default function CorpusPartBTab() {
                           <td>{f.line_start ?? "—"}..{f.line_end ?? "—"}</td>
                           <td>{f.severity}</td>
                           <td>{f.message}</td>
+                          <td><code>{f.raw_output_hash ? `${f.raw_output_hash.slice(0, 12)}…` : "—"}</code></td>
                         </tr>
                       ))}
                     </tbody>
@@ -353,8 +469,11 @@ export default function CorpusPartBTab() {
                 )}
               </div>
               <div className="card">
-                <h4>Original YAML</h4>
-                <div className="code-block">{wfDetail.yaml_content || "(empty)"}</div>
+                <YamlSourceViewer
+                  title={`Original YAML — ${wfDetail.workflow.path}`}
+                  yamlText={wfDetail.yaml_content || "(empty)"}
+                  downloadName={`workflow_${wfDetail.workflow.id}.yml`}
+                />
               </div>
             </>
           )}
@@ -388,6 +507,53 @@ export default function CorpusPartBTab() {
             )}
           </div>
           <div className="card">
+            <h3>Runtime Distribution (ms)</h3>
+            {scannerNames.length === 0 ? (
+              <div className="empty-box">No runtime statistics available.</div>
+            ) : (
+              <table>
+                <thead><tr><th>Scanner</th><th>Min</th><th>p25</th><th>Median</th><th>p75</th><th>p95</th><th>Max</th></tr></thead>
+                <tbody>
+                  {scannerNames.map((name) => {
+                    const rt = scannersObj[name]?.runtime_ms || {};
+                    return (
+                      <tr key={name}>
+                        <td><strong>{name}</strong></td>
+                        <td>{rt.min ?? "—"}</td>
+                        <td>{rt.p25 ?? "—"}</td>
+                        <td>{rt.median ?? "—"}</td>
+                        <td>{rt.p75 ?? "—"}</td>
+                        <td>{rt.p95 ?? "—"}</td>
+                        <td>{rt.max ?? "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
+          <div className="card">
+            <h3>Human-Labelled Finding Precision Estimates</h3>
+            {!sampleSummary?.human_labels_present ? (
+              <div className="empty-box">Precision estimates are withheld until genuine human finding labels are submitted.</div>
+            ) : (
+              <table>
+                <thead><tr><th>Scanner</th><th>Labelled / Sampled</th><th>TP / FP / Unclear</th><th>Precision (excl. unclear)</th><th>Wilson 95% CI</th></tr></thead>
+                <tbody>
+                  {Object.entries(sampleSummary.by_scanner || {}).map(([scName, b]: [string, any]) => (
+                    <tr key={scName}>
+                      <td><strong>{scName}</strong></td>
+                      <td>{b.labelled} / {b.sampled}</td>
+                      <td>{b.true_positive} / {b.false_alarm} / {b.unclear}</td>
+                      <td>{b.precision_excluding_unclear !== null ? `${(b.precision_excluding_unclear * 100).toFixed(1)}%` : "—"}</td>
+                      <td>{b.precision_wilson_95ci?.[0] !== null ? `[${(b.precision_wilson_95ci[0] * 100).toFixed(1)}%, ${(b.precision_wilson_95ci[1] * 100).toFixed(1)}%]` : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+          <div className="card">
             <h3>Frozen Scanner Capability Matrix</h3>
             <table>
               <thead><tr><th>Scanner</th><th>injection</th><th>excessive_permissions</th><th>unpinned_dependencies</th><th>privileged_triggers</th><th>secrets_exposure</th></tr></thead>
@@ -413,37 +579,104 @@ export default function CorpusPartBTab() {
           <div className="card">
             <h3>Finding-Label Sample Summary</h3>
             <div className="caption-banner">Sample-based estimate of finding precision, not recall.</div>
+            <div className="filters-row" style={{ marginTop: "8px" }}>
+              <label>
+                Reviewer:{" "}
+                <select value={sampleReviewer} onChange={(e) => { setSamplePage(1); setSampleReviewer(e.target.value as "R1" | "R2" | "R3"); }}>
+                  <option value="R1">R1</option>
+                  <option value="R2">R2</option>
+                  <option value="R3">R3 (Adjudicator)</option>
+                </select>
+              </label>
+              <label>
+                False-Alarm Reason:{" "}
+                <select value={faReason} onChange={(e) => setFaReason(e.target.value)}>
+                  <option value="not_exploitable_in_context">not_exploitable_in_context</option>
+                  <option value="informational_or_lint">informational_or_lint</option>
+                  <option value="wrong_location">wrong_location</option>
+                  <option value="duplicate">duplicate</option>
+                  <option value="other">other</option>
+                </select>
+              </label>
+            </div>
+            {labelFeedback && <div className="caption-banner banner-ok">{labelFeedback}</div>}
             {loadingSample && <div>Loading sample...</div>}
             {!loadingSample && sampleSummary && (
               <>
-                <p><strong>Sampled Items:</strong> {sampleSummary.total_sampled_items} | <strong>Human Labels Present:</strong> {String(sampleSummary.human_labels_present)}</p>
-                {!sampleSummary.human_labels_present && (
+                <p>
+                  <strong>Sampled Items:</strong> {sampleSummary.total_sampled_items} |{" "}
+                  <strong>R1 Completed:</strong> {sampleSummary.r1_completed ?? 0} |{" "}
+                  <strong>R2 Completed:</strong> {sampleSummary.r2_completed ?? 0} |{" "}
+                  <strong>Cohen&apos;s Kappa (All):</strong> {sampleSummary.agreement_kappa_all ?? "N/A"} |{" "}
+                  <strong>Human Labels Present:</strong> {String(sampleSummary.human_labels_present)}
+                </p>
+                {!sampleSummary.two_reviewer_complete && (
+                  <div className="empty-box" style={{ marginBottom: "8px" }}>
+                    Agreement &amp; final precision lock (§27.2): Cohen&apos;s kappa ({sampleSummary.r1_completed ?? 0}/{sampleSummary.total_sampled_items} R1, {sampleSummary.r2_completed ?? 0}/{sampleSummary.total_sampled_items} R2) remains locked until both R1 and R2 complete all sampled items.
+                  </div>
+                )}
+                {!sampleSummary.human_labels_present ? (
                   <div className="empty-box">Precision estimates are withheld until genuine human finding labels are submitted.</div>
+                ) : (
+                  <table>
+                    <thead><tr><th>Scanner</th><th>Labelled / Sampled</th><th>TP / FP / Unclear</th><th>Precision (excl. unclear)</th><th>Wilson 95% CI</th><th>Unclear Bounds</th></tr></thead>
+                    <tbody>
+                      {Object.entries(sampleSummary.by_scanner || {}).map(([scName, b]: [string, any]) => (
+                        <tr key={scName}>
+                          <td><strong>{scName}</strong></td>
+                          <td>{b.labelled} / {b.sampled}</td>
+                          <td>{b.true_positive} / {b.false_alarm} / {b.unclear}</td>
+                          <td>{b.precision_excluding_unclear !== null ? `${(b.precision_excluding_unclear * 100).toFixed(1)}%` : "—"}</td>
+                          <td>{b.precision_wilson_95ci?.[0] !== null ? `[${(b.precision_wilson_95ci[0] * 100).toFixed(1)}%, ${(b.precision_wilson_95ci[1] * 100).toFixed(1)}%]` : "—"}</td>
+                          <td>{b.precision_lower_bound_unclear_as_fa !== null ? `[${(b.precision_lower_bound_unclear_as_fa * 100).toFixed(1)}%, ${(b.precision_upper_bound_unclear_as_tp * 100).toFixed(1)}%]` : "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 )}
               </>
             )}
           </div>
           <div className="card">
-            <h4>Blinded Sample Queue</h4>
+            <h4>Blinded Sample Queue ({sampleReviewer})</h4>
             {!loadingSample && (sampleQueue?.items || []).length === 0 ? (
               <div className="empty-box">No finding-label sample generated yet.</div>
             ) : (
-              <table>
-                <thead><tr><th>Rank</th><th>Finding ID</th><th>Class</th><th>Rule</th><th>Lines</th><th>Message</th><th>Latest Label</th></tr></thead>
-                <tbody>
-                  {(sampleQueue?.items || []).map((it: any) => (
-                    <tr key={it.finding_id}>
-                      <td>{it.presentation_rank}</td>
-                      <td>{it.finding_id}</td>
-                      <td>{it.weakness_class || "unmapped"}</td>
-                      <td>{it.rule_id}</td>
-                      <td>{it.line_start ?? "—"}</td>
-                      <td>{it.message}</td>
-                      <td>{it.latest_label ? it.latest_label.label : "unlabelled"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <>
+                <table>
+                  <thead><tr><th>Rank</th><th>Finding ID</th><th>Class</th><th>Rule</th><th>Lines</th><th>Message</th><th>{sampleReviewer} Label</th><th>Submit Label</th></tr></thead>
+                  <tbody>
+                    {(sampleQueue?.items || []).map((it: any) => (
+                      <tr key={it.finding_id}>
+                        <td>{it.presentation_rank}</td>
+                        <td>{it.finding_id}</td>
+                        <td>{it.weakness_class || "unmapped"}</td>
+                        <td>{it.rule_id}</td>
+                        <td>{it.line_start ?? "—"}</td>
+                        <td style={{ minWidth: "280px", maxWidth: "420px", wordBreak: "break-word" }}>
+                          <div>{it.message}</div>
+                          {it.context_excerpt && <pre style={{ fontSize: "11px", margin: "4px 0 0", whiteSpace: "pre-wrap", wordBreak: "break-word", maxHeight: "140px", overflowY: "auto" }}>{it.context_excerpt}</pre>}
+                        </td>
+                        <td>{it.latest_label ? `${it.latest_label.label} (rev ${it.latest_label.revision})` : "unlabelled"}</td>
+                        <td>
+                          <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
+                            <button className="btn" disabled={submittingFindingId === it.finding_id} onClick={() => submitSampleLabel(it.finding_id, "true_positive", it.sample_id)}>TP</button>
+                            <button className="btn" disabled={submittingFindingId === it.finding_id} onClick={() => submitSampleLabel(it.finding_id, "false_alarm", it.sample_id)}>FA</button>
+                            <button className="btn" disabled={submittingFindingId === it.finding_id} onClick={() => submitSampleLabel(it.finding_id, "unclear", it.sample_id)}>Unclear</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                  <span>Total: {sampleQueue?.total ?? 0} (Page {samplePage})</span>
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <button className="btn" disabled={samplePage <= 1} onClick={() => setSamplePage((p) => p - 1)}>Previous</button>
+                    <button className="btn" disabled={samplePage * (sampleQueue?.limit ?? 20) >= (sampleQueue?.total ?? 0)} onClick={() => setSamplePage((p) => p + 1)}>Next</button>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </section>

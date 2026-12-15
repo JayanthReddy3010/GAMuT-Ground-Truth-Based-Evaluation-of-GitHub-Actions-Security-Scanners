@@ -68,9 +68,9 @@ class AiConfig:
     def configured(self) -> bool:
         if not self.provider or not self.model:
             return False
-        if self.provider == "openai_compatible" and not self.api_key:
+        if self.provider in ("openai_compatible", "gemini") and not self.api_key:
             return False
-        return self.provider in ("ollama", "openai_compatible")
+        return self.provider in ("ollama", "openai_compatible", "gemini")
 
 
 def get_ai_config() -> AiConfig:
@@ -197,6 +197,76 @@ class OpenAICompatibleProvider:
         )
 
 
+GEMINI_DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com"
+_OLLAMA_DEFAULT_BASE_URL = "http://127.0.0.1:11434"
+
+
+class GeminiProvider:
+    """Native Google Gemini REST API (v1beta generateContent) provider."""
+
+    def __init__(self, cfg: AiConfig) -> None:
+        self._cfg = cfg
+
+    def generate(
+        self, system_prompt: str, user_prompt: str, *, temperature: float = 0.0
+    ) -> AiGenerationResult:
+        base = (
+            GEMINI_DEFAULT_BASE_URL
+            if not self._cfg.base_url or self._cfg.base_url == _OLLAMA_DEFAULT_BASE_URL
+            else self._cfg.base_url.rstrip("/")
+        )
+        model_id = self._cfg.model.removeprefix("models/")
+        url = f"{base}/v1beta/models/{model_id}:generateContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self._cfg.api_key,
+        }
+        payload = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": {"temperature": temperature},
+        }
+        try:
+            resp = httpx.post(
+                url, json=payload, headers=headers, timeout=self._cfg.timeout_seconds
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        except httpx.TimeoutException as exc:
+            raise AiProviderError("AI provider request timed out") from exc
+        except httpx.HTTPStatusError as exc:
+            # Never include x-goog-api-key header, api_key, or raw response body in exception.
+            raise AiProviderError(f"AI provider HTTP {exc.response.status_code} error") from exc
+        except (httpx.HTTPError, ValueError) as exc:
+            raise AiProviderError(f"AI provider error: {type(exc).__name__}") from exc
+
+        candidates = data.get("candidates") if isinstance(data, dict) else None
+        first = candidates[0] if isinstance(candidates, list) and candidates else None
+        content_obj = first.get("content") if isinstance(first, dict) else None
+        parts = content_obj.get("parts") if isinstance(content_obj, dict) else None
+        text_chunks = [
+            p["text"]
+            for p in (parts if isinstance(parts, list) else [])
+            if isinstance(p, dict) and isinstance(p.get("text"), str)
+        ]
+        text = "".join(text_chunks)
+        if not text.strip():
+            raise AiProviderError("AI provider returned empty or invalid response")
+
+        resp_version = data.get("modelVersion") if isinstance(data, dict) else None
+        model_version = (
+            resp_version.strip()
+            if isinstance(resp_version, str) and resp_version.strip()
+            else self._cfg.model_version
+        )
+        return AiGenerationResult(
+            text=text,
+            model=self._cfg.model,
+            model_version=model_version,
+            provider="gemini",
+        )
+
+
 class SlidingWindowRateLimiter:
     """Thread-safe in-memory per-minute rate limiter for AI endpoints."""
 
@@ -233,13 +303,16 @@ def get_ai_provider(cfg: AiConfig | None = None) -> AiProvider:
     resolved = cfg or get_ai_config()
     if not resolved.configured:
         raise AiUnavailableError(
-            "No AI provider configured. Set GAMUT_AI_PROVIDER (ollama or openai_compatible) "
-            "and GAMUT_AI_MODEL to enable optional Part C AI Insights."
+            "No AI provider configured. Set GAMUT_AI_PROVIDER "
+            "(ollama, openai_compatible, or gemini) and GAMUT_AI_MODEL "
+            "to enable optional Part C AI Insights."
         )
     if resolved.provider == "ollama":
         return OllamaProvider(resolved)
     if resolved.provider == "openai_compatible":
         return OpenAICompatibleProvider(resolved)
+    if resolved.provider == "gemini":
+        return GeminiProvider(resolved)
     raise AiUnavailableError(f"Unsupported GAMUT_AI_PROVIDER: {resolved.provider}")
 
 

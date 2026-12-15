@@ -596,3 +596,401 @@ def test_phase8_source_separation_and_sql_workflow_pagination(
         ).status_code
         == 409
     )
+
+
+def test_phase8_lab_async_scan_single_multi_cases_errors_and_worker_lifecycle(
+    admin_engine, app_engine, clean_tables, tmp_path: Path, monkeypatch
+) -> None:
+    """Verify Checkpoint 4.1: single/multi case_ids, invalid input, worker execution, polling & errors."""
+    from gamut.db.models import Case
+    from gamut.scanners.models import AdapterResult
+    from gamut.worker import runner as worker_runner
+    from gamut.worker.runner import WorkerConfig, process_one_job
+
+    with Session(admin_engine) as s:
+        assert s.execute(text("SELECT current_database()")).scalar_one() == "gamut_test"
+        sync_scanners_to_db(s)
+        wf_path = tmp_path / "orig.yml"
+        wf_path.write_text(SAFE_WF_YAML, encoding="utf-8")
+        wf1 = Workflow(
+            part="B",
+            source_repo="acme/ci-repo",
+            path=".github/workflows/ci.yml",
+            commit_sha="a" * 40,
+            licence="MIT",
+            file_hash=raw_yaml_hash(SAFE_WF_YAML),
+            normalised_hash=normalized_yaml_hash(SAFE_WF_YAML),
+            valid=True,
+            eligibility={"classes": ["permissions"]},
+            categories={"triggers": ["push"], "job_count": 1},
+            archetype="simple_ci",
+            dataset_id="test-p8-c41",
+        )
+        wf2 = Workflow(
+            part="B",
+            source_repo="acme/ci-repo2",
+            path=".github/workflows/ci2.yml",
+            commit_sha="b" * 40,
+            licence="MIT",
+            file_hash=raw_yaml_hash(SAFE_WF_YAML),
+            normalised_hash=normalized_yaml_hash(SAFE_WF_YAML),
+            valid=True,
+            eligibility={"classes": ["permissions"]},
+            categories={"triggers": ["push"], "job_count": 1},
+            archetype="simple_ci",
+            dataset_id="test-p8-c41",
+        )
+        s.add_all([wf1, wf2])
+        s.flush()
+        wf_id, wf2_id = wf1.id, wf2.id
+        v_orig = Variant(workflow_id=wf_id, kind="original", content_hash=raw_yaml_hash(SAFE_WF_YAML), storage_path=str(wf_path))
+        s.add(v_orig)
+        s.flush()
+        # Seed 2 cases with distinct hardened/mutant/twin variants
+        c_ids: list[int] = []
+        for idx in range(2):
+            vh = Variant(workflow_id=wf_id, kind="hardened", parent_id=v_orig.id, content_hash=f"{idx}" * 64, storage_path=v_orig.storage_path)
+            vm = Variant(workflow_id=wf_id, kind="mutant", parent_id=v_orig.id, content_hash=f"{idx + 2}" * 64, storage_path=v_orig.storage_path)
+            vt = Variant(workflow_id=wf_id, kind="twin", parent_id=v_orig.id, content_hash=f"{idx + 4}" * 64, storage_path=v_orig.storage_path)
+            s.add_all([vh, vm, vt])
+            s.flush()
+            c = Case(
+                workflow_id=wf_id,
+                weakness_class="permissions",
+                operator_id="P1",
+                target_path="permissions",
+                expected_file=".github/workflows/ci.yml",
+                line_start=1,
+                line_end=3,
+                region="permissions",
+                original_value="read-all",
+                mutated_value="write-all",
+                explanation="test case",
+                hardened_variant_id=vh.id,
+                mutant_variant_id=vm.id,
+                twin_variant_id=vt.id,
+                validation={"valid": True, "review_status": "accepted"},
+                review_status="accepted",
+            )
+            s.add(c)
+            s.flush()
+            c_ids.append(c.id)
+        s.commit()
+
+    app = create_app()
+    app.state.db_engine = app_engine
+    client = TestClient(app)
+    sc_rows = client.get("/api/v1/scanners").json()["items"]
+    sc_id = sc_rows[0]["id"]
+    sc_name = sc_rows[0]["name"]
+
+    # 1. Empty selection -> 422
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [], "scanner_ids": [sc_id], "case_spec": {}}).status_code == 422
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [wf_id], "scanner_ids": [], "case_spec": {}}).status_code == 422
+
+    # 2. Invalid case_ids / missing case_id / operator with multiple workflows -> 422/404
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [], "scanner_ids": [sc_id], "case_spec": {"case_ids": ["bad"]}}).status_code == 422
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [], "scanner_ids": [sc_id], "case_spec": {"case_ids": [999999]}}).status_code == 404
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [wf_id, wf2_id], "scanner_ids": [sc_id], "case_spec": {"operator_id": "P1", "target": "permissions"}}).status_code == 422
+    assert client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [999999], "scanner_ids": [sc_id], "case_spec": {}}).status_code == 404
+
+    # 3. Single selected case + idempotent replay
+    r_one = client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [wf_id], "scanner_ids": [sc_id], "case_spec": {"case_ids": [c_ids[0]]}})
+    assert r_one.status_code == 202
+    d_one = r_one.json()
+    assert len(d_one["job_ids"]) == 3
+    r_dup = client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [wf_id], "scanner_ids": [sc_id], "case_spec": {"case_ids": [c_ids[0]]}})
+    assert r_dup.status_code == 202
+    assert r_dup.json()["experiment_id"] == d_one["experiment_id"]
+    assert r_dup.json()["idempotent_replay"] is True
+
+    # Before worker runs: queued_without_worker is True
+    p_before = client.get(f"/api/v1/experiments/{d_one['experiment_id']}/progress").json()
+    assert p_before["queued_without_worker"] is True
+    assert p_before["all_terminal"] is False
+
+    # 4. Multiple selected cases (2 cases * 3 variants = 6 jobs)
+    r_multi = client.post("/api/v1/experiments", json={"source": "interactive", "workflow_ids": [], "scanner_ids": [sc_id], "case_spec": {"case_ids": c_ids}})
+    assert r_multi.status_code == 202
+    d_multi = r_multi.json()
+    assert len(d_multi["job_ids"]) == 6
+
+    # 5. Worker execution: success, timeout, malformed/failed
+    outcomes = iter([
+        ("completed_zero_findings", 0, None, None),
+        ("timed_out", -1, "timeout_after_60s", None),
+        ("failed", 2, "malformed_json_output", None),
+    ])
+
+    def fake_adapter(scanner_name, workspace, config, verify_digest=True):
+        st, rc, err, m_out = next(outcomes, ("completed_zero_findings", 0, None, None))
+        return AdapterResult(
+            scanner_name=sc_name,
+            scanner_version="1.0.0",
+            image_digest="sha256:" + "a" * 64,
+            adapter_version="1.0",
+            config_hash="b" * 64,
+            argv=("scanner",),
+            env={},
+            mounts=(),
+            timeout_seconds=60,
+            cpus="1.0",
+            memory="1g",
+            network="none",
+            output_format="json",
+            input_hash=workspace.input_hash,
+            started_at=datetime.now(UTC),
+            runtime_ms=15,
+            exit_code=rc,
+            files_analysed=1,
+            status=st,
+            stdout="{}",
+            stderr="",
+            machine_output=m_out,
+            error=err,
+        )
+
+    monkeypatch.setattr(worker_runner, "run_scanner_adapter", fake_adapter)
+    cfg = WorkerConfig(worker_id="w-test", runs_root=tmp_path / "runs", verify_digest=False, experiment_id=d_one["experiment_id"], max_attempts=1)
+    while process_one_job(admin_engine, cfg):
+        pass
+
+    p_after = client.get(f"/api/v1/experiments/{d_one['experiment_id']}/progress").json()
+    assert p_after["all_terminal"] is True
+    assert p_after["queued_without_worker"] is False
+    assert p_after["execution_statuses"].get("completed_zero_findings") == 1
+    assert p_after["execution_statuses"].get("timed_out") == 1
+    assert p_after["execution_statuses"].get("failed") == 1
+    assert len(p_after["job_errors"]) >= 1
+
+    res_after = client.get(f"/api/v1/experiments/{d_one['experiment_id']}/results").json()
+    assert len(res_after["executions"]) == 3
+
+    # 6. Multi-case execution + stale-job restart/recovery without duplicate canonical executions
+    from gamut.db.models import Execution, Job
+
+    with Session(admin_engine) as s:
+        multi_jobs = s.scalars(
+            select(Job).where(Job.experiment_id == d_multi["experiment_id"]).order_by(Job.id)
+        ).all()
+        assert len(multi_jobs) == 6
+        # Simulate worker crash mid-job on first job (running + stale updated_at)
+        multi_jobs[0].state = "running"
+        multi_jobs[0].locked_by = "crashed-worker"
+        multi_jobs[0].attempts = 1
+        multi_jobs[0].updated_at = datetime.now(UTC) - timedelta(minutes=10)
+        s.commit()
+
+    from gamut.worker.runner import run_worker_loop
+
+    cfg_multi = WorkerConfig(
+        worker_id="w-restarted",
+        runs_root=tmp_path / "runs",
+        verify_digest=False,
+        experiment_id=d_multi["experiment_id"],
+        stale_job_seconds=60,
+        max_attempts=3,
+    )
+    processed_multi = run_worker_loop(admin_engine, cfg_multi, stop_when_empty=True)
+    assert processed_multi == 6
+
+    p_multi = client.get(f"/api/v1/experiments/{d_multi['experiment_id']}/progress").json()
+    assert p_multi["all_terminal"] is True
+    assert p_multi["job_states"] == {"completed": 6}
+    res_multi = client.get(f"/api/v1/experiments/{d_multi['experiment_id']}/results").json()
+    assert len(res_multi["executions"]) == 6
+    with Session(admin_engine) as s:
+        canon_multi = s.scalars(
+            select(Execution).where(
+                Execution.experiment_id == d_multi["experiment_id"],
+                Execution.is_canonical.is_(True),
+            )
+        ).all()
+        assert len(canon_multi) == 6
+
+
+def test_phase8_auto_worker_lifecycle_and_e2e_execution(
+    admin_engine, app_engine, tmp_path: Path, monkeypatch
+) -> None:
+    """Verify FastAPI lifespan starts WorkerManager, auto-claims queued jobs, and stops cleanly."""
+    import time
+
+    import gamut.worker.runner as worker_runner
+    from gamut.scanners.models import AdapterResult
+    from gamut.worker.manager import WorkerManager
+
+    wf_dir = tmp_path / "wf_auto"
+    wf_dir.mkdir(parents=True, exist_ok=True)
+    wf_p = wf_dir / "ci.yml"
+    wf_p.write_text(SAFE_WF_YAML, encoding="utf-8")
+
+    with Session(admin_engine) as s:
+        assert s.execute(text("SELECT current_database()")).scalar_one() == "gamut_test"
+        sync_scanners_to_db(s)
+        wf = Workflow(
+            part="B",
+            source_repo="owner/auto-worker-test",
+            commit_sha="b" * 40,
+            path=".github/workflows/ci.yml",
+            licence="MIT",
+            file_hash="1" * 64,
+            normalised_hash="2" * 64,
+            valid=True,
+        )
+        s.add(wf)
+        s.flush()
+        s.add(
+            Variant(
+                workflow_id=wf.id,
+                kind="original",
+                content_hash="3" * 64,
+                storage_path=str(wf_p),
+            )
+        )
+        s.commit()
+        wf_id = wf.id
+
+    def fake_adapter(scanner_name, workspace, config, verify_digest=True):
+        return AdapterResult(
+            scanner_name=scanner_name,
+            scanner_version="1.0.0",
+            image_digest="sha256:" + "a" * 64,
+            adapter_version="1.0",
+            config_hash="b" * 64,
+            argv=("scanner",),
+            env={},
+            mounts=(),
+            timeout_seconds=60,
+            cpus="1.0",
+            memory="1g",
+            network="none",
+            output_format="json",
+            input_hash=workspace.input_hash,
+            started_at=datetime.now(UTC),
+            runtime_ms=10,
+            exit_code=0,
+            files_analysed=1,
+            status="completed_zero_findings",
+            stdout="{}",
+            stderr="",
+            machine_output=None,
+            error=None,
+        )
+
+    monkeypatch.setattr(worker_runner, "run_scanner_adapter", fake_adapter)
+    monkeypatch.setenv("GAMUT_AUTO_WORKER", "1")
+
+    app = create_app()
+    app.state.db_engine = app_engine
+    wm = WorkerManager(engine=app_engine, poll_interval_seconds=0.05, verify_digest=False)
+    app.state.worker_manager = wm
+
+    with TestClient(app) as client:
+        st_res = client.get("/api/v1/worker/status")
+        assert st_res.status_code == 200
+        assert st_res.json()["enabled"] is True
+        assert st_res.json()["running"] is True
+        assert st_res.json()["alive"] is True
+        # Idempotent start guard: never spawns a second worker thread
+        assert wm.start() is False
+
+        sc_id = client.get("/api/v1/scanners").json()["items"][0]["id"]
+        r_exp = client.post(
+            "/api/v1/experiments",
+            json={
+                "source": "interactive",
+                "workflow_ids": [wf_id],
+                "scanner_ids": [sc_id],
+                "case_spec": {"operator_id": "P1", "target": "permissions"},
+            },
+        )
+        assert r_exp.status_code == 202
+        exp_id = r_exp.json()["experiment_id"]
+        assert len(r_exp.json()["job_ids"]) == 3
+
+        # Wait for the automatic background worker (no manual CLI command)
+        deadline = time.monotonic() + 5.0
+        prog = None
+        while time.monotonic() < deadline:
+            prog = client.get(f"/api/v1/experiments/{exp_id}/progress").json()
+            if prog.get("all_terminal"):
+                break
+            time.sleep(0.05)
+
+        assert prog is not None
+        assert prog["all_terminal"] is True
+        assert prog["queued_without_worker"] is False
+        assert prog["job_states"] == {"completed": 3}
+        assert prog["worker_status"]["alive"] is True
+
+        res = client.get(f"/api/v1/experiments/{exp_id}/results").json()
+        assert len(res["executions"]) == 3
+
+        # Idempotent replay does not duplicate jobs or executions
+        r_dup = client.post(
+            "/api/v1/experiments",
+            json={
+                "source": "interactive",
+                "workflow_ids": [wf_id],
+                "scanner_ids": [sc_id],
+                "case_spec": {"operator_id": "P1", "target": "permissions"},
+            },
+        )
+        assert r_dup.status_code == 202
+        assert r_dup.json()["idempotent_replay"] is True
+        assert len(r_dup.json()["job_ids"]) == 3
+
+    # Graceful shutdown stops the worker thread
+    assert wm.is_alive() is False
+
+
+def test_phase8_auto_worker_error_recovery_and_disabled_mode(
+    admin_engine, app_engine, monkeypatch
+) -> None:
+    """Verify GAMUT_AUTO_WORKER=0 disables the worker and transient errors recover."""
+    import time
+
+    import gamut.worker.manager as wm_mod
+    from gamut.worker.manager import WorkerManager
+
+    with Session(admin_engine) as s:
+        assert s.execute(text("SELECT current_database()")).scalar_one() == "gamut_test"
+
+    # 1. Disabled mode via GAMUT_AUTO_WORKER=0
+    monkeypatch.setenv("GAMUT_AUTO_WORKER", "0")
+    app = create_app()
+    app.state.db_engine = app_engine
+    with TestClient(app) as client:
+        st = client.get("/api/v1/worker/status").json()
+        assert st["enabled"] is False
+        assert st["alive"] is False
+
+    # 2. Recoverable transient error in worker loop
+    calls = {"n": 0}
+
+    def flaky_process_one_job(_engine, _cfg):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("transient_db_glitch")
+        return False
+
+    monkeypatch.setattr(wm_mod, "process_one_job", flaky_process_one_job)
+    monkeypatch.setenv("GAMUT_AUTO_WORKER", "1")
+    wm = WorkerManager(engine=app_engine, poll_interval_seconds=0.05, enabled=True)
+    assert wm.start() is True
+    try:
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            if calls["n"] >= 2 and wm.status()["consecutive_errors"] == 0:
+                break
+            time.sleep(0.05)
+        st = wm.status()
+        assert calls["n"] >= 2
+        assert st["alive"] is True
+        assert st["consecutive_errors"] == 0
+        assert st["last_error"] is None
+    finally:
+        wm.stop(timeout=2.0)
+    assert wm.is_alive() is False
+
+

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import select, text
+from sqlalchemy import Engine, select, text
 from sqlalchemy.orm import Session
 
 from gamut.api.app import create_app
@@ -459,3 +460,450 @@ def test_part_b_scoped_queue_isolation(admin_engine: Engine) -> None:
         session.refresh(j_lab)
         assert j_lab.state == "queued" and j_lab.attempts == 0
         session.commit()
+
+
+def test_part_b_normalise_redacts_secrets_before_db_persistence() -> None:
+    from gamut.scanners.normalise import normalise_scanner_output
+
+    fake_ghp = "ghp_GamutProbe9xKp2LmN4qRs7TuVwXyZ123456"
+    fake_aws = "AKIA1234567890ABCDEF"
+    raw = (
+        f'[{{"RuleID":"github-pat","Description":"leaked {fake_ghp}","Secret":"{fake_aws}",'
+        f'"File":".github/workflows/ci.yml","StartLine":4,"EndLine":4}}]'
+    )
+    findings = normalise_scanner_output(
+        scanner_name="gitleaks",
+        machine_output=raw,
+        raw_ref="c" * 64,
+    )
+    assert len(findings) == 1
+    assert fake_ghp not in findings[0].message
+    assert fake_aws not in str(findings[0].raw_json)
+    assert "[REDACTED_SECRET]" in findings[0].message
+
+
+def test_part_b_ingestion_enforces_licence_and_is_idempotent(
+    admin_engine: Engine, tmp_path: Path
+) -> None:
+    from gamut.db.models import Workflow
+    from gamut.part_b.corpus import ingest_corpus_directory
+
+    cdir = tmp_path / "corpus"
+    (cdir / "org1/r1/.github/workflows").mkdir(parents=True)
+    wf1 = cdir / "org1/r1/.github/workflows/ok.yml"
+    wf1.write_text("name: OK\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n", encoding="utf-8")
+    wf2 = cdir / "org1/r1/.github/workflows/unverified.yml"
+    wf2.write_text("name: BadLic\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi2\n", encoding="utf-8")
+
+    prov = {
+        "org1/r1/.github/workflows/ok.yml": {
+            "source_repo": "org1/r1",
+            "path": ".github/workflows/ok.yml",
+            "commit_sha": "a" * 40,
+            "licence": "MIT",
+            "license_file_ref": "LICENSE",
+            "source_url": "https://github.com/org1/r1",
+        },
+        # unverified.yml intentionally has no licence -> must be marked valid=False
+    }
+
+    with Session(admin_engine) as s:
+        assert s.execute(text("SELECT current_database()")).scalar_one() == "gamut_test"
+        res1 = ingest_corpus_directory(s, cdir, dataset_id="test_lic", source_metadata_map=prov)
+        res2 = ingest_corpus_directory(s, cdir, dataset_id="test_lic", source_metadata_map=prov)
+        s.commit()
+        assert len(res1["workflow_ids"]) == 2
+        assert res2["workflow_ids"] == res1["workflow_ids"]
+        w_ok = s.get(Workflow, res1["workflow_ids"][0])
+        w_bad = s.get(Workflow, res1["workflow_ids"][1])
+        assert w_ok is not None and w_ok.valid is True
+        assert w_ok.categories["provenance_details"]["license_file_ref"] == "LICENSE"
+        assert w_bad is not None and w_bad.valid is False
+        assert w_bad.categories["dedup_status"] == "ineligible_license"
+
+
+def test_part_b_repo_grouped_batching_idempotent_enqueue_and_hash_cache(
+    admin_engine: Engine, tmp_path: Path
+) -> None:
+    from gamut.db.models import Execution, Job
+    from gamut.part_b.batch import PartBBatchResult, enqueue_part_b_scan, process_part_b_job
+    from gamut.part_b.corpus import ingest_corpus_directory
+    from gamut.scanners.models import NormalisedFinding
+    from gamut.scanners.registry import sync_scanners_to_db
+
+    cdir = tmp_path / "corpus"
+    (cdir / "org1/repoA/.github/workflows").mkdir(parents=True)
+    (cdir / "org1/repoA/.github/workflows/w1.yml").write_text(
+        "name: W1\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo 1\n",
+        encoding="utf-8",
+    )
+    (cdir / "org1/repoA/.github/workflows/w2.yml").write_text(
+        "name: W2\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo 2\n",
+        encoding="utf-8",
+    )
+    prov = {
+        "org1/repoA/.github/workflows/w1.yml": {"source_repo": "org1/repoA", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/repoA/.github/workflows/w2.yml": {"source_repo": "org1/repoA", "licence": "MIT", "commit_sha": "1" * 40},
+    }
+
+    calls = 0
+
+    def fake_scan(spec, items, out_dir):
+        nonlocal calls
+        calls += 1
+        nf = NormalisedFinding(
+            scanner=spec.name,
+            rule_id="rule-1",
+            message="m",
+            severity="LOW",
+            file=items[0].expected_file,
+            line_start=1,
+            line_end=1,
+            mapped_class="injection",
+            raw_ref="a" * 64,
+            raw_json={},
+        )
+        res = PartBBatchResult(
+            scanner=spec.name,
+            scanner_version=spec.version,
+            image_digest=spec.image_digest,
+            config_hash=spec.config_hash,
+            status="completed_with_findings",
+            exit_code=0,
+            runtime_ms=10,
+            files_analysed=len(items),
+            raw_output_hash="a" * 64,
+            findings=(nf,),
+            error=None,
+        )
+        return res, {items[0].workflow_id: [nf]}, tmp_path / "a.json"
+
+    with Session(admin_engine) as s:
+        sync_scanners_to_db(s)
+        ingest_corpus_directory(s, cdir, dataset_id="repo_grp", source_metadata_map=prov)
+        e1 = enqueue_part_b_scan(s, experiment_name="expA", dataset_id="repo_grp", scanner_names=["poutine"], batch_size=10)
+        e1_dup = enqueue_part_b_scan(s, experiment_name="expA", dataset_id="repo_grp", scanner_names=["poutine"], batch_size=10)
+        # Repo-grouped: 2 workflows in same source_repo -> 1 batch job; duplicate enqueue -> 0 new jobs
+        assert e1["jobs_created"] == 1
+        assert e1_dup["experiment_id"] == e1["experiment_id"]
+        assert e1_dup["jobs_created"] == 0
+
+        j1 = s.execute(select(Job).where(Job.experiment_id == e1["experiment_id"])).scalar_one()
+        process_part_b_job(s, j1, raw_output_root=tmp_path / "runs", scan_fn=fake_scan)
+        assert calls == 1
+
+        # Second distinct experiment with same inputs reuses cached execution (0 new Docker calls)
+        e2 = enqueue_part_b_scan(s, experiment_name="expB", dataset_id="repo_grp", scanner_names=["poutine"], batch_size=10)
+        j2 = s.execute(select(Job).where(Job.experiment_id == e2["experiment_id"])).scalar_one()
+        out2 = process_part_b_job(s, j2, raw_output_root=tmp_path / "runs", scan_fn=fake_scan)
+        assert calls == 1
+        assert out2["reused_cached"] == 2
+        assert s.execute(select(Execution).where(Execution.experiment_id == e2["experiment_id"])).scalars().all().__len__() == 2
+        s.commit()
+
+
+def test_part_b_section23_endpoints_two_reviewer_kappa_and_queue_pagination(
+    admin_engine: Engine, app_engine: Engine, tmp_path: Path
+) -> None:
+    from fastapi.testclient import TestClient
+
+    from gamut.api.app import create_app
+    from gamut.api.deps import get_db
+    from gamut.db.models import Finding
+    from gamut.part_b.batch import PartBBatchResult, enqueue_part_b_scan, process_part_b_job
+    from gamut.part_b.corpus import ingest_corpus_directory
+    from gamut.part_b.sampling import generate_finding_label_sample
+    from gamut.scanners.models import NormalisedFinding
+    from gamut.scanners.registry import sync_scanners_to_db
+
+    cdir = tmp_path / "corpus"
+    (cdir / "org/repo/.github/workflows").mkdir(parents=True)
+    (cdir / "org/repo/.github/workflows/ci.yml").write_text(
+        "name: CI\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n",
+        encoding="utf-8",
+    )
+    prov = {"org/repo/.github/workflows/ci.yml": {"source_repo": "org/repo", "licence": "MIT", "commit_sha": "2" * 40}}
+
+    def fake_scan(spec, items, out_dir):
+        nfs = [
+            NormalisedFinding(
+                scanner=spec.name,
+                rule_id=f"r-{i}",
+                message="m",
+                severity="HIGH",
+                file=items[0].expected_file,
+                line_start=i,
+                line_end=i,
+                mapped_class="injection",
+                raw_ref="d" * 64,
+                raw_json={},
+            )
+            for i in (1, 2)
+        ]
+        res = PartBBatchResult(
+            scanner=spec.name,
+            scanner_version=spec.version,
+            image_digest=spec.image_digest,
+            config_hash=spec.config_hash,
+            status="completed_with_findings",
+            exit_code=0,
+            runtime_ms=15,
+            files_analysed=len(items),
+            raw_output_hash="d" * 64,
+            findings=tuple(nfs),
+            error=None,
+        )
+        return res, {items[0].workflow_id: nfs}, tmp_path / "d.json"
+
+    with Session(admin_engine) as s:
+        sync_scanners_to_db(s)
+        ing = ingest_corpus_directory(s, cdir, dataset_id="api_test", source_metadata_map=prov)
+        wf_id = ing["workflow_ids"][0]
+        enq = enqueue_part_b_scan(s, experiment_name="expAPI", dataset_id="api_test", scanner_names=["zizmor"])
+        from gamut.db.models import Job
+        job = s.execute(select(Job).where(Job.experiment_id == enq["experiment_id"])).scalar_one()
+        process_part_b_job(s, job, raw_output_root=tmp_path / "runs", scan_fn=fake_scan)
+        generate_finding_label_sample(s, experiment_id=enq["experiment_id"], sample_id="s-api", seed=42, target_per_scanner=10)
+        fids = [f.id for f in s.execute(select(Finding).order_by(Finding.id)).scalars().all()]
+        s.commit()
+
+    app = create_app()
+    def _override_db():
+        with Session(app_engine) as s:
+            yield s
+    app.dependency_overrides[get_db] = _override_db
+    client = TestClient(app)
+
+    # §23.2 routes
+    for path in (
+        "/api/v1/metrics/corpus/coverage",
+        "/api/v1/metrics/corpus/agreement",
+        "/api/v1/metrics/corpus/runtime",
+        "/api/v1/metrics/corpus/reliability",
+        "/api/v1/capability",
+        f"/api/v1/corpus/workflows/{wf_id}/findings",
+    ):
+        r = client.get(path)
+        assert r.status_code == 200, f"{path} returned {r.status_code}: {r.text}"
+
+    # Paginated & reviewer-scoped queue
+    q = client.get("/api/v1/finding-labels/queue?sample_id=s-api&reviewer=R1&limit=1&offset=0").json()
+    assert q["total"] == 2 and q["limit"] == 1 and len(q["items"]) == 1
+
+    # R1 & R2 labels + duplicate 409 check + R3 adjudication + kappa
+    assert client.post("/api/v1/finding-labels", json={"finding_id": fids[0], "reviewer": "R1", "label": "true_positive", "sample_id": "s-api"}).status_code == 201
+    assert client.post("/api/v1/finding-labels", json={"finding_id": fids[0], "reviewer": "R1", "label": "true_positive", "sample_id": "s-api"}).status_code == 409
+    assert client.post("/api/v1/finding-labels", json={"finding_id": fids[0], "reviewer": "R2", "label": "true_positive", "sample_id": "s-api"}).status_code == 201
+    assert client.post("/api/v1/finding-labels", json={"finding_id": fids[1], "reviewer": "R1", "label": "false_alarm", "false_alarm_reason": "other", "sample_id": "s-api"}).status_code == 201
+    assert client.post("/api/v1/finding-labels", json={"finding_id": fids[1], "reviewer": "R2", "label": "true_positive", "sample_id": "s-api"}).status_code == 201
+    assert client.post("/api/v1/finding-labels/adjudicate", json={"finding_id": fids[1], "adjudicated_by": "R3", "final_label": "false_alarm", "false_alarm_reason": "other"}).status_code == 200
+
+    summary = client.get("/api/v1/finding-labels/summary?sample_id=s-api").json()
+    assert summary["two_reviewer_complete"] is True
+    assert summary["disagreement_count"] == 1
+    assert summary["agreement_kappa_all"] is not None
+    assert "injection" in summary["by_class"]
+
+
+def test_part_b_cross_repo_normalised_dup_and_concurrent_ingestion(
+    admin_engine: Engine, tmp_path: Path
+) -> None:
+    import threading
+
+    cdir = tmp_path / "corpus"
+    (cdir / "orgA/repo1/.github/workflows").mkdir(parents=True)
+    (cdir / "orgB/repo2/.github/workflows").mkdir(parents=True)
+    (cdir / "orgA/repo1/.github/workflows/ci.yml").write_text(
+        "name: CI\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n",
+        encoding="utf-8",
+    )
+    # Different whitespace & comment, identical normalised YAML
+    (cdir / "orgB/repo2/.github/workflows/ci.yml").write_text(
+        "# comment\nname: CI\non:\n  - push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n",
+        encoding="utf-8",
+    )
+    prov = {
+        "orgA/repo1/.github/workflows/ci.yml": {"source_repo": "orgA/repo1", "licence": "MIT", "commit_sha": "1" * 40},
+        "orgB/repo2/.github/workflows/ci.yml": {"source_repo": "orgB/repo2", "licence": "Apache-2.0", "commit_sha": "2" * 40},
+    }
+
+    errors: list[Exception] = []
+
+    def worker() -> None:
+        try:
+            with Session(admin_engine) as s:
+                ingest_corpus_directory(s, cdir, dataset_id="concurrent_ds", source_metadata_map=prov)
+                s.commit()
+        except Exception as exc:
+            errors.append(exc)
+
+    t1 = threading.Thread(target=worker)
+    t2 = threading.Thread(target=worker)
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    assert not errors
+
+    with Session(admin_engine) as s:
+        wfs = s.execute(select(Workflow).where(Workflow.dataset_id == "concurrent_ds").order_by(Workflow.id)).scalars().all()
+        assert len(wfs) == 2  # Both provenances preserved
+        assert {w.source_repo for w in wfs} == {"orgA/repo1", "orgB/repo2"}
+        assert wfs[0].normalised_hash == wfs[1].normalised_hash
+        assert wfs[0].duplicate_of_workflow_id is None
+        assert wfs[1].duplicate_of_workflow_id == wfs[0].id
+
+
+def test_part_b_worker_resumption_malformed_and_timeout_reliability(
+    admin_engine: Engine, tmp_path: Path
+) -> None:
+    from gamut.db.models import Execution
+    from gamut.scanners.registry import sync_scanners_to_db
+
+    cdir = tmp_path / "corpus"
+    (cdir / "org/repo/.github/workflows").mkdir(parents=True)
+    (cdir / "org/repo/.github/workflows/ci.yml").write_text(
+        "name: CI\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n",
+        encoding="utf-8",
+    )
+    prov = {"org/repo/.github/workflows/ci.yml": {"source_repo": "org/repo", "licence": "MIT", "commit_sha": "3" * 40}}
+
+    def scan_timed_out(spec, items, out_dir):
+        res = PartBBatchResult(
+            scanner=spec.name,
+            scanner_version=spec.version,
+            image_digest=spec.image_digest,
+            config_hash=spec.config_hash,
+            status="timed_out",
+            exit_code=-1,
+            runtime_ms=60000,
+            files_analysed=len(items),
+            raw_output_hash="e" * 64,
+            findings=(),
+            error="scanner timed out after 60s",
+        )
+        return res, {}, tmp_path / "t.json"
+
+    def scan_malformed(spec, items, out_dir):
+        res = PartBBatchResult(
+            scanner=spec.name,
+            scanner_version=spec.version,
+            image_digest=spec.image_digest,
+            config_hash=spec.config_hash,
+            status="failed",
+            exit_code=2,
+            runtime_ms=25,
+            files_analysed=len(items),
+            raw_output_hash="f" * 64,
+            findings=(),
+            error="malformed json output",
+        )
+        return res, {}, tmp_path / "m.json"
+
+    with Session(admin_engine) as s:
+        sync_scanners_to_db(s)
+        ingest_corpus_directory(s, cdir, dataset_id="rel_ds", source_metadata_map=prov)
+        e_to = enqueue_part_b_scan(s, experiment_name="expTO", dataset_id="rel_ds", scanner_names=["actionlint"])
+        j_to = s.execute(select(Job).where(Job.experiment_id == e_to["experiment_id"])).scalar_one()
+        out_to = process_part_b_job(s, j_to, raw_output_root=tmp_path / "runs", scan_fn=scan_timed_out)
+        assert out_to["executed"] == 1
+        assert out_to["status"] == "timed_out"
+        assert j_to.state == "failed"
+
+        e_mal = enqueue_part_b_scan(s, experiment_name="expMAL", dataset_id="rel_ds", scanner_names=["semgrep"])
+        j_mal = s.execute(select(Job).where(Job.experiment_id == e_mal["experiment_id"])).scalar_one()
+        out_mal = process_part_b_job(s, j_mal, raw_output_root=tmp_path / "runs", scan_fn=scan_malformed)
+        assert out_mal["executed"] == 1
+        assert out_mal["status"] == "failed"
+        assert j_mal.state == "failed"
+
+        execs = s.execute(select(Execution).where(Execution.is_canonical.is_(True))).scalars().all()
+        statuses = {ex.status for ex in execs}
+        assert "timed_out" in statuses
+        assert "failed" in statuses
+        assert "completed_zero_findings" not in statuses  # Never conflated with zero findings
+
+
+def test_part_b_dry_run_preview_classification_and_zero_db_writes(
+    admin_engine: Engine, tmp_path: Path
+) -> None:
+    from gamut.part_b.corpus import preview_corpus_directory_dry_run
+
+    existing_dir = tmp_path / "existing"
+    (existing_dir / "org0/repo0/.github/workflows").mkdir(parents=True)
+    (existing_dir / "org0/repo0/.github/workflows/base.yml").write_text(
+        "name: Base\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo base\n",
+        encoding="utf-8",
+    )
+    existing_prov = {
+        "org0/repo0/.github/workflows/base.yml": {
+            "source_repo": "org0/repo0",
+            "licence": "MIT",
+            "commit_sha": "0" * 40,
+        }
+    }
+
+    cand_dir = tmp_path / "candidates"
+    (cand_dir / "org1/r1/.github/workflows").mkdir(parents=True)
+    (cand_dir / "org1/r1/.github/workflows/new.yml").write_text(
+        "name: New\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: ./.github/actions/local\n      - run: echo new\n",
+        encoding="utf-8",
+    )
+    (cand_dir / "org1/r1/.github/workflows/exact.yml").write_text(
+        "name: Base\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo base\n",
+        encoding="utf-8",
+    )
+    (cand_dir / "org1/r1/.github/workflows/norm.yml").write_text(
+        "# comment\nname: Base\non:\n  - push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo base\n",
+        encoding="utf-8",
+    )
+    (cand_dir / "org1/r1/.github/workflows/bad_yaml.yml").write_text("::::\n  - [unclosed", encoding="utf-8")
+    (cand_dir / "org1/r1/.github/workflows/bad_schema.yml").write_text("foo: bar\n", encoding="utf-8")
+    (cand_dir / "org1/r1/.github/workflows/gpl.yml").write_text(
+        "name: GPL\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo gpl\n",
+        encoding="utf-8",
+    )
+    (cand_dir / "org1/r1/.github/workflows/unknown_lic.yml").write_text(
+        "name: Unk\non: [push]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo unk\n",
+        encoding="utf-8",
+    )
+    cand_prov = {
+        "org1/r1/.github/workflows/new.yml": {"source_repo": "org1/r1", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/exact.yml": {"source_repo": "org1/r1", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/norm.yml": {"source_repo": "org1/r1", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/bad_yaml.yml": {"source_repo": "org1/r1", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/bad_schema.yml": {"source_repo": "org1/r1", "licence": "MIT", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/gpl.yml": {"source_repo": "org1/r1", "licence": "GPL-3.0", "commit_sha": "1" * 40},
+        "org1/r1/.github/workflows/unknown_lic.yml": {"source_repo": "org1/r1", "licence": "NOASSERTION", "commit_sha": "1" * 40},
+    }
+
+    with Session(admin_engine) as s:
+        assert s.execute(text("SELECT current_database()")).scalar_one() == "gamut_test"
+        ingest_corpus_directory(s, existing_dir, dataset_id="base_ds", source_metadata_map=existing_prov)
+        s.commit()
+        before_cnt = len(s.execute(select(Workflow)).scalars().all())
+
+        dry = preview_corpus_directory_dry_run(
+            s,
+            cand_dir,
+            dataset_id="dry_ds",
+            source_metadata_map=cand_prov,
+            fetch_skipped=[{"repo": "org1/r1", "path": ".github/workflows/missing.yml", "reason": "empty_or_status_404"}],
+        )
+        after_cnt = len(s.execute(select(Workflow)).scalars().all())
+        assert before_cnt == after_cnt  # Zero DB writes
+
+    assert dry["total_candidates"] == 8
+    assert dry["counts_by_classification"] == {
+        "new_eligible_unique": 1,
+        "exact_duplicate": 1,
+        "normalised_duplicate": 1,
+        "invalid_yaml": 1,
+        "schema_invalid": 1,
+        "licence_excluded": 1,
+        "licence_unverified": 1,
+        "fetch_failure": 1,
+    }
+    assert dry["unresolved_local_refs_count"] == 1
+    assert dry["proposed_db_writes"] == 0
+

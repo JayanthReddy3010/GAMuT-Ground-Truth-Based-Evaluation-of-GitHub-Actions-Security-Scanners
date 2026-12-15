@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -17,6 +18,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from gamut.db.base import Base
@@ -144,5 +146,66 @@ class FindingSampleItem(Base):
     sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
     presentation_rank: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class AiAdvisoryAssessment(Base):
+    """Dedicated Part B AI-assisted advisory finding assessment (Decision 3, separate from finding_label)."""
+
+    __tablename__ = "ai_advisory_assessment"
+    __table_args__ = (
+        UniqueConstraint(
+            "finding_id",
+            "prompt_version",
+            "protocol_version",
+            "provider",
+            "model",
+            name="uq_ai_advisory_finding_run",
+        ),
+        CheckConstraint(
+            "advisory_label IN ('true_positive', 'false_alarm', 'unclear')",
+            name="advisory_label",
+        ),
+        CheckConstraint(
+            "review_status IN ('completed', 'failed')",
+            name="review_status",
+        ),
+        Index("ix_ai_advisory_sample_id", "sample_id"),
+        Index("ix_ai_advisory_workflow_id", "workflow_id"),
+        Index("ix_ai_advisory_scanner_label", "scanner_id", "advisory_label"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    sample_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    sampling_seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    experiment_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("experiment.id", ondelete="CASCADE"), nullable=False
+    )
+    finding_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("finding.id", ondelete="CASCADE"), nullable=False
+    )
+    workflow_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("workflow.id", ondelete="CASCADE"), nullable=False
+    )
+    scanner_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("scanner.id", ondelete="RESTRICT"), nullable=False
+    )
+    weakness_class: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    provider: Mapped[str] = mapped_column(String(32), nullable=False)
+    model: Mapped[str] = mapped_column(String(128), nullable=False)
+    model_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    protocol_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    advisory_label: Mapped[str] = mapped_column(String(16), nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_refs: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default="{}"
+    )
+    review_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, server_default="completed"
+    )
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    assessment_timestamp: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import FindingModal from "./FindingModal";
+import { UnifiedDiffViewer } from "./YamlCompareViewer";
 
 type CaseTab = "diff" | "ground_truth" | "validation" | "scanners" | "evaluation";
 
@@ -128,7 +129,7 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
         <h2 style={{ margin: 0 }}>Benchmark (Part A — Controlled Ground Truth)</h2>
-        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
           <label htmlFor="tol-select">Tolerance:</label>
           <select id="tol-select" value={tolerance} onChange={(e) => setTolerance(e.target.value)}>
             <option value="overlap">overlap</option>
@@ -183,7 +184,7 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
               <thead><tr><th>ID</th><th>Repository</th><th>Path</th><th>Source</th><th>Archetype</th><th>Classes</th><th>Cases</th><th>Action</th></tr></thead>
               <tbody>
                 {workflowsData.items.map((w: any) => (
-                  <tr key={w.id} style={selectedWfId === w.id ? { background: "#eff6ff" } : undefined}>
+                  <tr key={w.id} className={selectedWfId === w.id ? "row-selected" : undefined}>
                     <td>{w.id}</td>
                     <td>{w.source_repo}</td>
                     <td>{w.path}</td>
@@ -217,7 +218,7 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
               <thead><tr><th>Case ID</th><th>Class</th><th>Operator</th><th>Status</th><th>Target Path</th><th>Lines</th><th>Action</th></tr></thead>
               <tbody>
                 {wfCasesData.cases.map((c: any) => (
-                  <tr key={c.case_id} style={selectedCaseId === c.case_id ? { background: "#eff6ff" } : undefined}>
+                  <tr key={c.case_id} className={selectedCaseId === c.case_id ? "row-selected" : undefined}>
                     <td><strong>#{c.case_id}</strong></td>
                     <td><span className="chip">{c.weakness_class}</span></td>
                     <td><span className="chip">{c.operator_id}</span></td>
@@ -249,12 +250,29 @@ export default function BenchmarkPartATab({ initialCaseId = null }: BenchmarkPar
 
           {!loadingDetail && caseDetail?.tab === "diff" && (
             <div>
-              <h4>Hardened → Mutant Diff</h4>
-              <div className="code-block">{caseDetail.diff_hardened_to_mutant || "(no diff)"}</div>
-              <h4>Mutant → Safe Twin Diff</h4>
-              <div className="code-block">{caseDetail.diff_mutant_to_twin || "(no diff)"}</div>
-              <h4>Original → Hardened Diff</h4>
-              <div className="code-block">{caseDetail.diff_original_to_hardened || "(identical)"}</div>
+              <div className="grid-2">
+                <UnifiedDiffViewer
+                  title="Hardened → Mutant Diff (Seeded Weakness)"
+                  diffText={caseDetail.diff_hardened_to_mutant || "(no diff)"}
+                  kind="mutant"
+                  downloadName={`case_${selectedCaseId}_mutant.diff`}
+                  testId="part-a-diff-mutant"
+                />
+                <UnifiedDiffViewer
+                  title="Mutant → Safe Twin Diff (Safe Control)"
+                  diffText={caseDetail.diff_mutant_to_twin || "(no diff)"}
+                  kind="twin"
+                  downloadName={`case_${selectedCaseId}_twin.diff`}
+                  testId="part-a-diff-twin"
+                />
+              </div>
+              <UnifiedDiffViewer
+                title="Original → Hardened Diff"
+                diffText={caseDetail.diff_original_to_hardened || "(identical)"}
+                kind="neutral"
+                downloadName={`case_${selectedCaseId}_hardened.diff`}
+                testId="part-a-diff-hardened"
+              />
             </div>
           )}
 

@@ -414,3 +414,216 @@ def test_cli_parser_subcommands_present() -> None:
         assert args.command == cmd
     ev_args = parser.parse_args(["evidence", "a" * 64])
     assert ev_args.command == "evidence"
+
+
+def test_cross_phase_0_to_3_end_to_end_pipeline(app_engine, tmp_path: Path) -> None:
+    """Section 8 cross-phase integration: mutate -> validate -> persist -> enqueue -> worker (real Docker) -> evidence & findings."""
+    from gamut.db.models.scanner import Capability, RuleMapping
+    from gamut.mutate.engine import generate_mutation
+    from gamut.mutate.ground_truth import persist_ground_truth_case
+    from gamut.mutate.registry import discover_targets
+    from gamut.runs.evidence import verify_evidence_hash
+    from gamut.validate.validators import validate_mutation_artifact
+
+    # Phase 2: target discovery, mutation, independent validation, and DB persistence
+    base_wf = (
+        "name: Base PR\non:\n  pull_request:\n    branches: [main]\n"
+        "permissions:\n  contents: read\njobs:\n  greet:\n    runs-on: ubuntu-latest\n"
+        "    steps:\n      - run: echo \"hello\"\n"
+    )
+    targets = discover_targets(base_wf, "I1")
+    artifact = generate_mutation(base_wf, "I1", targets[0].target_path)
+    report = validate_mutation_artifact(artifact)
+    assert report.valid is True
+
+    with make_session_factory(app_engine).begin() as s:
+        scanners = sync_scanners_to_db(s)
+        assert s.scalar(select(func.count()).select_from(Capability)) == 40
+        assert s.scalar(select(func.count()).select_from(RuleMapping)) > 0
+        persisted = persist_ground_truth_case(
+            s,
+            artifact=artifact,
+            report=report,
+            part="A",
+            source_repo="example/repo",
+            cases_root=tmp_path / "cases",
+        )
+        actionlint_id = scanners["actionlint"].id
+        wf_id = persisted.workflow_id
+        mutant_var_id = persisted.mutant_variant_id
+
+    # Phase 3: enqueue experiment via API, run worker with real actionlint Docker image
+    app.state.db_engine = app_engine
+    client = TestClient(app)
+    resp = client.post(
+        "/api/v1/experiments",
+        json={
+            "source": "interactive",
+            "workflow_ids": [wf_id],
+            "case_spec": {"variant_ids": [mutant_var_id]},
+            "scanner_ids": [actionlint_id],
+        },
+    )
+    assert resp.status_code == 202
+    exp_id = resp.json()["experiment_id"]
+
+    runs_root = tmp_path / "runs"
+    cfg = WorkerConfig(worker_id="w-e2e", runs_root=runs_root, verify_digest=True)
+    assert process_one_job(app_engine, cfg) is True
+
+    with Session(app_engine) as s:
+        ex = s.scalars(select(Execution).where(Execution.experiment_id == exp_id)).one()
+        assert ex.status == "completed_with_findings"
+        assert ex.raw_output_hash is not None
+        assert verify_evidence_hash(runs_root / ex.raw_output_hash, ex.raw_output_hash) is True
+        findings = s.scalars(select(Finding).where(Finding.execution_id == ex.id)).all()
+        assert any(f.mapped_class == "injection" for f in findings)
+
+
+def _assert_gamut_test(session: Session) -> None:
+    db_name = session.execute(text("SELECT current_database()")).scalar_one()
+    assert db_name == "gamut_test", f"Refusing non-test database: {db_name!r}"
+
+
+def _seed_two_experiments(app_engine, tmp_path: Path) -> tuple[int, int, int, int]:
+    wf_id, scanner_ids = _seed_wf_and_scanners(app_engine, tmp_path)
+    app.state.db_engine = app_engine
+    client = TestClient(app)
+    sid = scanner_ids["actionlint"]
+
+    r_a = client.post(
+        "/api/v1/experiments",
+        json={"source": "interactive", "workflow_ids": [wf_id], "case_spec": {}, "scanner_ids": [sid]},
+    )
+    assert r_a.status_code == 202
+    exp_a = r_a.json()["experiment_id"]
+
+    # Second experiment with different case_spec to get a distinct experiment ID
+    r_b = client.post(
+        "/api/v1/experiments",
+        json={
+            "source": "interactive",
+            "workflow_ids": [wf_id],
+            "case_spec": {"note": "exp_b"},
+            "scanner_ids": [sid],
+        },
+    )
+    assert r_b.status_code == 202
+    exp_b = r_b.json()["experiment_id"]
+    assert exp_a != exp_b
+
+    with Session(app_engine) as s:
+        _assert_gamut_test(s)
+        j_a = s.scalars(select(Job).where(Job.experiment_id == exp_a).order_by(Job.id)).first()
+        j_b = s.scalars(select(Job).where(Job.experiment_id == exp_b).order_by(Job.id)).first()
+        assert j_a is not None and j_b is not None
+        # Ensure A is strictly older than B
+        j_a.created_at = datetime.now(UTC) - timedelta(minutes=10)
+        j_b.created_at = datetime.now(UTC) - timedelta(minutes=1)
+        s.commit()
+        return exp_a, exp_b, j_a.id, j_b.id
+
+
+def test_claim_next_job_global_fifo_and_experiment_isolation(app_engine, tmp_path: Path) -> None:
+    """Tests 1-3: Global FIFO preserved when experiment_id=None; isolated when experiment_id is set."""
+    exp_a, exp_b, j_a_id, j_b_id = _seed_two_experiments(app_engine, tmp_path)
+
+    with Session(app_engine) as s:
+        _assert_gamut_test(s)
+        # Test 2: Claiming with experiment_id=exp_b skips older exp_a job
+        claimed_b = claim_next_job(s, worker_id="w-iso", experiment_id=exp_b)
+        assert claimed_b is not None and claimed_b.id == j_b_id
+        assert claimed_b.experiment_id == exp_b
+
+        # Test 3: Empty experiment queue returns None without claiming exp_a
+        claimed_empty = claim_next_job(s, worker_id="w-iso", experiment_id=999999)
+        assert claimed_empty is None
+
+        # Test 1: Global FIFO (experiment_id=None) still claims oldest queued job (exp_a)
+        claimed_global = claim_next_job(s, worker_id="w-global")
+        assert claimed_global is not None and claimed_global.id == j_a_id
+        s.commit()
+
+
+def test_cli_worker_experiment_id_parsing_and_validation() -> None:
+    """Tests 4-5: Valid --experiment-id propagation and invalid ID rejection."""
+    import pytest
+
+    from gamut.cli import main
+
+    parser = build_parser()
+    args = parser.parse_args(["worker", "--experiment-id", "9", "--worker-id", "w9", "--once"])
+    assert args.experiment_id == 9
+    assert args.worker_id == "w9"
+    assert args.once is True
+
+    args_default = parser.parse_args(["worker", "--once"])
+    assert args_default.experiment_id is None
+
+    for bad in ("0", "-5", "abc"):
+        with pytest.raises(SystemExit) as exc_info:
+            parser.parse_args(["worker", "--experiment-id", bad])
+        assert exc_info.value.code == 2
+
+    captured_cfg: list[WorkerConfig] = []
+
+    def _fake_process(engine, cfg: WorkerConfig) -> bool:
+        captured_cfg.append(cfg)
+        return False
+
+    with (
+        patch("gamut.cli.create_app_engine", return_value=app.state.db_engine)
+        if getattr(app.state, "db_engine", None) is not None
+        else patch("gamut.cli.create_app_engine")
+    ):
+        with patch("gamut.cli.process_one_job", side_effect=_fake_process):
+            rc = main(["worker", "--experiment-id", "9", "--worker-id", "exp9-exec", "--once"])
+            assert rc == 0
+    assert len(captured_cfg) == 1
+    assert captured_cfg[0].experiment_id == 9
+    assert captured_cfg[0].worker_id == "exp9-exec"
+
+
+def test_worker_once_and_retry_isolation(app_engine, tmp_path: Path) -> None:
+    """Tests 6-7: worker --experiment-id --once & retry never claim jobs from another experiment."""
+    exp_a, exp_b, j_a_id, j_b_id = _seed_two_experiments(app_engine, tmp_path)
+    runs_root = tmp_path / "runs"
+    cfg_b = WorkerConfig(
+        worker_id="w-exp-b",
+        runs_root=runs_root,
+        verify_digest=False,
+        max_attempts=2,
+        experiment_id=exp_b,
+    )
+
+    fake_timeout = DockerRunOutput(
+        argv=["docker", "run"],
+        exit_code=None,
+        stdout="",
+        stderr="timed out",
+        runtime_ms=100,
+        started_at=datetime.now(UTC),
+        timed_out=True,
+        infra_error=None,
+    )
+    with patch("gamut.scanners.adapters.run_docker_scanner", return_value=fake_timeout):
+        # Attempt 1 on exp_b: times out and requeues exp_b
+        assert process_one_job(app_engine, cfg_b) is True
+        with Session(app_engine) as s:
+            _assert_gamut_test(s)
+            jb = s.get(Job, j_b_id)
+            ja = s.get(Job, j_a_id)
+            assert jb is not None and jb.state == "queued" and jb.attempts == 1
+            assert ja is not None and ja.state == "queued" and ja.attempts == 0
+
+        # Attempt 2 on exp_b: hits max_attempts=2 and marks exp_b failed
+        assert process_one_job(app_engine, cfg_b) is True
+        # Subsequent call with experiment_id=exp_b must return False and NEVER touch exp_a
+        assert process_one_job(app_engine, cfg_b) is False
+
+    with Session(app_engine) as s:
+        _assert_gamut_test(s)
+        jb = s.get(Job, j_b_id)
+        ja = s.get(Job, j_a_id)
+        assert jb is not None and jb.state == "failed" and jb.attempts == 2
+        assert ja is not None and ja.state == "queued" and ja.attempts == 0

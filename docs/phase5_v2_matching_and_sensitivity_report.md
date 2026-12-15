@@ -15,6 +15,23 @@
 
 ---
 
+## Checkpoint E.2 Correction Addendum (`DISC-02` Resolution — 2026-12-15)
+
+- **Reason for Addendum:** The table above reflects the initial **Checkpoint E** pre-remediation `whole_step` counts (`3` `correct_detection`, `9` `missed`, `0` `wrong_location`, `1,138` `unsupported`, `1,150` `whole_step` rows; `8,350` total `match` rows). Following **Checkpoint E.2** whole-step matching remediation (`Approach D`, `resolve_whole_step_range`), `whole_step` was re-evaluated on `Experiment #3` and accepted in `results/part_a_v2_metrics_e2.json` (`SHA-256 a13342d5c6c7e05ccbb4ffe50c22175fc2d69c23e0dd288f26de9a2ee730be4c`).
+- **Files Changed:** `docs/phase5_v2_matching_and_sensitivity_report.md` (this traceable addendum; historical Checkpoint E values above preserved).
+- **Accepted Checkpoint E.2 Values (Independently Verified Against `gamut` DB `match WHERE experiment_id = 3` and `results/part_a_v2_metrics_e2.json`):**
+  - **Total `match` rows across all 4 tolerances:** **`9,284`** (`2,400` `overlap` + `2,400` `lines_2` + `2,400` `lines_5` + `2,084` `whole_step`).
+  - **`whole_step` Breakdown (`2,084` rows; `316` cross-region/non-step cases excluded):**
+    - `correct_detection`: **`615`** *(supersedes Checkpoint E `3`)*
+    - `missed`: **`301`** *(supersedes Checkpoint E `9`)*
+    - `wrong_location`: **`30`** *(supersedes Checkpoint E `0`)*
+    - `related_non_matching`: **`0`**
+    - `unsupported`: **`1,138`** *(unchanged)*
+    - `spurious_on_twin`: **`0`** *(unchanged)*
+  - *(Note: Earlier audit prompt text referenced `wrong_location = 301, related_non_matching = 30` as illustrative placeholders; direct DB and `part_a_v2_metrics_e2.json` verification confirms `missed = 301`, `wrong_location = 30`, and `related_non_matching = 0`.)*
+
+---
+
 ## DEF-05 Historical Matching-Sensitivity Disclosure (`T1` Multi-Hunk Line Spans)
 
 - **Historical Stored Baseline (Experiment `#3`, Preserved Unchanged):**

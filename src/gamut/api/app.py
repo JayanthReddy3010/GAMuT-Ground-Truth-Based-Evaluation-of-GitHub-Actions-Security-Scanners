@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -18,6 +20,8 @@ from gamut.api.lab import router as lab_router
 from gamut.api.mutations import router as mutations_router
 from gamut.api.part_a import router as part_a_router
 from gamut.api.uploads import router as uploads_router
+from gamut.db.engine import create_app_engine
+from gamut.worker.manager import WorkerManager
 
 
 def _error_payload(
@@ -26,9 +30,30 @@ def _error_payload(
     return {"error": {"code": code, "message": message, "details": details or {}}}
 
 
+@asynccontextmanager
+async def _lifespan(application: FastAPI) -> AsyncIterator[None]:
+    """Start and gracefully stop the supervised background scanner worker."""
+    existing_engine = getattr(application.state, "db_engine", None)
+    owns_engine = existing_engine is None
+    engine = existing_engine or create_app_engine()
+    if owns_engine:
+        application.state.db_engine = engine
+    manager = getattr(application.state, "worker_manager", None)
+    if manager is None:
+        manager = WorkerManager(engine=engine)
+        application.state.worker_manager = manager
+    manager.start()
+    try:
+        yield
+    finally:
+        manager.stop(timeout=5.0)
+        if owns_engine:
+            engine.dispose()
+
+
 def create_app() -> FastAPI:
     """Create and configure the GAMuT FastAPI application."""
-    application = FastAPI(title="GAMuT API", version="0.4.0")
+    application = FastAPI(title="GAMuT API", version="0.4.0", lifespan=_lifespan)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],

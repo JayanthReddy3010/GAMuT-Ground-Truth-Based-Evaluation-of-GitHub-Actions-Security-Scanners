@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from gamut.db.models import Capability, Execution, Finding, Scanner, Variant, Workflow
+from gamut.db.models import Capability, Execution, Experiment, Finding, Scanner, Variant, Workflow
 
 PART_B_CAPTION = "Native scanner findings. No ground truth. Not a measure of accuracy."
 CORE_CLASSES = (
@@ -56,6 +56,51 @@ def _quantiles(values: list[int]) -> dict[str, float | int | None]:
     }
 
 
+def resolve_part_b_experiment_id(
+    session: Session,
+    *,
+    experiment_id: int | None = None,
+    dataset_id: str | None = None,
+) -> int | None:
+    """Resolve explicit or latest eligible Part B benchmark experiment ID."""
+    if experiment_id is not None:
+        return experiment_id
+
+    bench_q = (
+        select(Experiment.id)
+        .join(Execution, Execution.experiment_id == Experiment.id)
+        .join(Variant, Variant.id == Execution.variant_id)
+        .join(Workflow, Workflow.id == Variant.workflow_id)
+        .where(
+            Experiment.source == "benchmark",
+            Experiment.manifest["part"].astext == "B",
+            Workflow.part == "B",
+            Execution.is_canonical.is_(True),
+        )
+    )
+    if dataset_id is not None:
+        bench_q = bench_q.where(Workflow.dataset_id == dataset_id)
+    resolved = session.execute(bench_q.order_by(Experiment.id.desc()).limit(1)).scalar_one_or_none()
+    if resolved is not None:
+        return int(resolved)
+
+    fallback_q = (
+        select(Execution.experiment_id)
+        .join(Variant, Variant.id == Execution.variant_id)
+        .join(Workflow, Workflow.id == Variant.workflow_id)
+        .where(
+            Workflow.part == "B",
+            Execution.is_canonical.is_(True),
+        )
+    )
+    if dataset_id is not None:
+        fallback_q = fallback_q.where(Workflow.dataset_id == dataset_id)
+    fallback = session.execute(
+        fallback_q.order_by(Execution.experiment_id.desc()).limit(1)
+    ).scalar_one_or_none()
+    return int(fallback) if fallback is not None else None
+
+
 def compute_part_b_metrics(
     session: Session,
     *,
@@ -63,6 +108,10 @@ def compute_part_b_metrics(
     dataset_id: str | None = None,
 ) -> dict[str, Any]:
     """Compute permitted Part B metrics strictly from stored DB evidence (§8.3)."""
+    resolved_experiment_id = resolve_part_b_experiment_id(
+        session, experiment_id=experiment_id, dataset_id=dataset_id
+    )
+
     wf_q = select(Workflow).where(Workflow.part == "B")
     if dataset_id:
         wf_q = wf_q.where(Workflow.dataset_id == dataset_id)
@@ -78,21 +127,22 @@ def compute_part_b_metrics(
     caps = session.execute(select(Capability)).scalars().all()
     cap_map = {(c.scanner_id, c.weakness_class): c.level for c in caps}
 
-    # Canonical Part B executions
-    ex_q = (
-        select(Execution, Variant.workflow_id)
-        .join(Variant, Variant.id == Execution.variant_id)
-        .join(Workflow, Workflow.id == Variant.workflow_id)
-        .where(
-            Workflow.part == "B",
-            Execution.is_canonical.is_(True),
+    # Canonical Part B executions scoped to a single resolved experiment
+    exec_rows: list[Any] = []
+    if resolved_experiment_id is not None:
+        ex_q = (
+            select(Execution, Variant.workflow_id)
+            .join(Variant, Variant.id == Execution.variant_id)
+            .join(Workflow, Workflow.id == Variant.workflow_id)
+            .where(
+                Workflow.part == "B",
+                Execution.is_canonical.is_(True),
+                Execution.experiment_id == resolved_experiment_id,
+            )
         )
-    )
-    if experiment_id is not None:
-        ex_q = ex_q.where(Execution.experiment_id == experiment_id)
-    if dataset_id is not None:
-        ex_q = ex_q.where(Workflow.dataset_id == dataset_id)
-    exec_rows = session.execute(ex_q).all()
+        if dataset_id is not None:
+            ex_q = ex_q.where(Workflow.dataset_id == dataset_id)
+        exec_rows = session.execute(ex_q).all()
 
     exec_ids = [ex.id for ex, _ in exec_rows]
     findings_by_exec: dict[int, list[Finding]] = {}
@@ -209,18 +259,33 @@ def compute_part_b_metrics(
                 }
             )
 
+    repos = {w.source_repo for w in workflows if w.source_repo}
+    orgs = {
+        (w.categories or {}).get("source_org")
+        or (
+            w.source_repo.split("/")[0]
+            if w.source_repo and "/" in w.source_repo
+            else w.source_repo
+        )
+        for w in workflows
+        if w.source_repo
+    }
     return {
         "part": "B",
         "caption": PART_B_CAPTION,
-        "experiment_id": experiment_id,
+        "experiment_id": resolved_experiment_id,
         "dataset_id": dataset_id,
         "corpus_overview": {
             "total_workflows": len(workflows),
+            "eligible_workflows": len(unique_valid),
+            "excluded_workflows": len(workflows) - len(unique_valid),
             "unique_workflows": len(unique_valid),
             "duplicate_workflows": len(duplicates),
             "invalid_yaml_workflows": len(invalid),
             "unsupported_workflows": len(unsupported_wf),
             "unresolved_local_refs_workflows": len(unresolved),
+            "repository_count": len(repos),
+            "organisation_count": len(orgs),
         },
         "scanners": per_scanner,
         "pairwise_workflow_jaccard": pairwise_workflow_jaccard,

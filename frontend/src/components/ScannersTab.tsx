@@ -115,8 +115,19 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
                 <td><strong>{sc.name}</strong> ({sc.version})</td>
                 {CLASSES.map((c) => {
                   const lvl = sc.capabilities?.[c] || "no";
-                  const bg = lvl === "yes" ? "#bbf7d0" : lvl === "partial" ? "#fef08a" : "#f1f5f9";
-                  return <td key={c} style={{ background: bg, fontWeight: 600 }}>{lvl}</td>;
+                  const bg =
+                    lvl === "yes"
+                      ? "var(--status-ok-bg)"
+                      : lvl === "partial"
+                      ? "var(--status-warn-bg)"
+                      : "var(--bg-surface-subtle)";
+                  const fg =
+                    lvl === "yes"
+                      ? "var(--status-ok-text)"
+                      : lvl === "partial"
+                      ? "var(--status-warn-text)"
+                      : "var(--text-muted)";
+                  return <td key={c} style={{ background: bg, color: fg, fontWeight: 600 }}>{lvl}</td>;
                 })}
               </tr>
             ))}
@@ -135,8 +146,8 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
               const x = 160 + tick * 420;
               return (
                 <g key={tick}>
-                  <line x1={x} y1={10} x2={x} y2={classRecall.length * 36 + 10} stroke="#e2e8f0" />
-                  <text x={x} y={classRecall.length * 36 + 25} fontSize="11" textAnchor="middle" fill="#475569">
+                  <line x1={x} y1={10} x2={x} y2={classRecall.length * 36 + 10} stroke="var(--border-subtle)" />
+                  <text x={x} y={classRecall.length * 36 + 25} fontSize="11" textAnchor="middle" fill="var(--text-secondary)">
                     {Math.round(tick * 100)}%
                   </text>
                 </g>
@@ -147,8 +158,8 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
               if (r.recall === null || r.recall === undefined) {
                 return (
                   <g key={r.scanner_name}>
-                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="#0f172a">{r.scanner_name}</text>
-                    <text x={165} y={y + 4} fontSize="11" fill="#64748b">N/A (not evaluable)</text>
+                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="var(--text-primary)">{r.scanner_name}</text>
+                    <text x={165} y={y + 4} fontSize="11" fill="var(--text-muted)">N/A (not evaluable)</text>
                   </g>
                 );
               }
@@ -157,10 +168,10 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
               const hi = 160 + (r.wilson_95?.upper ?? r.recall) * 420;
               return (
                 <g key={r.scanner_name}>
-                  <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="#0f172a">{r.scanner_name}</text>
-                  <line x1={lo} y1={y} x2={hi} y2={y} stroke="#1d4ed8" strokeWidth="2.5" />
-                  <circle cx={est} cy={y} r="5" fill="#1d4ed8" />
-                  <text x={590} y={y + 4} fontSize="11" fill="#334155">{r.tp}/{r.denominator}</text>
+                  <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="var(--text-primary)">{r.scanner_name}</text>
+                  <line x1={lo} y1={y} x2={hi} y2={y} stroke="var(--accent)" strokeWidth="2.5" />
+                  <circle cx={est} cy={y} r="5" fill="var(--accent)" />
+                  <text x={590} y={y + 4} fontSize="11" fill="var(--text-secondary)">{r.tp}/{r.denominator}</text>
                 </g>
               );
             })}
@@ -285,11 +296,11 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
                 const p95X = scale(Number(e.runtime_ms?.p95 || 0));
                 return (
                   <g key={e.scanner_name}>
-                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="#0f172a">{e.scanner_name}</text>
-                    <line x1={minX} y1={y} x2={p95X} y2={y} stroke="#64748b" strokeWidth="1.5" />
-                    <rect x={p25X} y={y - 7} width={Math.max(2, p75X - p25X)} height="14" fill="#bfdbfe" stroke="#1d4ed8" />
-                    <line x1={medX} y1={y - 7} x2={medX} y2={y + 7} stroke="#1e3a8a" strokeWidth="2.5" />
-                    <text x={570} y={y + 4} fontSize="11" fill="#334155">{e.runtime_ms?.median ?? 0}ms</text>
+                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="var(--text-primary)">{e.scanner_name}</text>
+                    <line x1={minX} y1={y} x2={p95X} y2={y} stroke="var(--text-muted)" strokeWidth="1.5" />
+                    <rect x={p25X} y={y - 7} width={Math.max(2, p75X - p25X)} height="14" fill="var(--accent-soft)" stroke="var(--accent)" />
+                    <line x1={medX} y1={y - 7} x2={medX} y2={y + 7} stroke="var(--accent)" strokeWidth="2.5" />
+                    <text x={570} y={y + 4} fontSize="11" fill="var(--text-secondary)">{e.runtime_ms?.median ?? 0}ms</text>
                   </g>
                 );
               })}
@@ -308,11 +319,11 @@ export default function ScannersTab({ onOpenCase }: ScannersTabProps) {
                 const w3 = (err / tot) * 430;
                 return (
                   <g key={e.scanner_name}>
-                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="#0f172a">{e.scanner_name}</text>
+                    <text x={10} y={y + 4} fontSize="12" fontWeight="600" fill="var(--text-primary)">{e.scanner_name}</text>
                     <rect x={130} y={y - 7} width={w1} height="14" fill="#16a34a" />
-                    <rect x={130 + w1} y={y - 7} width={w2} height="14" fill="#94a3b8" />
+                    <rect x={130 + w1} y={y - 7} width={w2} height="14" fill="var(--text-muted)" />
                     <rect x={130 + w1 + w2} y={y - 7} width={w3} height="14" fill="#dc2626" />
-                    <text x={570} y={y + 4} fontSize="11" fill="#334155">{wf}/{zf}/{err}</text>
+                    <text x={570} y={y + 4} fontSize="11" fill="var(--text-secondary)">{wf}/{zf}/{err}</text>
                   </g>
                 );
               })}

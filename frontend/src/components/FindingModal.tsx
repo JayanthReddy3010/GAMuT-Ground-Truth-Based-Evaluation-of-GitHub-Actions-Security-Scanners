@@ -23,23 +23,26 @@ export default function FindingModal({ findingId, onClose }: FindingModalProps) 
       .catch((e) => setError(e?.message || "Failed to load finding evidence"));
   }, [findingId]);
 
+  useEffect(() => {
+    if (!findingId) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [findingId, onClose]);
+
   if (!findingId) return null;
 
   return (
     <div
+      className="modal-backdrop"
       data-testid="finding-evidence-modal"
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(15, 23, 42, 0.55)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 1000,
-        padding: "20px",
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="card" style={{ maxWidth: "780px", width: "100%", maxHeight: "85vh", overflowY: "auto" }}>
+      <div className="card modal-panel">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
           <h3 style={{ margin: 0 }}>Stored Finding &amp; Execution Evidence (#{findingId})</h3>
           <button className="btn" onClick={onClose}>Close</button>

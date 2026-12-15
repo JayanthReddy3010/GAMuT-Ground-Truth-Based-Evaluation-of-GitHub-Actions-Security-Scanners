@@ -10,7 +10,6 @@ import tempfile
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -200,8 +199,6 @@ def run_scanner_on_part_b_items(
                 )
             elif spec.name == "octoscan":
                 mounts, args = (work_mount,), ("scan", "--format", "json", "/work/.github/workflows")
-            elif spec.name == "scharf":
-                mounts, args = (work_mount,), ("--format", "json", "/work/.github/workflows")
             else:
                 mounts, args = _scanner_invocation(
                     spec,
@@ -323,7 +320,6 @@ def enqueue_part_b_scan(
         "workflow_ids": [wf.id for wf, _ in wf_rows],
         "scanner_ids": [s.id for s in scanners],
         "batch_size": batch_size,
-        "created_at": datetime.now(UTC).isoformat(),
     }
     manifest_json = json.dumps(manifest, sort_keys=True)
     manifest_hash = hashlib.sha256(manifest_json.encode("utf-8")).hexdigest()
@@ -336,13 +332,38 @@ def enqueue_part_b_scan(
     exp = session.get(Experiment, exp_id)
     assert exp is not None
 
+    existing_jobs = session.execute(
+        select(Job.id).where(Job.experiment_id == exp.id, Job.type == "part_b_scan")
+    ).scalars().all()
+    if existing_jobs:
+        return {
+            "experiment_id": exp.id,
+            "workflow_count": len(wf_rows),
+            "scanner_count": len(scanners),
+            "jobs_created": 0,
+            "existing_jobs": len(existing_jobs),
+            "manifest_hash": manifest_hash,
+        }
+
     specs = load_scanners_lock(DEFAULT_LOCK_PATH)
     jobs_created = 0
     for sc in scanners:
         spec = specs.get(sc.name)
-        eff_batch = 1 if (spec and spec.input_shape == "repo") else max(1, batch_size)
-        for i in range(0, len(wf_rows), eff_batch):
-            chunk = wf_rows[i : i + eff_batch]
+        eff_batch = max(1, batch_size)
+        if spec and spec.input_shape == "repo":
+            # §25.4: group repo-shaped scanner batches by source_repo
+            by_repo: dict[str, list[tuple[Workflow, Variant]]] = {}
+            for wf, var in wf_rows:
+                by_repo.setdefault(wf.source_repo or "local/corpus", []).append((wf, var))
+            chunks: list[list[tuple[Workflow, Variant]]] = []
+            for repo_key in sorted(by_repo):
+                repo_items = by_repo[repo_key]
+                for idx in range(0, len(repo_items), eff_batch):
+                    chunks.append(repo_items[idx : idx + eff_batch])
+        else:
+            chunks = [wf_rows[i : i + eff_batch] for i in range(0, len(wf_rows), eff_batch)]
+
+        for chunk in chunks:
             payload = {
                 "experiment_id": exp.id,
                 "scanner_id": sc.id,
@@ -411,9 +432,10 @@ def process_part_b_job(
         for it in payload["items"]
     ]
 
-    # Idempotency: skip variants that already have a valid terminal canonical execution
+    # Idempotency & §8.2 cross-experiment hash cache: skip or reuse terminal executions
     pending_items: list[BatchItem] = []
     skipped_existing = 0
+    reused_cached = 0
     for item in raw_items:
         existing = session.execute(
             select(Execution).where(
@@ -425,13 +447,91 @@ def process_part_b_job(
         ).scalar_one_or_none()
         if existing is not None and existing.status in TERMINAL_OK_STATUSES:
             skipped_existing += 1
+            continue
+
+        cached_exec = None
+        if existing is None:
+            cached_exec = session.execute(
+                select(Execution)
+                .join(Scanner, Scanner.id == Execution.scanner_id)
+                .where(
+                    Execution.input_hash == item.input_hash,
+                    Scanner.image_digest == scanner_row.image_digest,
+                    Execution.config_hash == scanner_row.config_hash,
+                    Execution.is_canonical.is_(True),
+                    Execution.status.in_(TERMINAL_OK_STATUSES),
+                )
+                .limit(1)
+            ).scalar_one_or_none()
+
+        if cached_exec is not None:
+            cache_wid = f"partb-cache-{uuid.uuid4()}"
+            new_exec_id = int(
+                session.execute(
+                    text(
+                        "SELECT public.gamut_claim_execution("
+                        ":exp, :sid, :var, :ih, :ch, :wid, :lease, NULL)"
+                    ),
+                    {
+                        "exp": exp_id,
+                        "sid": scanner_id,
+                        "var": item.variant_id,
+                        "ih": item.input_hash,
+                        "ch": scanner_row.config_hash,
+                        "wid": cache_wid,
+                        "lease": 60,
+                    },
+                ).scalar_one()
+            )
+            cached_findings = session.execute(
+                select(Finding).where(Finding.execution_id == cached_exec.id)
+            ).scalars().all()
+            session.execute(
+                text(
+                    "SELECT public.gamut_complete_execution("
+                    ":eid, :wid, :st, :ec, :rt, :fa, :rh, :brh, :er)"
+                ),
+                {
+                    "eid": new_exec_id,
+                    "wid": cache_wid,
+                    "st": cached_exec.status,
+                    "ec": cached_exec.exit_code,
+                    "rt": cached_exec.runtime_ms or 0,
+                    "fa": cached_exec.files_analysed or 1,
+                    "rh": cached_exec.raw_output_hash,
+                    "brh": cached_exec.batch_raw_output_hash or cached_exec.raw_output_hash,
+                    "er": cached_exec.error,
+                },
+            )
+            for cf in cached_findings:
+                session.add(
+                    Finding(
+                        execution_id=new_exec_id,
+                        scanner_id=cf.scanner_id,
+                        rule_id=cf.rule_id,
+                        mapped_class=cf.mapped_class,
+                        file=cf.file,
+                        line_start=cf.line_start,
+                        line_end=cf.line_end,
+                        severity=cf.severity,
+                        confidence=cf.confidence,
+                        message=cf.message,
+                        raw=cf.raw,
+                    )
+                )
+            reused_cached += 1
         else:
             pending_items.append(item)
 
     if not pending_items:
         job.state = "completed"
         session.flush()
-        return {"job_id": job.id, "executed": 0, "skipped_existing": skipped_existing}
+        return {
+            "job_id": job.id,
+            "executed": 0,
+            "skipped_existing": skipped_existing,
+            "reused_cached": reused_cached,
+        }
 
     batch_id = uuid.uuid4()
     out_dir = raw_output_root / f"exp_{exp_id}" / scanner_name

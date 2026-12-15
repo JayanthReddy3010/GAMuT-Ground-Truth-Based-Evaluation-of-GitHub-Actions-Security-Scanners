@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select, text
@@ -61,6 +61,7 @@ def _manifest_hash(manifest: dict[str, Any]) -> str:
 )
 def create_experiment(
     payload: CreateExperimentRequest,
+    request: Request,
     db: Annotated[Session, Depends(get_db)],
 ) -> CreateExperimentResponse:
     """Create (or replay) an experiment manifest and enqueue scan jobs (never blocks)."""
@@ -88,6 +89,45 @@ def create_experiment(
         wf_ids = [payload.upload_id]
     else:
         wf_ids = sorted(set(payload.workflow_ids))
+
+    raw_case_ids = payload.case_spec.get("case_ids")
+    selected_cases: list[Case] = []
+    if isinstance(raw_case_ids, list) and raw_case_ids:
+        try:
+            case_id_list = sorted({int(cid) for cid in raw_case_ids})
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "code": "invalid_case_ids",
+                    "message": "case_ids must be a list of integer IDs",
+                    "details": {},
+                },
+            ) from exc
+        selected_cases = db.scalars(
+            select(Case).where(Case.id.in_(case_id_list)).order_by(Case.id.asc())
+        ).all()
+        if len(selected_cases) != len(case_id_list):
+            missing_c = sorted(set(case_id_list) - {c.id for c in selected_cases})
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "case_not_found",
+                    "message": f"Unknown case_ids: {missing_c}",
+                    "details": {"missing_case_ids": missing_c},
+                },
+            )
+        if not wf_ids:
+            wf_ids = sorted({c.workflow_id for c in selected_cases})
+        elif any(c.workflow_id not in wf_ids for c in selected_cases):
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "case_workflow_mismatch",
+                    "message": "Selected case_ids do not belong to the provided workflow_ids",
+                    "details": {},
+                },
+            )
 
     if not wf_ids:
         raise HTTPException(
@@ -208,6 +248,13 @@ def create_experiment(
         existing_jobs = db.scalars(
             select(Job.id).where(Job.experiment_id == existing.id).order_by(Job.id.asc())
         ).all()
+        queued_replay = db.scalars(
+            select(Job.id).where(Job.experiment_id == existing.id, Job.state == "queued").limit(1)
+        ).first()
+        if queued_replay is not None:
+            wm = getattr(request.app.state, "worker_manager", None)
+            if wm is not None:
+                wm.notify_experiment(existing.id)
         return CreateExperimentResponse(
             experiment_id=existing.id,
             job_ids=list(existing_jobs),
@@ -220,14 +267,51 @@ def create_experiment(
     op_target = payload.case_spec.get("target")
 
     if isinstance(explicit_variant_ids, list) and explicit_variant_ids:
+        req_vids = sorted({int(v) for v in explicit_variant_ids})
         variants = db.scalars(
             select(Variant)
             .where(
-                Variant.id.in_([int(v) for v in explicit_variant_ids]),
+                Variant.id.in_(req_vids),
                 Variant.workflow_id.in_(wf_ids),
             )
             .order_by(Variant.id.asc())
         ).all()
+        if len(variants) != len(req_vids):
+            missing_v = sorted(set(req_vids) - {v.id for v in variants})
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "variant_not_found",
+                    "message": f"Unknown or mismatched variant_ids: {missing_v}",
+                    "details": {"missing_variant_ids": missing_v},
+                },
+            )
+    elif selected_cases:
+        if eff_source == "benchmark" and any(
+            not (c.validation or {}).get("valid", False) for c in selected_cases
+        ):
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "invalid_case_cannot_be_benchmark",
+                    "message": "Invalid cases cannot be run with source='benchmark'",
+                    "details": {},
+                },
+            )
+        case_vids: list[int] = []
+        for c in selected_cases:
+            case_vids.extend([c.hardened_variant_id, c.mutant_variant_id, c.twin_variant_id])
+        variants = db.scalars(
+            select(Variant).where(Variant.id.in_(sorted(set(case_vids)))).order_by(Variant.id.asc())
+        ).all()
+        manifest["case_ids"] = [c.id for c in selected_cases]
+        if len(selected_cases) == 1:
+            manifest["case_id"] = selected_cases[0].id
+        manifest["ground_truth_status"] = (
+            "operator_validated"
+            if all((c.validation or {}).get("valid", False) for c in selected_cases)
+            else "operator_invalid"
+        )
     elif isinstance(custom_edit, dict) and custom_edit.get("content"):
         if eff_source == "benchmark":
             raise HTTPException(
@@ -283,7 +367,16 @@ def create_experiment(
         db.flush()
         variants = [v_custom]
         manifest["ground_truth_status"] = "custom_unvalidated_ground_truth"
-    elif op_id and op_target and len(wf_ids) == 1:
+    elif op_id or op_target:
+        if not (op_id and op_target and len(wf_ids) == 1):
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "code": "operator_requires_single_workflow_and_target",
+                    "message": "Operator mutation requires exactly 1 workflow_id, operator_id, and target",
+                    "details": {"workflow_ids": wf_ids},
+                },
+            )
         if op_id not in OPERATORS:
             raise HTTPException(
                 status_code=404,
@@ -429,6 +522,10 @@ def create_experiment(
     jobs = enqueue_scan_jobs(db, experiment_id=exp.id, tasks=tasks)
     db.commit()
 
+    wm = getattr(request.app.state, "worker_manager", None)
+    if wm is not None:
+        wm.notify_experiment(exp.id)
+
     return CreateExperimentResponse(
         experiment_id=exp.id,
         job_ids=[j.id for j in jobs],
@@ -458,9 +555,26 @@ def get_experiment(experiment_id: int, db: Annotated[Session, Depends(get_db)]) 
     }
 
 
+@router.get("/worker/status")
+def get_worker_status(request: Request) -> dict[str, Any]:
+    """Return status of the supervised background scanner worker, if configured."""
+    wm = getattr(request.app.state, "worker_manager", None)
+    if wm is None:
+        return {
+            "enabled": False,
+            "running": False,
+            "alive": False,
+            "worker_id": None,
+            "last_error": None,
+        }
+    return wm.status()
+
+
 @router.get("/experiments/{experiment_id}/progress")
 def get_experiment_progress(
-    experiment_id: int, db: Annotated[Session, Depends(get_db)]
+    experiment_id: int,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
 ) -> dict[str, Any]:
     """Return per-state job counts and execution status counts for an experiment."""
     if db.get(Experiment, experiment_id) is None:
@@ -486,11 +600,37 @@ def get_experiment_progress(
     for ex in execs:
         exec_counts[ex.status] = exec_counts.get(ex.status, 0) + 1
 
+    job_errors = [
+        {
+            "job_id": j.id,
+            "state": j.state,
+            "attempts": j.attempts,
+            "error": j.error,
+        }
+        for j in jobs
+        if j.error
+    ][:20]
+    all_terminal = (
+        bool(jobs)
+        and job_counts.get("queued", 0) == 0
+        and job_counts.get("running", 0) == 0
+    )
+    queued_without_worker = (
+        bool(jobs)
+        and job_counts.get("queued", 0) == len(jobs)
+        and job_counts.get("running", 0) == 0
+    )
+
+    wm = getattr(request.app.state, "worker_manager", None)
     return {
         "experiment_id": experiment_id,
         "total_jobs": len(jobs),
         "job_states": job_counts,
         "execution_statuses": exec_counts,
+        "job_errors": job_errors,
+        "all_terminal": all_terminal,
+        "queued_without_worker": queued_without_worker,
+        "worker_status": wm.status() if wm is not None else None,
     }
 
 

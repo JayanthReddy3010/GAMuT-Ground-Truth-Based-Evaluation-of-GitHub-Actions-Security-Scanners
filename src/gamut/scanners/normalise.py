@@ -7,8 +7,19 @@ import re
 from pathlib import Path
 from typing import Any
 
+from gamut.runs.evidence import redact_secrets
 from gamut.scanners.models import NormalisedFinding
 from gamut.scanners.registry import load_rule_mappings
+
+
+def _redact_obj(val: Any) -> Any:
+    if isinstance(val, str):
+        return redact_secrets(val)
+    if isinstance(val, dict):
+        return {k: _redact_obj(v) for k, v in val.items()}
+    if isinstance(val, list):
+        return [_redact_obj(v) for v in val]
+    return val
 
 _SCORECARD_LOC_RE = re.compile(r":\s*([^\s:]+\.ya?ml):(\d+)\s*$")
 
@@ -293,18 +304,36 @@ def normalise_scanner_output(
     except json.JSONDecodeError as exc:
         raise ValueError(f"Malformed JSON output from {scanner_name}: {exc}") from exc
 
+    out_findings: list[NormalisedFinding]
     if scanner_name == "zizmor" and isinstance(parsed, list):
-        return _normalise_zizmor(parsed, raw_ref, mappings_dir)
-    if scanner_name == "poutine" and isinstance(parsed, dict):
-        return _normalise_poutine(parsed, raw_ref, mappings_dir)
-    if scanner_name in ("actionlint", "octoscan") and isinstance(parsed, list):
-        return _normalise_line_list(scanner_name, parsed, raw_ref, mappings_dir)
-    if scanner_name == "semgrep" and isinstance(parsed, dict):
-        return _normalise_semgrep(parsed, raw_ref, mappings_dir)
-    if scanner_name == "scharf" and isinstance(parsed, dict):
-        return _normalise_scharf(parsed, raw_ref, mappings_dir)
-    if scanner_name == "gitleaks" and isinstance(parsed, list):
-        return _normalise_gitleaks(parsed, raw_ref, mappings_dir)
-    if scanner_name == "scorecard" and isinstance(parsed, dict):
-        return _normalise_scorecard(parsed, raw_ref, mappings_dir)
-    raise ValueError(f"Unexpected JSON root type for {scanner_name}: {type(parsed).__name__}")
+        out_findings = _normalise_zizmor(parsed, raw_ref, mappings_dir)
+    elif scanner_name == "poutine" and isinstance(parsed, dict):
+        out_findings = _normalise_poutine(parsed, raw_ref, mappings_dir)
+    elif scanner_name in ("actionlint", "octoscan") and isinstance(parsed, list):
+        out_findings = _normalise_line_list(scanner_name, parsed, raw_ref, mappings_dir)
+    elif scanner_name == "semgrep" and isinstance(parsed, dict):
+        out_findings = _normalise_semgrep(parsed, raw_ref, mappings_dir)
+    elif scanner_name == "scharf" and isinstance(parsed, dict):
+        out_findings = _normalise_scharf(parsed, raw_ref, mappings_dir)
+    elif scanner_name == "gitleaks" and isinstance(parsed, list):
+        out_findings = _normalise_gitleaks(parsed, raw_ref, mappings_dir)
+    elif scanner_name == "scorecard" and isinstance(parsed, dict):
+        out_findings = _normalise_scorecard(parsed, raw_ref, mappings_dir)
+    else:
+        raise ValueError(f"Unexpected JSON root type for {scanner_name}: {type(parsed).__name__}")
+
+    return [
+        NormalisedFinding(
+            scanner=nf.scanner,
+            rule_id=nf.rule_id,
+            message=redact_secrets(nf.message),
+            severity=nf.severity,
+            file=nf.file,
+            line_start=nf.line_start,
+            line_end=nf.line_end,
+            mapped_class=nf.mapped_class,
+            raw_ref=nf.raw_ref,
+            raw_json=_redact_obj(nf.raw_json),
+        )
+        for nf in out_findings
+    ]
