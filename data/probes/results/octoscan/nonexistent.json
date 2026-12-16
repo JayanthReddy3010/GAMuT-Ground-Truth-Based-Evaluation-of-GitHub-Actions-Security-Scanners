@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/does_not_exist.yml"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "2026/12/06 16:22:46 [INFO] Could not connect to Internet, skipping \"repo-jacking\" rule.\n2026/12/06 16:22:46 [ERROR] could not read \"/work/does_not_exist.yml\": open /work/does_not_exist.yml: no such file or directory\n",
+  "runtime_ms": 270,
+  "timed_out": false,
+  "scanner": "octoscan",
+  "probe_id": "nonexistent",
+  "input_shape": "file",
+  "input_sha256": null,
+  "network": "none"
+}

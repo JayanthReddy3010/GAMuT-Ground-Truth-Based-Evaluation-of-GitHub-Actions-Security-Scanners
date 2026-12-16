@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_i2wn99ey:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/does_not_exist/.github/workflows"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error: failed to parse action reference '/work/does_not_exist/.github/workflows': invalid action reference: /work/does_not_exist/.github/workflows\n",
+  "runtime_ms": 267,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "nonexistent",
+  "input_shape": "repo",
+  "input_sha256": null,
+  "network": "none"
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/vuln_unpinned.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "runtime_ms": 310,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "vuln_unpinned",
+  "input_shape": "file",
+  "input_sha256": "39b0347df9041be7b6e2f9c4cd9cf613f49ec356391fa1cdb257623be4dbd110",
+  "network": "none"
+}

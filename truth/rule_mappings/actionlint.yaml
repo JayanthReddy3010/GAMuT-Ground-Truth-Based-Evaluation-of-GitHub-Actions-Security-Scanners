@@ -1,0 +1,11 @@
+scanner: actionlint
+version: "1.7.12"
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: expression
+    class: injection
+    evidence: "probe:vuln_injection (untrusted context expression in run:)"
+  - rule_id: syntax-check
+    class: null
+    evidence: "probe:empty, probe:malformed (syntax/lint finding, never a security detection)"

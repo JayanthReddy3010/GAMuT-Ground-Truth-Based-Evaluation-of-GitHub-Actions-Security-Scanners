@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_kq91evsv:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/.github/workflows"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Processed: workflows/vuln_privileged_trigger.yml\n",
+  "runtime_ms": 262,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "vuln_privileged_trigger",
+  "input_shape": "repo",
+  "input_sha256": "a19a948835ecb692c4d2773aa76e55308d68bbba8a8432d2063599ce4a0467b2",
+  "network": "none"
+}

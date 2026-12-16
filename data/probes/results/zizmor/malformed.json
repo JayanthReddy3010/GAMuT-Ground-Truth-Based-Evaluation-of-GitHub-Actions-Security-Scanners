@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--format",
+    "json",
+    "/work/malformed.yml"
+  ],
+  "exit_code": 3,
+  "stdout": "",
+  "stderr": " INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n WARN collect_inputs: zizmor::registry::input: failed to parse input: did not find expected ',' or ']' at line 3 column 5, while parsing a flow sequence at line 2 column 5\nfatal: no audit was performed\nerror: no inputs collected\n |\n = help: collection yielded no auditable inputs\n = help: at least one valid, auditable input must be given\n\nCaused by:\n    no inputs collected\n",
+  "runtime_ms": 289,
+  "timed_out": false,
+  "scanner": "zizmor",
+  "probe_id": "malformed",
+  "input_shape": "file",
+  "input_sha256": "a0ad20608c99ed584d67832d54845a48a9fb26a9a01daa56139c19925586522d",
+  "network": "none"
+}

@@ -1,0 +1,30 @@
+{
+  "scanner": "scharf",
+  "probe_id": "clean",
+  "input_shape": "repo",
+  "input_sha256": "d85095c45950ffcff5bec7d6bb7c7dda5427726c935e83628632651b1a30b771",
+  "network": "none",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_scharf_fds1_k9r:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"complete-clean\",\n  \"complete\": true,\n  \"outcome\": \"pass\",\n  \"findings\": [],\n  \"violation_count\": 0\n}\n",
+  "stderr": "",
+  "runtime_ms": 288,
+  "timed_out": false
+}

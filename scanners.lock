@@ -1,0 +1,134 @@
+# GAMuT Phase 1 Scanner Lockfile (Pinned Versions, Checksums, Configs, and Image Digests)
+schema_version: 1
+arch: linux/amd64
+active_scanner_count: 8
+
+semgrep_vendored_rules:
+  repo: https://github.com/semgrep/semgrep-rules
+  commit: 8eb1ac1eaf0926a8b0434a68552f74edcda40db4
+  archive_sha256: 8ed3ded7ad8380329d56ac54885f74edcda40db4
+  vendored_path: data/semgrep_rules/github-actions
+  file_count: 27
+  manifest_sha256: 256f3e9fa4e5c649ba63fc7fde523e4e8f64c908d19768cb52ac44f45fd24401
+
+scanners:
+  zizmor:
+    version: "1.33.1"
+    tier: general_purpose
+    licence: MIT
+    source_url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz
+    archive_sha256: "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
+    binary_sha256: "14970ef52920b926a53cd858ca98dced1c85c5b06415cc8a9298a641a41cb772"
+    image: gamut-zizmor:phase1
+    image_digest: "sha256:80e8c4ec238c86cbeaa54e0816b9120ed0b61f52f1c8a75f9234c76e6bb343d3"
+    input_shape: file
+    persona: regular
+    offline_mode: "--offline --persona=regular (verified with --network none)"
+    default_invocation: "zizmor --offline --persona=regular --format json <file>"
+    config_hash: "ac32cd9ad078a87871d40f5194b7c2ca6a886229c1c34b19f6b2e48b2be814d1"
+
+  poutine:
+    version: "1.1.6"
+    tier: general_purpose
+    licence: Apache-2.0
+    source_url: https://github.com/boostsecurityio/poutine/releases/download/v1.1.6/poutine_Linux_x86_64.tar.gz
+    archive_sha256: "abde716599a65608b023a69ed9316e5f083a7bca48612151c2720835883757ea"
+    binary_sha256: "f62452338b253cb9428675d66b3020e513e142ae160d55756ff86a14ccbc11be"
+    image: gamut-poutine:phase1
+    image_digest: "sha256:2bb41205e4cf73e464666ce2c077fc1ec39d8c8db93aae219c02379c5bb4da47"
+    input_shape: repo
+    offline_mode: "analyze_local --disable-version-check (verified with --network none)"
+    default_invocation: "poutine analyze_local --format json --disable-version-check <repo_dir>"
+    config_hash: "bdeab02d18d7c7e99c2df5058571b753a7679efd34aca75036dfb5ea5a2a3218"
+
+  actionlint:
+    version: "1.7.12"
+    tier: general_purpose
+    licence: MIT
+    source_url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+    archive_sha256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    binary_sha256: "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+    image: gamut-actionlint:phase1
+    image_digest: "sha256:fb55da7e1d92701a1343e1fae3ad030ec66c500d299e164eba15e8e7a77fd863"
+    input_shape: file
+    offline_mode: "fully offline (verified with --network none)"
+    default_invocation: "actionlint -format '{{json .}}' <file>"
+    config_hash: "d23079b260a6fab8e5b8f49e7b879df5b20aec721e1af842376dc83d4e665793"
+
+  semgrep:
+    version: "1.188.0"
+    tier: general_purpose
+    licence: LGPL-2.1
+    source_url: https://pypi.org/project/semgrep/1.188.0/
+    archive_sha256: null
+    binary_sha256: null
+    image: gamut-semgrep:phase1
+    image_digest: "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b"
+    input_shape: file
+    offline_mode: "--config /rules --metrics=off --disable-version-check (verified with --network none)"
+    default_invocation: "semgrep --config /rules --json --metrics=off --disable-version-check <file>"
+    config_hash: "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee"
+
+  scharf:
+    version: "1.4.2"
+    tier: specialised
+    licence: Apache-2.0
+    replaces: frizbee
+    source_url: https://github.com/cybrota/scharf/releases/download/v1.4.2/scharf_Linux_x86_64.zip
+    archive_sha256: "616b6978e0ab39a344868c01623da1f9c4ba1aac653caa3c2fec4f12cbb99083"
+    binary_sha256: "111c8fe8244c30b54869855f69b0e2242b023e76407b3fe6b2dafffbe69b684a"
+    image: gamut-scharf:phase1
+    image_digest: "sha256:b6c2b98c37044df7db5e023e2302247a60a487565f77c20b6fe6821decb95c0a"
+    input_shape: repo
+    offline_mode: "scharf audit --out json <repo_dir> (verified with --network none)"
+    default_invocation: "scharf audit --out json <repo_dir>"
+    config_hash: "e02b41f7c7fa8ce272d845565a73373b8c75781418b629e5267edb8742c5d156"
+
+  gitleaks:
+    version: "8.30.1"
+    tier: specialised
+    licence: MIT
+    source_url: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+    archive_sha256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    binary_sha256: "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509"
+    image: gamut-gitleaks:phase1
+    image_digest: "sha256:01878c672dbd7b4d9053c5f2bf320a7f03f103d3ea4aa527fab833b9ba6e226d"
+    input_shape: file
+    offline_mode: "fully offline with --redact (verified with --network none)"
+    default_invocation: "gitleaks dir --report-format json --report-path - --redact --no-banner <file>"
+    config_hash: "9e5cc91a2658683d9624a89773b3192cfab37df9a66abb7118dc6f8d6d002cc3"
+
+  scorecard:
+    version: "5.7.0"
+    tier: specialised
+    licence: Apache-2.0
+    source_url: https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz
+    archive_sha256: "3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3"
+    binary_sha256: "9b2868dec1ca9f9c32fda97caeb7f3aba28bc74c1f982bd222f16749fe4b9211"
+    image: gamut-scorecard:phase1
+    image_digest: "sha256:a22cb5dfe76e8cabd82084b2bb6cdb594b333fa131119c632ba878abb495d457"
+    input_shape: repo
+    offline_mode: "--local mode runs offline (verified with --network none)"
+    default_invocation: "scorecard --local <repo_dir> --format json --show-details --checks=Dangerous-Workflow,Pinned-Dependencies,Token-Permissions"
+    config_hash: "fad594b0617061ee23934bc06f9dce5675811fdd37666d1ed391ee350ef40599"
+
+  octoscan:
+    version: "0.1.7"
+    tier: specialised
+    licence: GPL-3.0
+    source_url: https://github.com/synacktiv/octoscan/archive/refs/tags/v0.1.7.tar.gz
+    archive_sha256: "8108b8e298333cc10ac47219fe871640ce8de05b86efab6a8f328fb13b5c27f3"
+    binary_sha256: "94491cd911204d2679fb4304837772d860f730ea145b2642dc7201e9afa674af"
+    image: gamut-octoscan:phase1
+    image_digest: "sha256:8b0dea72d53776b7854b1ed8d42ccadc763e049ce1e244ac9a973c14b4b7aec0"
+    input_shape: file
+    offline_mode: "external binary only (GPL-3.0); skips online repo-jacking rule cleanly under --network none"
+    default_invocation: "octoscan scan --format json <file>"
+    config_hash: "8c5372a6ee85a953296a742d241f4486baf989801d91a66c2e1aac9893c3a88a"
+
+retired_scanners:
+  frizbee:
+    version: "0.1.12"
+    reason: "actions --dry-run panics offline (GitHub API); actions list is inventory-only. Replaced by cybrota/scharf v1.4.2 per Section 5 fallback rule."
+    archive_sha256: "feb47270e00843f96caf7b8790a51990eeef70199bc16fd0d3b1718d0f0994e6"
+    image_digest: "sha256:bb41bfed01ce711d7667231916b5226ab824fdcb7a238ceb52c0624c78fdaf04"

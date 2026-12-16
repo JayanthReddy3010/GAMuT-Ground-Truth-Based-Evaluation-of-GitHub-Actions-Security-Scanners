@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/does_not_exist.yml"
+  ],
+  "exit_code": 3,
+  "stdout": "",
+  "stderr": "could not read \"/work/does_not_exist.yml\": open /work/does_not_exist.yml: no such file or directory\n",
+  "runtime_ms": 279,
+  "timed_out": false,
+  "scanner": "actionlint",
+  "probe_id": "nonexistent",
+  "input_shape": "file",
+  "input_sha256": null,
+  "network": "none"
+}

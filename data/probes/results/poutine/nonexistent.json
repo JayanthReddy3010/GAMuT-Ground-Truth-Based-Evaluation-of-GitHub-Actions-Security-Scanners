@@ -1,0 +1,31 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_2dqo95ne:/work:ro",
+    "gamut-poutine:phase1",
+    "analyze_local",
+    "--format",
+    "json",
+    "--disable-version-check",
+    "/work/does_not_exist"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m4:21PM\u001b[0m | ERROR | \u001b[1mcommand failed\u001b[0m \u001b[36merror=\u001b[0m\u001b[31m\u001b[1m\"failed to analyze repoPath /work/does_not_exist: failed to run inventory scanner on package: lstat /work/does_not_exist: no such file or directory\"\u001b[0m\u001b[0m\n",
+  "runtime_ms": 393,
+  "timed_out": false,
+  "scanner": "poutine",
+  "probe_id": "nonexistent",
+  "input_shape": "repo",
+  "input_sha256": null,
+  "network": "none"
+}

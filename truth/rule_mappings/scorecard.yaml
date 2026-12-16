@@ -1,0 +1,17 @@
+scanner: scorecard
+version: "5.7.0"
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: Dangerous-Workflow
+    class: injection
+    evidence: "probe:vuln_injection (details matched by 'script injection with untrusted input')"
+  - rule_id: Dangerous-Workflow
+    class: privileged_triggers
+    evidence: "probe:vuln_privileged_trigger (details matched by 'untrusted code checkout')"
+  - rule_id: Pinned-Dependencies
+    class: unpinned_dependencies
+    evidence: "probe:vuln_unpinned (details matched by 'not pinned by hash')"
+  - rule_id: Token-Permissions
+    class: excessive_permissions
+    evidence: "probe:vuln_permissions (details matched by 'permissions set to write-all')"

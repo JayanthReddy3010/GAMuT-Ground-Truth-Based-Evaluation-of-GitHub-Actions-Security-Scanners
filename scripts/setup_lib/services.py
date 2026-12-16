@@ -1,0 +1,268 @@
+"""Database, backend, frontend, and lifecycle orchestration for GAMuT."""
+
+from __future__ import annotations
+
+import os
+import signal
+import subprocess
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from setup_lib.checks import check_port_open, read_env_map
+
+RUN_DIR_NAME = ".gamut_run"
+
+
+def _run_checked(cmd: list[str], cwd: Path, err_hint: str) -> None:
+    proc = subprocess.run(cmd, cwd=str(cwd))
+    if proc.returncode != 0:
+        raise RuntimeError(f"Command failed ({' '.join(cmd)}): {err_hint}")
+
+
+def wait_for_postgres(repo_root: Path, timeout_s: int = 60) -> None:
+    """Ensure gamut-postgres is running (starting via Compose if needed) and wait for pg_isready."""
+    insp = subprocess.run(
+        ["docker", "inspect", "--format", "{{.State.Running}}", "gamut-postgres"],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    already_running = insp.returncode == 0 and insp.stdout.strip().lower() == "true"
+    if not already_running:
+        _run_checked(
+            ["docker", "compose", "up", "-d"],
+            repo_root,
+            "Ensure Docker Desktop is running with WSL2 integration enabled.",
+        )
+    env = read_env_map(repo_root / ".env")
+    user = env.get("POSTGRES_USER", "gamut")
+    db = env.get("POSTGRES_DB", "gamut")
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        proc = subprocess.run(
+            ["docker", "exec", "gamut-postgres", "pg_isready", "-U", user, "-d", db],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        if proc.returncode == 0:
+            return
+        time.sleep(1.0)
+    raise RuntimeError(
+        f"PostgreSQL container 'gamut-postgres' did not become ready within {timeout_s}s. "
+        "Inspect logs: docker logs gamut-postgres"
+    )
+
+
+def ensure_test_database(repo_root: Path) -> None:
+    """Create isolated `gamut_test` database if absent (never drops or modifies existing DBs)."""
+    env = read_env_map(repo_root / ".env")
+    user = env.get("POSTGRES_USER", "gamut")
+    db = env.get("POSTGRES_DB", "gamut")
+    exists = subprocess.run(
+        [
+            "docker",
+            "exec",
+            "-i",
+            "gamut-postgres",
+            "psql",
+            "-U",
+            user,
+            "-d",
+            db,
+            "-Atc",
+            "SELECT 1 FROM pg_database WHERE datname='gamut_test';",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    if exists.returncode != 0:
+        raise RuntimeError(f"Failed to query pg_database: {exists.stderr.strip()}")
+    if exists.stdout.strip() != "1":
+        _run_checked(
+            [
+                "docker",
+                "exec",
+                "-i",
+                "gamut-postgres",
+                "psql",
+                "-U",
+                user,
+                "-d",
+                db,
+                "-c",
+                "CREATE DATABASE gamut_test;",
+            ],
+            repo_root,
+            "Verify PostgreSQL superuser credentials in .env.",
+        )
+
+
+def ensure_python_env(repo_root: Path) -> None:
+    """Synchronize .venv from uv.lock using Python 3.13."""
+    _run_checked(
+        ["uv", "sync", "--python", "3.13.18"],
+        repo_root,
+        "Install Python 3.13.18 via `uv python install 3.13.18` and retry.",
+    )
+
+
+def ensure_frontend_deps(repo_root: Path, *, force: bool = False) -> None:
+    """Install frontend dependencies via `npm ci` when missing or stale."""
+    fe_dir = repo_root / "frontend"
+    lock_file = fe_dir / "package-lock.json"
+    installed_marker = fe_dir / "node_modules" / ".package-lock.json"
+    if not force and installed_marker.is_file() and lock_file.is_file():
+        if installed_marker.stat().st_mtime >= lock_file.stat().st_mtime:
+            print("[frontend] node_modules already synchronized with package-lock.json.")
+            return
+    _run_checked(
+        ["npm", "ci"],
+        fe_dir,
+        "Run `cd frontend && npm ci` inside WSL2 Ubuntu (not native Windows).",
+    )
+
+
+def initialize_database(repo_root: Path) -> None:
+    """Verify DB connectivity, run Alembic migrations to head, and sync scanners.lock."""
+    venv_bin = repo_root / ".venv" / "bin"
+    _run_checked([str(venv_bin / "gamut"), "db-ping"], repo_root, "Check .env PostgreSQL settings.")
+    _run_checked([str(venv_bin / "alembic"), "upgrade", "head"], repo_root, "Inspect alembic/versions/.")
+    _run_checked([str(venv_bin / "gamut"), "sync-scanners"], repo_root, "Check scanners.lock and truth/.")
+
+
+def _http_ok(url: str, timeout: float = 2.0) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310
+            return 200 <= resp.status < 400
+    except (OSError, urllib.error.URLError):
+        return False
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _read_pid(pid_file: Path) -> int | None:
+    if not pid_file.is_file():
+        return None
+    try:
+        pid = int(pid_file.read_text(encoding="utf-8").strip())
+        return pid if _pid_alive(pid) else None
+    except ValueError:
+        return None
+
+
+def start_services(repo_root: Path, *, timeout_s: int = 30) -> None:
+    """Start FastAPI backend (:8000, with auto-worker) and Vite frontend (:5173)."""
+    run_dir = repo_root / RUN_DIR_NAME
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    # Backend
+    be_pid_file = run_dir / "backend.pid"
+    if _read_pid(be_pid_file) is not None or _http_ok("http://127.0.0.1:8000/api/v1/health"):
+        print("[services] Backend already running at http://127.0.0.1:8000")
+    else:
+        if check_port_open("127.0.0.1", 8000):
+            raise RuntimeError("Port 8000 is already in use by another process.")
+        be_log = (run_dir / "backend.log").open("ab")
+        env = os.environ.copy()
+        env.setdefault("GAMUT_AUTO_WORKER", "1")
+        proc = subprocess.Popen(
+            [
+                str(repo_root / ".venv" / "bin" / "python"),
+                "-m",
+                "uvicorn",
+                "gamut.api.app:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8000",
+            ],
+            cwd=str(repo_root),
+            env=env,
+            stdout=be_log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        be_pid_file.write_text(str(proc.pid), encoding="utf-8")
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            if _http_ok("http://127.0.0.1:8000/api/v1/health"):
+                break
+            if proc.poll() is not None:
+                raise RuntimeError(f"Backend exited early; inspect {run_dir / 'backend.log'}")
+            time.sleep(0.5)
+        else:
+            raise RuntimeError(f"Backend health check timed out; inspect {run_dir / 'backend.log'}")
+        print("[services] Backend healthy at http://127.0.0.1:8000 (API docs: /docs)")
+
+    # Frontend
+    fe_pid_file = run_dir / "frontend.pid"
+    if _read_pid(fe_pid_file) is not None or _http_ok("http://127.0.0.1:5173"):
+        print("[services] Frontend already running at http://127.0.0.1:5173")
+    else:
+        if check_port_open("127.0.0.1", 5173):
+            raise RuntimeError("Port 5173 is already in use by another process.")
+        fe_log = (run_dir / "frontend.log").open("ab")
+        proc = subprocess.Popen(
+            ["npm", "run", "dev"],
+            cwd=str(repo_root / "frontend"),
+            stdout=fe_log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        fe_pid_file.write_text(str(proc.pid), encoding="utf-8")
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            if _http_ok("http://127.0.0.1:5173"):
+                break
+            if proc.poll() is not None:
+                raise RuntimeError(f"Frontend exited early; inspect {run_dir / 'frontend.log'}")
+            time.sleep(0.5)
+        else:
+            raise RuntimeError(f"Frontend health check timed out; inspect {run_dir / 'frontend.log'}")
+        print("[services] Frontend reachable at http://127.0.0.1:5173")
+
+
+def stop_services(repo_root: Path, *, with_db: bool = False) -> None:
+    """Stop managed backend/frontend processes (and optionally PostgreSQL without removing volumes)."""
+    run_dir = repo_root / RUN_DIR_NAME
+    for name in ("frontend", "backend"):
+        pid_file = run_dir / f"{name}.pid"
+        pid = _read_pid(pid_file)
+        if pid is not None:
+            try:
+                os.killpg(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            print(f"[services] Stopped {name} (PID {pid})")
+        if pid_file.exists():
+            pid_file.unlink()
+    if with_db:
+        subprocess.run(["docker", "compose", "stop"], cwd=str(repo_root))
+        print("[services] Stopped Docker Compose PostgreSQL container (volume preserved).")
+
+
+def reset_environment(repo_root: Path, *, yes_destroy_data: bool, force: bool = False) -> None:
+    """Explicitly destroy local PostgreSQL volumes and runtime PIDs after confirmation."""
+    if not yes_destroy_data:
+        raise RuntimeError("Refusing destructive reset without --yes-destroy-data.")
+    if not force:
+        ans = input(
+            "WARNING: This will stop services and permanently DELETE the local PostgreSQL "
+            "Docker volume (gamut_pgdata). Type 'RESET' to continue: "
+        ).strip()
+        if ans != "RESET":
+            print("Reset cancelled.")
+            return
+    stop_services(repo_root, with_db=False)
+    _run_checked(["docker", "compose", "down", "-v"], repo_root, "Check Docker status.")
+    print("[reset] Local PostgreSQL volume removed.")

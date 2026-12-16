@@ -1,0 +1,32 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_49yrthpq:/work:ro",
+    "gamut-scorecard:phase1",
+    "--local",
+    "/work",
+    "--format",
+    "json",
+    "--show-details",
+    "--checks=Dangerous-Workflow,Pinned-Dependencies,Token-Permissions"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"date\":\"2026-12-06T16:22:44Z\",\"repo\":{\"name\":\"file:///work\",\"commit\":\"unknown\"},\"scorecard\":{\"version\":\"v5.7.0\",\"commit\":\"d7552fb3cdc05e9f6426177d3328887304fce554\"},\"score\":5.6,\"checks\":[{\"details\":[\"Warn: untrusted code checkout '${{ github.event.pull_request.head.sha }}': .github/workflows/vuln_privileged_trigger.yml:11\"],\"score\":0,\"reason\":\"dangerous workflow patterns detected\",\"name\":\"Dangerous-Workflow\",\"documentation\":{\"url\":\"https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dangerous-workflow\",\"short\":\"Determines if the project's GitHub Action workflows avoid dangerous patterns.\"}},{\"details\":[\"Info:   1 out of   1 GitHub-owned GitHubAction dependencies pinned\"],\"score\":10,\"reason\":\"all dependencies are pinned\",\"name\":\"Pinned-Dependencies\",\"documentation\":{\"url\":\"https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#pinned-dependencies\",\"short\":\"Determines if the project has declared and pinned the dependencies of its build process.\"}},{\"details\":[\"Info: topLevel 'contents' permission set to 'read': .github/workflows/vuln_privileged_trigger.yml:6\",\"Info: no jobLevel write permissions found\"],\"score\":10,\"reason\":\"GitHub workflow tokens follow principle of least privilege\",\"name\":\"Token-Permissions\",\"documentation\":{\"url\":\"https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#token-permissions\",\"short\":\"Determines if the project's workflows follow the principle of least privilege.\"}}],\"metadata\":null}\n",
+  "stderr": "",
+  "runtime_ms": 302,
+  "timed_out": false,
+  "scanner": "scorecard",
+  "probe_id": "vuln_privileged_trigger",
+  "input_shape": "repo",
+  "input_sha256": "a19a948835ecb692c4d2773aa76e55308d68bbba8a8432d2063599ce4a0467b2",
+  "network": "none"
+}

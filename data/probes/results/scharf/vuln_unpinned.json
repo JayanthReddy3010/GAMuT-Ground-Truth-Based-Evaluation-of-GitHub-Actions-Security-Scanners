@@ -1,0 +1,30 @@
+{
+  "scanner": "scharf",
+  "probe_id": "vuln_unpinned",
+  "input_shape": "repo",
+  "input_sha256": "39b0347df9041be7b6e2f9c4cd9cf613f49ec356391fa1cdb257623be4dbd110",
+  "network": "none",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_scharf_wkmf6y1_:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"complete-with-findings\",\n  \"complete\": true,\n  \"outcome\": \"violations\",\n  \"findings\": [\n    {\n      \"rule_id\": \"SCHARF001\",\n      \"severity\": \"error\",\n      \"file\": \".github/workflows/vuln_unpinned.yml\",\n      \"reference\": {\n        \"file\": \"/work/.github/workflows/vuln_unpinned.yml\",\n        \"line\": 11,\n        \"column\": 15,\n        \"repository\": \"actions/checkout\",\n        \"ref\": \"v4\",\n        \"original\": \"actions/checkout@v4\",\n        \"source_text\": \"actions/checkout@v4\",\n        \"start_offset\": 175,\n        \"end_offset\": 194,\n        \"scalar_end_offset\": 194,\n        \"editable\": true,\n        \"description\": \"Unpinned GitHub Action: uses `actions/checkout@v4`\",\n        \"fix_sha\": \"N/A\",\n        \"fix_message\": \"Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions.\"\n      },\n      \"classification\": {\n        \"classified\": false,\n        \"new\": true,\n        \"changed_line\": true\n      },\n      \"exception_status\": \"violation\",\n      \"blocking\": true,\n      \"message\": \"Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).\",\n      \"remediation\": \"Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception.\"\n    },\n    {\n      \"rule_id\": \"SCHARF001\",\n      \"severity\": \"error\",\n      \"file\": \".github/workflows/vuln_unpinned.yml\",\n      \"reference\": {\n        \"file\": \"/work/.github/workflows/vuln_unpinned.yml\",\n        \"line\": 12,\n        \"column\": 15,\n        \"repository\": \"actions/setup-node\",\n        \"ref\": \"main\",\n        \"original\": \"actions/setup-node@main\",\n        \"source_text\": \"actions/setup-node@main\",\n        \"start_offset\": 209,\n        \"end_offset\": 232,\n        \"scalar_end_offset\": 232,\n        \"editable\": true,\n        \"description\": \"Unpinned GitHub Action: uses `actions/setup-node@main`\",\n        \"fix_sha\": \"N/A\",\n        \"fix_message\": \"Reference 'main' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions.\"\n      },\n      \"classification\": {\n        \"classified\": false,\n        \"new\": true,\n        \"changed_line\": true\n      },\n      \"exception_status\": \"violation\",\n      \"blocking\": true,\n      \"message\": \"Mutable reference actions/setup-node@main violates rule SCHARF001 (full-commit-sha).\",\n      \"remediation\": \"Pin actions/setup-node@main to a full 40-character commit SHA or add an accountable, time-bound policy exception.\"\n    }\n  ],\n  \"violation_count\": 2\n}\n",
+  "stderr": "",
+  "runtime_ms": 282,
+  "timed_out": false
+}

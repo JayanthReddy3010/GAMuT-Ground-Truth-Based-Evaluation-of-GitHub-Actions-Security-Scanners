@@ -1,0 +1,208 @@
+# FROZEN CAPABILITY TABLE — Human-Approved (Phase 1)
+# Canonical DB vocabulary (Section 13 & Section 6.8):
+#   "yes"     (maps to Section 6.6 prose: evaluable)
+#   "partial" (maps to Section 6.6 prose: partial)
+#   "no"      (maps to Section 6.6 prose: not_evaluable)
+review_status: approved
+frozen: true
+
+scanners:
+  zizmor:
+    version: "1.33.1"
+    notes: "Primary configuration uses --persona=regular (documented default). excessive-permissions requires --persona=auditor and is excluded from primary runs."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["template-injection"]
+        evidence_ref: "probe: data/probes/results/zizmor/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/zizmor/vuln_permissions.json (did not fire under --persona=regular)"
+      unpinned_dependencies:
+        level: "yes"
+        rule_ids: ["unpinned-uses"]
+        evidence_ref: "probe: data/probes/results/zizmor/vuln_unpinned.json"
+      privileged_triggers:
+        level: "yes"
+        rule_ids: ["dangerous-triggers"]
+        evidence_ref: "probe: data/probes/results/zizmor/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "partial"
+        rule_ids: ["secrets-inherit"]
+        evidence_ref: "probe: data/probes/results/zizmor/vuln_secrets.json (detects secrets:inherit; does not scan hardcoded secret literals)"
+
+  poutine:
+    version: "1.1.6"
+    notes: "Repo-shaped scanner. Only injection fired on minimal probes; other rules below are catalogue-only and require additional probe verification before freeze."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["injection"]
+        evidence_ref: "probe: data/probes/results/poutine/vuln_injection.json"
+      excessive_permissions:
+        level: "partial"
+        rule_ids: ["default_permissions_on_risky_events"]
+        evidence_ref: "catalogue_only: data/probes/results/poutine/empty.json (not triggered by probe:vuln_permissions)"
+      unpinned_dependencies:
+        level: "partial"
+        rule_ids: ["unpinned_uses"]
+        evidence_ref: "catalogue_only: data/probes/results/poutine/empty.json (not triggered by probe:vuln_unpinned)"
+      privileged_triggers:
+        level: "partial"
+        rule_ids: ["pr_runs_on_self_hosted", "confused_deputy_auto_merge"]
+        evidence_ref: "catalogue_only: data/probes/results/poutine/empty.json (not triggered by probe:vuln_privileged_trigger)"
+      secrets_exposure:
+        level: "partial"
+        rule_ids: ["job_all_secrets"]
+        evidence_ref: "catalogue_only: data/probes/results/poutine/empty.json (not triggered by probe:vuln_secrets)"
+
+  actionlint:
+    version: "1.7.12"
+    notes: "Linter; syntax-check findings excluded from security recall."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["expression"]
+        evidence_ref: "probe: data/probes/results/actionlint/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/actionlint/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/actionlint/vuln_unpinned.json"
+      privileged_triggers:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/actionlint/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/actionlint/vuln_secrets.json"
+
+  semgrep:
+    version: "1.188.0"
+    notes: "27 vendored github-actions rules (commit 8eb1ac1eaf0926a8b0434a68552f74edcda40db4)."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["rules.security.run-shell-injection"]
+        evidence_ref: "probe: data/probes/results/semgrep/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/semgrep/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "partial"
+        rule_ids: ["rules.security.github-actions-mutable-action-tag"]
+        evidence_ref: "probe: data/probes/results/semgrep/vuln_unpinned.json"
+      privileged_triggers:
+        level: "yes"
+        rule_ids: ["rules.security.pull-request-target-code-checkout"]
+        evidence_ref: "probe: data/probes/results/semgrep/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "partial"
+        rule_ids: ["rules.security.secrets-inherit"]
+        evidence_ref: "probe: data/probes/results/semgrep/vuln_secrets.json"
+
+  scharf:
+    version: "1.4.2"
+    notes: "Section 5 fallback replacing frizbee (which panicked offline). Runs offline via 'scharf audit --out json'."
+    classes:
+      injection:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/scharf/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/scharf/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "yes"
+        rule_ids: ["SCHARF001"]
+        evidence_ref: "probe: data/probes/results/scharf/vuln_unpinned.json (detected @v4 and @main offline)"
+      privileged_triggers:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/scharf/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/scharf/vuln_secrets.json"
+
+  gitleaks:
+    version: "8.30.1"
+    notes: "Literal secret scanner only (--redact enabled)."
+    classes:
+      injection:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/gitleaks/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/gitleaks/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/gitleaks/vuln_unpinned.json"
+      privileged_triggers:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/gitleaks/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "partial"
+        rule_ids: ["github-pat"]
+        evidence_ref: "probe: data/probes/results/gitleaks/vuln_secrets.json (hardcoded secret literals only; not secrets:inherit)"
+
+  scorecard:
+    version: "5.7.0"
+    notes: "Local mode (--local) with Dangerous-Workflow, Pinned-Dependencies, Token-Permissions."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["Dangerous-Workflow"]
+        evidence_ref: "probe: data/probes/results/scorecard/vuln_injection.json"
+      excessive_permissions:
+        level: "yes"
+        rule_ids: ["Token-Permissions"]
+        evidence_ref: "probe: data/probes/results/scorecard/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "yes"
+        rule_ids: ["Pinned-Dependencies"]
+        evidence_ref: "probe: data/probes/results/scorecard/vuln_unpinned.json"
+      privileged_triggers:
+        level: "yes"
+        rule_ids: ["Dangerous-Workflow"]
+        evidence_ref: "probe: data/probes/results/scorecard/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/scorecard/vuln_secrets.json"
+
+  octoscan:
+    version: "0.1.7"
+    notes: "External binary only (GPL-3.0). Skips online repo-jacking rule cleanly offline."
+    classes:
+      injection:
+        level: "yes"
+        rule_ids: ["expression-injection"]
+        evidence_ref: "probe: data/probes/results/octoscan/vuln_injection.json"
+      excessive_permissions:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/octoscan/vuln_permissions.json"
+      unpinned_dependencies:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/octoscan/vuln_unpinned.json"
+      privileged_triggers:
+        level: "yes"
+        rule_ids: ["dangerous-checkout"]
+        evidence_ref: "probe: data/probes/results/octoscan/vuln_privileged_trigger.json"
+      secrets_exposure:
+        level: "no"
+        rule_ids: []
+        evidence_ref: "probe: data/probes/results/octoscan/vuln_secrets.json"

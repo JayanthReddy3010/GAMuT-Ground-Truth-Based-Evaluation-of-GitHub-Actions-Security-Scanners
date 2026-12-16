@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/tmp/gamut_probe_4bahxn_o:/work:ro",
+    "gamut-frizbee:phase1",
+    "actions",
+    "--dry-run",
+    "--error",
+    "/work/.github/workflows"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error: failed to parse action reference '/work/.github/workflows': invalid action reference: /work/.github/workflows\n",
+  "runtime_ms": 277,
+  "timed_out": false,
+  "scanner": "frizbee",
+  "probe_id": "empty",
+  "input_shape": "repo",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "network": "none"
+}

@@ -1,0 +1,9 @@
+scanner: scharf
+version: "1.4.2"
+review_status: approved
+frozen: true
+mappings:
+  - rule_id: SCHARF001
+    class: unpinned_dependencies
+    probe_confirmed: true
+    evidence: "probe:vuln_unpinned (detected mutable refs @v4 and @main offline)"

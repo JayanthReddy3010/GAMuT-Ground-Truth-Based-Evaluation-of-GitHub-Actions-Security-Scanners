@@ -1,0 +1,55 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+node_modules/
+dist/
+
+# Protected GAMuT benchmark data, raw evidence, corpora & local results
+data/bases/
+data/audit/
+data/cases/wf_*
+data/cases_v2/
+data/corpus/
+data/runs/
+data/lab/
+data/semgrep_rules/
+data/uploads/
+/results/
+review_upload/
+
+# Archives, database dumps & logs
+*.zip
+*.tar.gz
+*.sql
+*.dump
+*.bak
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime launcher PIDs and logs
+.gamut_run/

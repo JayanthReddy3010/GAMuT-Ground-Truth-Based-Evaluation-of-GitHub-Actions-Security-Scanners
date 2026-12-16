@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--memory",
+    "1g",
+    "--cpus",
+    "1",
+    "-v",
+    "/home/gjaya/gamut/data/probes:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/empty.yml"
+  ],
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "2026/12/06 16:22:45 [INFO] Could not connect to Internet, skipping \"repo-jacking\" rule.\n",
+  "runtime_ms": 297,
+  "timed_out": false,
+  "scanner": "octoscan",
+  "probe_id": "empty",
+  "input_shape": "file",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "network": "none"
+}
