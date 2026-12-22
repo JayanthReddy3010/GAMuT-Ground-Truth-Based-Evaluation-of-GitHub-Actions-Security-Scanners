@@ -332,6 +332,147 @@ def _http_ok(url: str, timeout: float = 2.0) -> bool:
         return False
 
 
+def _http_json(url: str, timeout: float = 2.0) -> dict[str, object] | None:
+    import json
+
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310
+            if not (200 <= resp.status < 400):
+                return None
+            return json.loads(resp.read().decode("utf-8"))
+    except (OSError, urllib.error.URLError, ValueError):
+        return None
+
+
+def _current_git_commit(repo_root: Path) -> str | None:
+    if not (repo_root / ".git").exists():
+        return None
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return proc.stdout.strip() if proc.returncode == 0 and proc.stdout.strip() else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _atomic_write_text(path: Path, content: str) -> None:
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(content, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _find_repo_uvicorn_pids(repo_root: Path, proc_root: Path = Path("/proc")) -> list[int]:
+    """Return PIDs of running `uvicorn gamut.api.app:app` processes owned by repo_root."""
+    if not proc_root.is_dir():
+        return []
+    repo_real = str(repo_root.resolve())
+    repo_prefix = repo_real.rstrip("/") + "/"
+    pids: list[int] = []
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        if pid == os.getpid():
+            continue
+        try:
+            cmd_raw = (entry / "cmdline").read_bytes()
+            if not cmd_raw:
+                continue
+            args = [a for a in cmd_raw.decode("utf-8", "replace").split("\x00") if a]
+            if not any("uvicorn" in Path(a).name for a in args) or "gamut.api.app:app" not in args:
+                continue
+            cwd_match = False
+            try:
+                cwd_match = str((entry / "cwd").resolve()) == repo_real
+            except OSError:
+                pass
+            arg_match = any(a == repo_real or a.startswith(repo_prefix) for a in args)
+            if cwd_match or arg_match:
+                pids.append(pid)
+        except OSError:
+            continue
+    return pids
+
+
+def _terminate_pid_gracefully(pid: int, timeout_s: float = 5.0) -> None:
+    """Send SIGTERM to process (or its group if leader) and wait for exit."""
+    if not _pid_alive(pid):
+        return
+    try:
+        pgid = os.getpgid(pid)
+        if pgid == pid:
+            os.killpg(pid, signal.SIGTERM)
+        else:
+            os.kill(pid, signal.SIGTERM)
+    except OSError:
+        return
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        if not _pid_alive(pid):
+            return
+        time.sleep(0.1)
+    try:
+        pgid = os.getpgid(pid)
+        if pgid == pid:
+            os.killpg(pid, signal.SIGKILL)
+        else:
+            os.kill(pid, signal.SIGKILL)
+    except OSError:
+        pass
+
+
+def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
+    """Inspect running backend/worker state and detect stale or unmanaged processes."""
+    import json
+
+    run_dir = repo_root / RUN_DIR_NAME
+    be_pid_file = run_dir / "backend.pid"
+    meta_file = run_dir / "backend.meta.json"
+    managed_pid = _read_pid(be_pid_file)
+    repo_pids = _find_repo_uvicorn_pids(repo_root)
+    http_ok = _http_ok("http://127.0.0.1:8000/api/v1/health")
+    worker_status = _http_json("http://127.0.0.1:8000/api/v1/worker/status") if http_ok else None
+    current_commit = _current_git_commit(repo_root)
+    running_commit: str | None = None
+    if meta_file.is_file() and managed_pid is not None:
+        try:
+            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+            if (
+                meta.get("pid") == managed_pid
+                and meta.get("repo_root") in (None, str(repo_root.resolve()))
+            ):
+                running_commit = meta.get("git_commit")
+        except (OSError, ValueError):
+            running_commit = None
+
+    pid = managed_pid or (repo_pids[0] if repo_pids else None)
+    managed = managed_pid is not None
+    stale_reason: str | None = None
+    if http_ok:
+        if not managed:
+            stale_reason = "unmanaged backend process without .gamut_run/backend.pid"
+        elif current_commit and running_commit != current_commit:
+            stale_reason = f"running commit {running_commit or 'unknown'} != HEAD {current_commit[:8]}"
+        elif isinstance(worker_status, dict) and worker_status.get("enabled") and not worker_status.get("alive"):
+            stale_reason = "embedded background worker is not alive"
+
+    return {
+        "http_ok": http_ok,
+        "pid": pid,
+        "managed": managed,
+        "running_commit": running_commit,
+        "current_commit": current_commit,
+        "stale": stale_reason is not None,
+        "stale_reason": stale_reason,
+        "worker_status": worker_status,
+        "log_path": str(run_dir / "backend.log"),
+    }
+
+
 def _pid_alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -350,19 +491,63 @@ def _read_pid(pid_file: Path) -> int | None:
         return None
 
 
+def _service_lock(run_dir: Path):
+    from contextlib import contextmanager
+
+    @contextmanager
+    def _ctx():
+        lock_file = (run_dir / "services.lock").open("a+", encoding="utf-8")
+        try:
+            try:
+                import fcntl
+
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            except ImportError:
+                pass
+            yield
+        finally:
+            try:
+                import fcntl
+
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+            except (ImportError, OSError):
+                pass
+            lock_file.close()
+
+    return _ctx()
+
+
 def start_services(repo_root: Path, *, timeout_s: int = 30) -> None:
     """Start FastAPI backend (:8000, with auto-worker) and Vite frontend (:5173)."""
     run_dir = repo_root / RUN_DIR_NAME
     run_dir.mkdir(parents=True, exist_ok=True)
+    with _service_lock(run_dir):
+        _start_services_locked(repo_root, run_dir, timeout_s=timeout_s)
 
-    # Backend
+
+def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 30) -> None:
+    import json
+
+    # Backend (and embedded auto-worker)
     be_pid_file = run_dir / "backend.pid"
-    if _read_pid(be_pid_file) is not None or _http_ok("http://127.0.0.1:8000/api/v1/health"):
-        print("[services] Backend already running at http://127.0.0.1:8000")
+    be_meta_file = run_dir / "backend.meta.json"
+    info = get_backend_runtime_info(repo_root)
+    if info["http_ok"] and info["stale"]:
+        print(f"[services] Restarting stale backend/worker ({info['stale_reason']}) ...")
+        _stop_services_locked(repo_root, run_dir, with_db=False)
+        info = get_backend_runtime_info(repo_root)
+
+    if _read_pid(be_pid_file) is not None or info["http_ok"]:
+        ws = info.get("worker_status") if isinstance(info.get("worker_status"), dict) else {}
+        print(
+            f"[services] Backend already running at http://127.0.0.1:8000 "
+            f"(PID {info.get('pid') or 'unknown'}, worker_alive={ws.get('alive')}, log={run_dir / 'backend.log'})"
+        )
     else:
         if check_port_open("127.0.0.1", 8000):
             raise RuntimeError("Port 8000 is already in use by another process.")
-        be_log = (run_dir / "backend.log").open("ab")
+        be_log_path = run_dir / "backend.log"
+        be_log = be_log_path.open("ab")
         env = os.environ.copy()
         env.setdefault("GAMUT_AUTO_WORKER", "1")
         proc = subprocess.Popen(
@@ -382,26 +567,60 @@ def start_services(repo_root: Path, *, timeout_s: int = 30) -> None:
             stderr=subprocess.STDOUT,
             start_new_session=True,
         )
-        be_pid_file.write_text(str(proc.pid), encoding="utf-8")
+        _atomic_write_text(be_pid_file, str(proc.pid))
+        _atomic_write_text(
+            be_meta_file,
+            json.dumps(
+                {
+                    "pid": proc.pid,
+                    "repo_root": str(repo_root.resolve()),
+                    "git_commit": _current_git_commit(repo_root),
+                    "log_path": str(be_log_path),
+                },
+                indent=2,
+            )
+            + "\n",
+        )
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
             if _http_ok("http://127.0.0.1:8000/api/v1/health"):
                 break
             if proc.poll() is not None:
-                raise RuntimeError(f"Backend exited early; inspect {run_dir / 'backend.log'}")
+                raise RuntimeError(f"Backend exited early; inspect {be_log_path}")
             time.sleep(0.5)
         else:
-            raise RuntimeError(f"Backend health check timed out; inspect {run_dir / 'backend.log'}")
-        print("[services] Backend healthy at http://127.0.0.1:8000 (API docs: /docs)")
+            _terminate_pid_gracefully(proc.pid)
+            be_pid_file.unlink(missing_ok=True)
+            be_meta_file.unlink(missing_ok=True)
+            raise RuntimeError(f"Backend health check timed out; inspect {be_log_path}")
+
+        worker_status = _http_json("http://127.0.0.1:8000/api/v1/worker/status") or {}
+        auto_worker_on = env.get("GAMUT_AUTO_WORKER", "1").strip().lower() not in {"0", "false", "no", "off"}
+        if auto_worker_on and not worker_status.get("alive"):
+            _terminate_pid_gracefully(proc.pid)
+            be_pid_file.unlink(missing_ok=True)
+            be_meta_file.unlink(missing_ok=True)
+            raise RuntimeError(
+                f"Backend started (PID {proc.pid}) but embedded worker is not alive: {worker_status}; "
+                f"inspect {be_log_path}"
+            )
+        print(
+            f"[services] Backend healthy at http://127.0.0.1:8000 "
+            f"(PID {proc.pid}, worker={worker_status.get('worker_id')}, log={be_log_path})"
+        )
 
     # Frontend
     fe_pid_file = run_dir / "frontend.pid"
     if _read_pid(fe_pid_file) is not None or _http_ok("http://127.0.0.1:5173"):
-        print("[services] Frontend already running at http://127.0.0.1:5173")
+        print(
+            f"[services] Frontend already running at http://127.0.0.1:5173 "
+            f"(PID {_read_pid(fe_pid_file) or 'external'}, log={run_dir / 'frontend.log'})"
+        )
     else:
         if check_port_open("127.0.0.1", 5173):
             raise RuntimeError("Port 5173 is already in use by another process.")
-        fe_log = (run_dir / "frontend.log").open("ab")
+        fe_log_path = run_dir / "frontend.log"
+        fe_log = fe_log_path.open("ab")
         proc = subprocess.Popen(
             ["npm", "run", "dev"],
             cwd=str(repo_root / "frontend"),
@@ -409,33 +628,47 @@ def start_services(repo_root: Path, *, timeout_s: int = 30) -> None:
             stderr=subprocess.STDOUT,
             start_new_session=True,
         )
-        fe_pid_file.write_text(str(proc.pid), encoding="utf-8")
+        _atomic_write_text(fe_pid_file, str(proc.pid))
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
             if _http_ok("http://127.0.0.1:5173"):
                 break
             if proc.poll() is not None:
-                raise RuntimeError(f"Frontend exited early; inspect {run_dir / 'frontend.log'}")
+                raise RuntimeError(f"Frontend exited early; inspect {fe_log_path}")
             time.sleep(0.5)
         else:
-            raise RuntimeError(f"Frontend health check timed out; inspect {run_dir / 'frontend.log'}")
-        print("[services] Frontend reachable at http://127.0.0.1:5173")
+            _terminate_pid_gracefully(proc.pid)
+            fe_pid_file.unlink(missing_ok=True)
+            raise RuntimeError(f"Frontend health check timed out; inspect {fe_log_path}")
+        print(f"[services] Frontend reachable at http://127.0.0.1:5173 (PID {proc.pid}, log={fe_log_path})")
 
 
 def stop_services(repo_root: Path, *, with_db: bool = False) -> None:
-    """Stop managed backend/frontend processes (and optionally PostgreSQL without removing volumes)."""
+    """Stop managed (and repo-owned) backend/frontend processes, preserving PostgreSQL volumes."""
     run_dir = repo_root / RUN_DIR_NAME
+    run_dir.mkdir(parents=True, exist_ok=True)
+    with _service_lock(run_dir):
+        _stop_services_locked(repo_root, run_dir, with_db=with_db)
+
+
+def _stop_services_locked(repo_root: Path, run_dir: Path, *, with_db: bool = False) -> None:
+    stopped_pids: set[int] = set()
     for name in ("frontend", "backend"):
         pid_file = run_dir / f"{name}.pid"
         pid = _read_pid(pid_file)
         if pid is not None:
-            try:
-                os.killpg(pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
+            _terminate_pid_gracefully(pid)
+            stopped_pids.add(pid)
             print(f"[services] Stopped {name} (PID {pid})")
         if pid_file.exists():
             pid_file.unlink()
+    meta_file = run_dir / "backend.meta.json"
+    if meta_file.exists():
+        meta_file.unlink()
+    for extra_pid in _find_repo_uvicorn_pids(repo_root):
+        if extra_pid not in stopped_pids:
+            _terminate_pid_gracefully(extra_pid)
+            print(f"[services] Stopped unmanaged repo backend/worker (PID {extra_pid})")
     if with_db:
         subprocess.run(["docker", "compose", "stop"], cwd=str(repo_root))
         print("[services] Stopped Docker Compose PostgreSQL container (volume preserved).")

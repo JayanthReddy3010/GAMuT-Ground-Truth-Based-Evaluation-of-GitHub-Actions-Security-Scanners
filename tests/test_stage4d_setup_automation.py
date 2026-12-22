@@ -255,3 +255,160 @@ def test_seed_database_if_empty_handles_preregistered_scanners_and_errors(
     monkeypatch.setattr(services.subprocess, "run", fake_run)
     assert services.seed_database_if_empty(tmp_path) is True
     assert calls[1] == {"phase": "load", "clear": "1"}
+
+
+def test_stale_backend_detection_restart_and_stop(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+
+    run_dir = tmp_path / services.RUN_DIR_NAME
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "backend.pid").write_text("424242", encoding="utf-8")
+    (run_dir / "backend.meta.json").write_text(
+        json.dumps({"pid": 424242, "git_commit": "oldcommit123"}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(services, "_read_pid", lambda p: 424242 if p.name == "backend.pid" else None)
+    monkeypatch.setattr(services, "_find_repo_uvicorn_pids", lambda _r: [424242])
+    monkeypatch.setattr(services, "_http_ok", lambda _u: True)
+    monkeypatch.setattr(
+        services,
+        "_http_json",
+        lambda _u: {"enabled": True, "alive": True, "worker_id": "w1"},
+    )
+    monkeypatch.setattr(services, "_current_git_commit", lambda _r: "newcommit456")
+
+    info = services.get_backend_runtime_info(tmp_path)
+    assert info["stale"] is True
+    assert "oldcommit123" in str(info["stale_reason"])
+
+    # Up-to-date commit with alive worker is NOT stale
+    monkeypatch.setattr(services, "_current_git_commit", lambda _r: "oldcommit123")
+    info_ok = services.get_backend_runtime_info(tmp_path)
+    assert info_ok["stale"] is False
+
+    # Dead embedded worker marks backend stale
+    monkeypatch.setattr(
+        services,
+        "_http_json",
+        lambda _u: {"enabled": True, "alive": False, "worker_id": "w1"},
+    )
+    info_dead = services.get_backend_runtime_info(tmp_path)
+    assert info_dead["stale"] is True
+    assert "worker" in str(info_dead["stale_reason"]).lower()
+
+    # stop_services terminates unmanaged repo uvicorn PIDs and removes backend.meta.json
+    terminated: list[int] = []
+    monkeypatch.setattr(services, "_read_pid", lambda _p: None)
+    monkeypatch.setattr(services, "_find_repo_uvicorn_pids", lambda _r: [98765])
+    monkeypatch.setattr(services, "_terminate_pid_gracefully", lambda pid: terminated.append(pid))
+    services.stop_services(tmp_path, with_db=False)
+    assert terminated == [98765]
+    assert not (run_dir / "backend.meta.json").exists()
+
+    # start_services restarts stale backend before launching new uvicorn
+    stopped_calls: list[bool] = []
+    monkeypatch.setattr(
+        services,
+        "get_backend_runtime_info",
+        lambda _r: {
+            "http_ok": True,
+            "pid": 111,
+            "managed": False,
+            "stale": True,
+            "stale_reason": "unmanaged",
+            "worker_status": {},
+            "log_path": str(run_dir / "backend.log"),
+        }
+        if not stopped_calls
+        else {
+            "http_ok": False,
+            "pid": None,
+            "managed": False,
+            "stale": False,
+            "stale_reason": None,
+            "worker_status": None,
+            "log_path": str(run_dir / "backend.log"),
+        },
+    )
+    monkeypatch.setattr(services, "_stop_services_locked", lambda _r, _rd, with_db=False: stopped_calls.append(with_db))
+    monkeypatch.setattr(services, "check_port_open", lambda _h, port: port == 8000)
+    with pytest.raises(RuntimeError, match="Port 8000 is already in use"):
+        services.start_services(tmp_path, timeout_s=1)
+    assert stopped_calls == [False]
+
+
+def test_proc_matching_metadata_pid_guard_and_worker_fail_cleanup(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+
+    repo = tmp_path / "gamut"
+    other_repo = tmp_path / "gamut_v2"
+    repo.mkdir()
+    other_repo.mkdir()
+
+    # Fake /proc entries: 1001 belongs to repo, 1002 belongs to prefix-similar other_repo, 1003 is postgres
+    fake_proc = tmp_path / "proc"
+    for pid_str, args, cwd_target in (
+        ("1001", [f"{repo}/.venv/bin/python", "-m", "uvicorn", "gamut.api.app:app"], repo),
+        ("1002", [f"{other_repo}/.venv/bin/python", "-m", "uvicorn", "gamut.api.app:app"], other_repo),
+        ("1003", ["postgres", "-D", "/var/lib/postgresql/data"], repo),
+    ):
+        pdir = fake_proc / pid_str
+        pdir.mkdir(parents=True)
+        (pdir / "cmdline").write_bytes("\x00".join(args).encode("utf-8") + b"\x00")
+        (pdir / "cwd").symlink_to(cwd_target)
+
+    matched = services._find_repo_uvicorn_pids(repo, proc_root=fake_proc)
+    assert matched == [1001]
+
+    # Missing git binary returns None cleanly
+    monkeypatch.setattr(
+        services.subprocess,
+        "run",
+        lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("git")),
+    )
+    (repo / ".git").mkdir()
+    assert services._current_git_commit(repo) is None
+
+    # Stale metadata with mismatched PID is ignored (marks backend stale)
+    run_dir = repo / services.RUN_DIR_NAME
+    run_dir.mkdir(parents=True)
+    (run_dir / "backend.pid").write_text("1001", encoding="utf-8")
+    (run_dir / "backend.meta.json").write_text(
+        json.dumps({"pid": 9999, "git_commit": "abc123"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(services, "_read_pid", lambda p: 1001 if p.name == "backend.pid" else None)
+    monkeypatch.setattr(services, "_find_repo_uvicorn_pids", lambda _r: [1001])
+    monkeypatch.setattr(services, "_http_ok", lambda _u: True)
+    monkeypatch.setattr(services, "_http_json", lambda _u: {"enabled": True, "alive": True})
+    monkeypatch.setattr(services, "_current_git_commit", lambda _r: "abc123")
+    info = services.get_backend_runtime_info(repo)
+    assert info["running_commit"] is None
+    assert info["stale"] is True
+
+    # Failed worker startup terminates spawned backend PID and cleans up files
+    cleaned: list[int] = []
+    monkeypatch.setattr(
+        services,
+        "get_backend_runtime_info",
+        lambda _r: {"http_ok": False, "pid": None, "managed": False, "stale": False, "stale_reason": None, "worker_status": None, "log_path": ""},
+    )
+    monkeypatch.setattr(services, "_read_pid", lambda _p: None)
+    monkeypatch.setattr(services, "check_port_open", lambda _h, _p: False)
+    fake_proc_obj = MagicMock(pid=55555)
+    fake_proc_obj.poll.return_value = None
+    monkeypatch.setattr(services.subprocess, "Popen", lambda *a, **kw: fake_proc_obj)
+    monkeypatch.setattr(services, "_http_ok", lambda _u: True)
+    monkeypatch.setattr(services, "_http_json", lambda _u: {"enabled": True, "alive": False})
+    monkeypatch.setattr(services, "_terminate_pid_gracefully", lambda pid: cleaned.append(pid))
+
+    with pytest.raises(RuntimeError, match="embedded worker is not alive"):
+        services.start_services(repo, timeout_s=1)
+    assert cleaned == [55555]
+    assert not (run_dir / "backend.pid").exists()
+    assert not (run_dir / "backend.meta.json").exists()

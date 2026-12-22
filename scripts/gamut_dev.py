@@ -19,10 +19,13 @@ from setup_lib.scanners import (  # noqa: E402
     provision_scanners,
 )
 from setup_lib.services import (  # noqa: E402
+    RUN_DIR_NAME,
     _http_ok,
+    _read_pid,
     ensure_frontend_deps,
     ensure_python_env,
     ensure_test_database,
+    get_backend_runtime_info,
     initialize_database,
     reset_environment,
     start_services,
@@ -79,6 +82,12 @@ def cmd_setup(repo_root: Path, *, rebuild_scanners: bool = False, skip_scanners:
     if not skip_scanners:
         provision_scanners(repo_root, rebuild=rebuild_scanners)
         ensure_semgrep_rules(repo_root)
+    info = get_backend_runtime_info(repo_root)
+    if info["http_ok"] and info["stale"]:
+        print(
+            f"[warn] Stale backend/worker detected on :8000 ({info['stale_reason']}). "
+            "Run `./gamut.sh start` (or `./gamut.sh stop && ./gamut.sh start`) to reload updated code."
+        )
     print("[setup] GAMuT setup complete.")
     return 0
 
@@ -97,10 +106,21 @@ def cmd_start(repo_root: Path, *, skip_scanners: bool = False) -> int:
 
 
 def cmd_status(repo_root: Path) -> int:
-    be_ok = _http_ok("http://127.0.0.1:8000/api/v1/health")
+    info = get_backend_runtime_info(repo_root)
+    be_ok = bool(info["http_ok"])
     fe_ok = _http_ok("http://127.0.0.1:5173")
-    print(f"Backend (:8000) : {'UP' if be_ok else 'DOWN'}")
-    print(f"Frontend (:5173): {'UP' if fe_ok else 'DOWN'}")
+    fe_pid = _read_pid(repo_root / RUN_DIR_NAME / "frontend.pid")
+    ws = info.get("worker_status") if isinstance(info.get("worker_status"), dict) else {}
+    stale_tag = f" STALE ({info['stale_reason']})" if info.get("stale") else ""
+    print(f"Backend (:8000) : {'UP' if be_ok else 'DOWN'} (pid={info.get('pid') or 'none'}{stale_tag}, log={info['log_path']})")
+    if be_ok:
+        print(
+            f"Worker (in-API) : {'ALIVE' if ws.get('alive') else 'DEAD'} "
+            f"(id={ws.get('worker_id') or 'none'}, processed={ws.get('processed_jobs', 0)}, last_error={ws.get('last_error') or 'none'})"
+        )
+    else:
+        print("Worker (in-API) : DOWN")
+    print(f"Frontend (:5173): {'UP' if fe_ok else 'DOWN'} (pid={fe_pid or 'none'}, log={repo_root / RUN_DIR_NAME / 'frontend.log'})")
     return cmd_verify_scanners(repo_root)
 
 
