@@ -176,41 +176,103 @@ def _ensure_app_role(repo_root: Path) -> None:
 
 
 def seed_database_if_empty(repo_root: Path) -> bool:
-    """Restore data/seed/gamut_seed.sql.gz if workflow table is empty. Returns True if seeded."""
+    """Restore data/seed/gamut_seed.sql.gz if benchmark tables are empty. Returns True if seeded."""
     seed_gz = repo_root / "data" / "seed" / "gamut_seed.sql.gz"
     if not seed_gz.is_file():
         return False
     py = repo_root / ".venv" / "bin" / "python"
+    if not py.is_file():
+        raise RuntimeError(f"Missing virtual environment Python at {py}; run uv sync first.")
+
+    import json
+    import textwrap
+
+    inspect_code = textwrap.dedent("""
+        import json
+        from sqlalchemy import text
+        from gamut.db.engine import create_admin_engine
+
+        tables = (
+            "workflow",
+            "variant",
+            "case",
+            "experiment",
+            "execution",
+            "finding",
+            "match",
+            "audit",
+            "finding_label",
+            "finding_sample_item",
+            "ai_advisory_assessment",
+            "ai_call",
+            "job",
+            "scanner",
+        )
+        e = create_admin_engine()
+        try:
+            with e.connect() as c:
+                counts = {
+                    t: c.execute(text(f'SELECT count(*) FROM public."{t}"')).scalar_one()
+                    for t in tables
+                }
+        finally:
+            e.dispose()
+        print(json.dumps(counts))
+    """)
     cnt_proc = subprocess.run(
-        [
-            str(py),
-            "-c",
-            "from sqlalchemy import text; from gamut.db.engine import create_admin_engine; "
-            "e = create_admin_engine(); "
-            "print(e.connect().execute(text('SELECT count(*) FROM public.workflow')).scalar_one()); e.dispose()",
-        ],
+        [str(py), "-c", inspect_code],
         cwd=str(repo_root),
         capture_output=True,
         text=True,
     )
-    if cnt_proc.returncode != 0 or cnt_proc.stdout.strip() != "0":
+    if cnt_proc.returncode != 0:
+        raise RuntimeError(f"Failed to inspect database state before seeding: {cnt_proc.stderr}")
+    counts = json.loads(cnt_proc.stdout.strip())
+    if counts["workflow"] > 0:
         return False
-
-    import textwrap
+    non_scanner_tables = (
+        "variant",
+        "case",
+        "experiment",
+        "execution",
+        "finding",
+        "match",
+        "audit",
+        "finding_label",
+        "finding_sample_item",
+        "ai_advisory_assessment",
+        "ai_call",
+        "job",
+    )
+    non_scanner_populated = [t for t in non_scanner_tables if counts[t] > 0]
+    if non_scanner_populated:
+        raise RuntimeError(
+            "Database has workflow=0 but unexpected non-empty tables before seed restoration: "
+            + ", ".join(f"{t}={counts[t]}" for t in non_scanner_populated)
+        )
+    clear_pre_registered_scanners = counts["scanner"] > 0
 
     print(f"[seed] Restoring benchmark dataset from {seed_gz.name} ...")
     loader_code = textwrap.dedent("""
         import gzip
+        import os
         import sys
         from pathlib import Path
         from gamut.db.engine import create_admin_engine
 
         seed_path = Path(sys.argv[1])
+        clear_scanners = os.environ.get("_SEED_CLEAR_SCANNERS") == "1"
         engine = create_admin_engine()
         raw_conn = engine.raw_connection()
         try:
             with raw_conn.cursor() as cur:
                 cur.execute("SET session_replication_role = replica")
+                if clear_scanners:
+                    # Pre-registered scanner rows (e.g. from sync-scanners before seeding) have IDs 1..8,
+                    # whereas the canonical benchmark seed restores scanner IDs 9..16 referenced by FKs.
+                    cur.execute("DELETE FROM public.rule_mapping")
+                    cur.execute("DELETE FROM public.capability")
+                    cur.execute("DELETE FROM public.scanner")
                 with gzip.open(seed_path, "rt", encoding="utf-8") as fh:
                     buf = []
                     for line in fh:
@@ -237,9 +299,12 @@ def seed_database_if_empty(repo_root: Path) -> bool:
             raw_conn.close()
             engine.dispose()
     """)
+    sub_env = os.environ.copy()
+    sub_env["_SEED_CLEAR_SCANNERS"] = "1" if clear_pre_registered_scanners else "0"
     proc = subprocess.run(
         [str(py), "-c", loader_code, str(seed_gz)],
         cwd=str(repo_root),
+        env=sub_env,
         capture_output=True,
         text=True,
     )

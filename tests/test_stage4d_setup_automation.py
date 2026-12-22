@@ -164,3 +164,94 @@ def test_start_port_conflict_and_safe_stop(monkeypatch: pytest.MonkeyPatch, tmp_
     (run_dir / "backend.pid").write_text("999999", encoding="utf-8")
     services.stop_services(tmp_path, with_db=False)
     assert not (run_dir / "backend.pid").exists()
+
+
+def test_seed_database_if_empty_handles_preregistered_scanners_and_errors(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+
+    seed_file = tmp_path / "data" / "seed" / "gamut_seed.sql.gz"
+    seed_file.parent.mkdir(parents=True, exist_ok=True)
+    seed_file.write_bytes(b"")
+    py_bin = tmp_path / ".venv" / "bin" / "python"
+
+    # 0. Missing .venv/bin/python when seed exists must raise instead of silently skipping
+    with pytest.raises(RuntimeError, match="Missing virtual environment Python"):
+        services.seed_database_if_empty(tmp_path)
+
+    py_bin.parent.mkdir(parents=True, exist_ok=True)
+    py_bin.write_text("", encoding="utf-8")
+
+    def make_counts(**overrides: int) -> str:
+        base = {
+            "workflow": 0,
+            "variant": 0,
+            "case": 0,
+            "experiment": 0,
+            "execution": 0,
+            "finding": 0,
+            "match": 0,
+            "audit": 0,
+            "finding_label": 0,
+            "finding_sample_item": 0,
+            "ai_advisory_assessment": 0,
+            "ai_call": 0,
+            "job": 0,
+            "scanner": 0,
+        }
+        base.update(overrides)
+        return json.dumps(base)
+
+    # 1. Inspection failure must raise instead of silently returning False
+    monkeypatch.setattr(
+        services.subprocess,
+        "run",
+        lambda *a, **kw: MagicMock(returncode=1, stdout="", stderr="db down"),
+    )
+    with pytest.raises(RuntimeError, match="Failed to inspect database state"):
+        services.seed_database_if_empty(tmp_path)
+
+    # 2. Already-populated workflow table skips seeding
+    monkeypatch.setattr(
+        services.subprocess,
+        "run",
+        lambda *a, **kw: MagicMock(
+            returncode=0,
+            stdout=make_counts(workflow=711, variant=1902, case=315, experiment=24, execution=16136, finding=25563, scanner=8),
+            stderr="",
+        ),
+    )
+    assert services.seed_database_if_empty(tmp_path) is False
+
+    # 3. workflow=0 with non-scanner rows (experiment, ai_call, or job) raises without deleting scanners
+    for non_scanner_col in ("experiment", "ai_call", "job"):
+        sub_calls = 0
+
+        def count_only_run(*a, _col=non_scanner_col, **kw):
+            nonlocal sub_calls
+            sub_calls += 1
+            return MagicMock(
+                returncode=0,
+                stdout=make_counts(**{_col: 1, "scanner": 8}),
+                stderr="",
+            )
+
+        monkeypatch.setattr(services.subprocess, "run", count_only_run)
+        with pytest.raises(RuntimeError, match="unexpected non-empty tables"):
+            services.seed_database_if_empty(tmp_path)
+        assert sub_calls == 1
+
+    # 4. workflow=0 with pre-registered scanners (e.g. from sync-scanners) sets _SEED_CLEAR_SCANNERS=1
+    calls: list[dict[str, str]] = []
+
+    def fake_run(*args, **kwargs):
+        if len(calls) == 0:
+            calls.append({"phase": "inspect"})
+            return MagicMock(returncode=0, stdout=make_counts(scanner=8), stderr="")
+        calls.append({"phase": "load", "clear": kwargs["env"]["_SEED_CLEAR_SCANNERS"]})
+        return MagicMock(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(services.subprocess, "run", fake_run)
+    assert services.seed_database_if_empty(tmp_path) is True
+    assert calls[1] == {"phase": "load", "clear": "1"}
