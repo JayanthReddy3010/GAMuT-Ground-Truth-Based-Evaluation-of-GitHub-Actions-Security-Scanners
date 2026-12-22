@@ -1,0 +1,51 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-e",
+    "SEMGREP_SEND_METRICS=off",
+    "-v",
+    "/tmp/gamut_run_phcakq6l:/work:ro",
+    "-v",
+    "data/semgrep_rules/github-actions:/rules:ro",
+    "gamut-semgrep:phase1",
+    "--config",
+    "/rules",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "/work/defender-for-devops.yml"
+  ],
+  "config_hash": "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee",
+  "cpus": "1.0",
+  "env": {
+    "SEMGREP_SEND_METRICS": "off"
+  },
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+  "input_hash": "29e41651998f487bc74caa8f3271a0bdac36da7a3236b58bdc0ba7661dc6290b",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_phcakq6l:/work:ro",
+    "data/semgrep_rules/github-actions:/rules:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "be535805c156aeb04d7c61d3196beba6f68fe851dc833c0871d6f3ce2bfa2003",
+  "runtime_ms": 8070,
+  "scanner_name": "semgrep",
+  "scanner_version": "1.188.0",
+  "started_at": "2026-12-07T15:10:49.380300+00:00",
+  "status": "completed_zero_findings",
+  "timeout_seconds": 180
+}

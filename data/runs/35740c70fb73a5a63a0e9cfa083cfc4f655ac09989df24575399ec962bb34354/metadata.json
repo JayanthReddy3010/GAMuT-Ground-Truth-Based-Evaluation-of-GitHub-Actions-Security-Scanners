@@ -1,0 +1,42 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_wvp1cl6f:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+  ],
+  "config_hash": "8c5372a6ee85a953296a742d241f4486baf989801d91a66c2e1aac9893c3a88a",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 2,
+  "files_analysed": 1,
+  "image_digest": "sha256:8b0dea72d53776b7854b1ed8d42ccadc763e049ce1e244ac9a973c14b4b7aec0",
+  "input_hash": "e6c9fe1b6f8903de2e3218da8b130ccffb8c56ef10baec586e629f9b7fc8d770",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_wvp1cl6f:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "35740c70fb73a5a63a0e9cfa083cfc4f655ac09989df24575399ec962bb34354",
+  "runtime_ms": 1452,
+  "scanner_name": "octoscan",
+  "scanner_version": "0.1.7",
+  "started_at": "2026-12-07T16:36:41.797118+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

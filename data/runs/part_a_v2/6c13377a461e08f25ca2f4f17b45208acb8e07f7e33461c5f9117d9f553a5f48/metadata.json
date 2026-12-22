@@ -1,0 +1,51 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-e",
+    "SEMGREP_SEND_METRICS=off",
+    "-v",
+    "/tmp/gamut_run_u5i8amxw:/work:ro",
+    "-v",
+    "data/semgrep_rules/github-actions:/rules:ro",
+    "gamut-semgrep:phase1",
+    "--config",
+    "/rules",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+  ],
+  "config_hash": "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee",
+  "cpus": "1.0",
+  "env": {
+    "SEMGREP_SEND_METRICS": "off"
+  },
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+  "input_hash": "1ca8e6d9c46881164330de9c74b1bc2e0a6ce9525d7623c4a1faf4bd2b40ec81",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_u5i8amxw:/work:ro",
+    "data/semgrep_rules/github-actions:/rules:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "6c13377a461e08f25ca2f4f17b45208acb8e07f7e33461c5f9117d9f553a5f48",
+  "runtime_ms": 8798,
+  "scanner_name": "semgrep",
+  "scanner_version": "1.188.0",
+  "started_at": "2026-12-07T19:59:00.200569+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 180
+}

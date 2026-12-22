@@ -1,0 +1,51 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-e",
+    "SEMGREP_SEND_METRICS=off",
+    "-v",
+    "/tmp/gamut_run_xc9pq4bm:/work:ro",
+    "-v",
+    "data/semgrep_rules/github-actions:/rules:ro",
+    "gamut-semgrep:phase1",
+    "--config",
+    "/rules",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "/work/.github/workflows/ci_aws_kms_tls_auth.yml"
+  ],
+  "config_hash": "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee",
+  "cpus": "1.0",
+  "env": {
+    "SEMGREP_SEND_METRICS": "off"
+  },
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+  "input_hash": "1df90225e82078702602673b8ed8c246900351e5fb62a7f78b2f304d99bb1cb4",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_xc9pq4bm:/work:ro",
+    "data/semgrep_rules/github-actions:/rules:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "760470a202c38a08831b27d2b894cf4aa98125eb3a36228d6082921a7313aeaa",
+  "runtime_ms": 8142,
+  "scanner_name": "semgrep",
+  "scanner_version": "1.188.0",
+  "started_at": "2026-12-07T16:50:15.473338+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 180
+}

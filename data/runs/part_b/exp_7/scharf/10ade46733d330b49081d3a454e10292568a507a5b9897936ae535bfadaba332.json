@@ -1,0 +1,128 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_96.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_96.yml",
+        "line": 26,
+        "column": 13,
+        "repository": "navikt/github-app-token-generator",
+        "ref": "v1",
+        "original": "navikt/github-app-token-generator@v1",
+        "source_text": "navikt/github-app-token-generator@v1",
+        "start_offset": 634,
+        "end_offset": 670,
+        "scalar_end_offset": 670,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `navikt/github-app-token-generator@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list navikt/github-app-token-generator' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference navikt/github-app-token-generator@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin navikt/github-app-token-generator@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_96.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_96.yml",
+        "line": 32,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v6.3.3",
+        "original": "actions/github-script@v6.3.3",
+        "source_text": "actions/github-script@v6.3.3",
+        "start_offset": 834,
+        "end_offset": 862,
+        "scalar_end_offset": 862,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6.3.3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6.3.3' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6.3.3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6.3.3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_96.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_96.yml",
+        "line": 124,
+        "column": 13,
+        "repository": "navikt/github-app-token-generator",
+        "ref": "v1",
+        "original": "navikt/github-app-token-generator@v1",
+        "source_text": "navikt/github-app-token-generator@v1",
+        "start_offset": 4592,
+        "end_offset": 4628,
+        "scalar_end_offset": 4628,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `navikt/github-app-token-generator@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list navikt/github-app-token-generator' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference navikt/github-app-token-generator@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin navikt/github-app-token-generator@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_96.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_96.yml",
+        "line": 130,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v6.3.3",
+        "original": "actions/github-script@v6.3.3",
+        "source_text": "actions/github-script@v6.3.3",
+        "start_offset": 4792,
+        "end_offset": 4820,
+        "scalar_end_offset": 4820,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6.3.3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6.3.3' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6.3.3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6.3.3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 4
+}

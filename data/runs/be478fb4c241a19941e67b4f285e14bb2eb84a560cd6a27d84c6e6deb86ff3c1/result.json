@@ -1,0 +1,1 @@
+[{"message":"Use of 'actions/checkout' with a custom ref.","filepath":".github/workflows/release-crate-version.yml","line":49,"column":14,"kind":"dangerous-checkout","snippet":"        ref: ${{ inputs.branch }}\n             ^~~","end_column":16}]

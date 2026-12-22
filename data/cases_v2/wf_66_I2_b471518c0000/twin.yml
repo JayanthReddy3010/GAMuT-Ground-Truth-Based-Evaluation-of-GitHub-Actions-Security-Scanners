@@ -1,0 +1,19 @@
+name: Synthetic Cloud Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      environment_name:
+        description: Target environment
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Dry-run deploy
+      run: "echo \"Validating deployment manifest\"\necho \"Input: $DISPATCH_TARGET\""
+      env:
+        DISPATCH_TARGET: ${{ github.event.inputs.environment_name }}

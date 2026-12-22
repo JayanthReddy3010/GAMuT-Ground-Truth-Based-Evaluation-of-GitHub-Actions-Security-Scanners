@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":"dockerpush.yml","line":30,"column":60,"kind":"expression-injection","end_column":60}]

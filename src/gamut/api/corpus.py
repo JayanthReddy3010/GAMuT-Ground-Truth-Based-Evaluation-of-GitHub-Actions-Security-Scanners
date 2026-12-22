@@ -222,8 +222,12 @@ def get_corpus_workflow_detail(
     ).scalar_one_or_none()
 
     yaml_content = ""
-    if var and var.storage_path and Path(var.storage_path).is_file():
-        yaml_content = Path(var.storage_path).read_text(encoding="utf-8", errors="replace")
+    if var and var.storage_path:
+        from gamut.config import resolve_storage_path
+
+        vp = resolve_storage_path(var.storage_path)
+        if vp.is_file():
+            yaml_content = vp.read_text(encoding="utf-8", errors="replace")
 
     exec_rows = []
     finding_rows = []

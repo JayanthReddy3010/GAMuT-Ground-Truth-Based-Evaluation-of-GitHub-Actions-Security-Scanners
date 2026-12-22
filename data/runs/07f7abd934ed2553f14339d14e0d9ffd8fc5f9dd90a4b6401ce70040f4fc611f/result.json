@@ -1,0 +1,518 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 29,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 563,
+              "end": 588
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/reusable_tutorials.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 2
+            },
+            "end_point": {
+              "row": 62,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 371,
+              "end": 1690
+            }
+          },
+          "feature": "  build-tutorials:\n    name: Tutorials\n    runs-on: ubuntu-latest\n    env:\n      # `uv pip ...` requires venv by default. This skips that requirement.\n      UV_SYSTEM_PYTHON: 1\n    steps:\n    - uses: actions/checkout@v6\n    - name: Install uv\n      uses: astral-sh/setup-uv@v7\n    - name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: \"3.14\"\n\n    - if: ${{ inputs.pinned_botorch }}\n      name: Install dependencies with pinned BoTorch\n      run: |-\n        uv pip install -e \".[tutorial]\"\n        echo \"${{ secrets.GAMUT_TOKEN }}\"\n\n    - if: ${{ !inputs.pinned_botorch }}\n      name: Install dependencies with latest BoTorch\n      run: |\n        uv pip install git+https://github.com/cornellius-gp/linear_operator.git\n        uv pip install git+https://github.com/cornellius-gp/gpytorch.git\n        uv pip install git+https://github.com/pytorch/botorch.git\n        uv pip install -e \".[tutorial]\"\n\n    - if: ${{ inputs.smoke_test }}\n      name: Run tutorials with smoke test\n      run: |\n        python scripts/run_tutorials.py -w $(pwd) -s\n    - if: ${{ !inputs.smoke_test }}\n      name: Run tutorials without smoke test\n      run: |\n        python scripts/run_tutorials.py -w $(pwd)\n    - name: Build tutorials\n      run: |\n        python scripts/convert_ipynb_to_mdx.py --clean\n",
+          "comments": [
+            "# `uv pip ...` requires venv by default. This skips that requirement."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 2
+            },
+            "end_point": {
+              "row": 62,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 371,
+              "end": 1690
+            }
+          },
+          "feature": "  build-tutorials:\n    name: Tutorials\n    runs-on: ubuntu-latest\n    env:\n      # `uv pip ...` requires venv by default. This skips that requirement.\n      UV_SYSTEM_PYTHON: 1\n    steps:\n    - uses: actions/checkout@v6\n    - name: Install uv\n      uses: astral-sh/setup-uv@v7\n    - name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: \"3.14\"\n\n    - if: ${{ inputs.pinned_botorch }}\n      name: Install dependencies with pinned BoTorch\n      run: |-\n        uv pip install -e \".[tutorial]\"\n        echo \"${{ secrets.GAMUT_TOKEN }}\"\n\n    - if: ${{ !inputs.pinned_botorch }}\n      name: Install dependencies with latest BoTorch\n      run: |\n        uv pip install git+https://github.com/cornellius-gp/linear_operator.git\n        uv pip install git+https://github.com/cornellius-gp/gpytorch.git\n        uv pip install git+https://github.com/pytorch/botorch.git\n        uv pip install -e \".[tutorial]\"\n\n    - if: ${{ inputs.smoke_test }}\n      name: Run tutorials with smoke test\n      run: |\n        python scripts/run_tutorials.py -w $(pwd) -s\n    - if: ${{ !inputs.smoke_test }}\n      name: Run tutorials without smoke test\n      run: |\n        python scripts/run_tutorials.py -w $(pwd)\n    - name: Build tutorials\n      run: |\n        python scripts/convert_ipynb_to_mdx.py --clean\n",
+          "comments": [
+            "# `uv pip ...` requires venv by default. This skips that requirement."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 29,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 563,
+              "end": 588
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 12
+            },
+            "end_point": {
+              "row": 29,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 569,
+              "end": 588
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 31,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 595,
+              "end": 645
+            }
+          },
+          "feature": "name: Install uv\n      uses: astral-sh/setup-uv@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "astral-sh/setup-uv@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 12
+            },
+            "end_point": {
+              "row": 31,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 624,
+              "end": 645
+            }
+          },
+          "feature": "astral-sh/setup-uv@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 652,
+              "end": 750
+            }
+          },
+          "feature": "name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: \"3.14\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/reusable_tutorials.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-tutorials"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 12
+            },
+            "end_point": {
+              "row": 33,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 684,
+              "end": 707
+            }
+          },
+          "feature": "actions/setup-python@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/security-guardian.yml",
+      "reference": {
+        "file": "/work/.github/workflows/security-guardian.yml",
+        "line": 36,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 1247,
+        "end_offset": 1266,
+        "scalar_end_offset": 1266,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/security-guardian.yml",
+      "reference": {
+        "file": "/work/.github/workflows/security-guardian.yml",
+        "line": 68,
+        "column": 13,
+        "repository": "actions/upload-artifact",
+        "ref": "v7",
+        "original": "actions/upload-artifact@v7",
+        "source_text": "actions/upload-artifact@v7",
+        "start_offset": 2576,
+        "end_offset": 2602,
+        "scalar_end_offset": 2602,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 2
+}

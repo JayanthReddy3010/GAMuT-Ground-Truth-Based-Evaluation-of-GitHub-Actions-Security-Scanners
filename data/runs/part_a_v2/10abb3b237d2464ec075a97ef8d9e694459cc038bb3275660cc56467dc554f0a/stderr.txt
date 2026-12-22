@@ -1,0 +1,1 @@
+2026/12/07 19:38:33 [INFO] Could not connect to Internet, skipping "repo-jacking" rule.

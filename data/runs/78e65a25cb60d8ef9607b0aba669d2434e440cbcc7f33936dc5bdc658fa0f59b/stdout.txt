@@ -1,0 +1,68 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/gh_mark_and_close_stalled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/gh_mark_and_close_stalled.yml",
+        "line": 35,
+        "column": 13,
+        "repository": "navikt/github-app-token-generator",
+        "ref": "v1",
+        "original": "navikt/github-app-token-generator@v1",
+        "source_text": "navikt/github-app-token-generator@v1",
+        "start_offset": 1311,
+        "end_offset": 1347,
+        "scalar_end_offset": 1347,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `navikt/github-app-token-generator@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list navikt/github-app-token-generator' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference navikt/github-app-token-generator@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin navikt/github-app-token-generator@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/gh_mark_and_close_stalled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/gh_mark_and_close_stalled.yml",
+        "line": 40,
+        "column": 13,
+        "repository": "actions/stale",
+        "ref": "v6.0.1",
+        "original": "actions/stale@v6.0.1",
+        "source_text": "actions/stale@v6.0.1",
+        "start_offset": 1482,
+        "end_offset": 1502,
+        "scalar_end_offset": 1502,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/stale@v6.0.1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6.0.1' is not found on GitHub. Try 'scharf list actions/stale' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/stale@v6.0.1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/stale@v6.0.1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 2
+}

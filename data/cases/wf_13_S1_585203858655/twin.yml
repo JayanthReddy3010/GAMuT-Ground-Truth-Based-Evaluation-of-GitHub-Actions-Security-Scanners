@@ -1,0 +1,62 @@
+name: Release Retina Charts
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+  # This is used to complete the identity challenge
+  # with sigstore/fulcio when running outside of PRs.
+  id-token: write
+
+jobs:
+  push-retina-charts:
+    name: Publish Retina Helm Charts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.ref_type == 'tag'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      with:
+        fetch-depth: 0
+
+    - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e   # v5.1.0
+      id: install
+
+    - name: Install Cosign
+      uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab   # v4.1.4
+
+    - name: Log in to registry (Helm for pushing chart, Docker for signing and push signature)
+      run: |
+        echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u $ --password-stdin
+        echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u $ --password-stdin
+
+      env:
+        GAMUT_TOKEN: ${{ secrets.GAMUT_TOKEN }}
+    - name: Build, Push and Sign chart
+      id: build_chart
+      shell: bash
+      run: |
+        set -euo pipefail
+        export TAG=$(make version)
+        helm package ./deploy/standard/manifests/controller/helm/retina --version $TAG
+        # Get Helm chart's SHA digest from helm push cmd output
+        helm push retina-$TAG.tgz oci://ghcr.io/${{ github.repository }}/charts >> helm_push_result.txt 2>&1
+        cat helm_push_result.txt
+        cosign sign --yes ghcr.io/${{ github.repository }}/charts/retina@$(tail -n 1 helm_push_result.txt | awk '{ print $2 }')
+
+    - name: Build, Push and Sign Hubble chart
+      id: build_hubble_chart
+      shell: bash
+      run: |
+        set -euo pipefail
+        export TAG=$(make version)
+        helm package ./deploy/hubble/manifests/controller/helm/retina --version $TAG
+        # Get Helm chart's SHA digest from helm push cmd output
+        helm push retina-hubble-$TAG.tgz oci://ghcr.io/${{ github.repository }}/charts >> helm_push_hubble.txt 2>&1
+        cat helm_push_hubble.txt
+        cosign sign --yes ghcr.io/${{ github.repository }}/charts/retina-hubble@$(tail -n 1 helm_push_hubble.txt | awk '{ print $2 }')

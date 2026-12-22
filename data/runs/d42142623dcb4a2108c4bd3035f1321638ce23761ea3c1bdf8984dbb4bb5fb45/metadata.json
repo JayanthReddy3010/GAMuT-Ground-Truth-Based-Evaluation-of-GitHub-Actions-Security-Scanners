@@ -1,0 +1,51 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-e",
+    "SEMGREP_SEND_METRICS=off",
+    "-v",
+    "/tmp/gamut_run_apulx1pf:/work:ro",
+    "-v",
+    "data/semgrep_rules/github-actions:/rules:ro",
+    "gamut-semgrep:phase1",
+    "--config",
+    "/rules",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "/work/codeql-analysis.yml"
+  ],
+  "config_hash": "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee",
+  "cpus": "1.0",
+  "env": {
+    "SEMGREP_SEND_METRICS": "off"
+  },
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+  "input_hash": "e13172decbb5eb68975146f74aa7df4481e07d1ed8788385985dfe4287f19de7",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_apulx1pf:/work:ro",
+    "data/semgrep_rules/github-actions:/rules:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "d42142623dcb4a2108c4bd3035f1321638ce23761ea3c1bdf8984dbb4bb5fb45",
+  "runtime_ms": 6869,
+  "scanner_name": "semgrep",
+  "scanner_version": "1.188.0",
+  "started_at": "2026-12-07T15:54:50.008465+00:00",
+  "status": "completed_zero_findings",
+  "timeout_seconds": 180
+}

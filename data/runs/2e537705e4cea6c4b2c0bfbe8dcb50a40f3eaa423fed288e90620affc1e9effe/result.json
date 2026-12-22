@@ -1,0 +1,1 @@
+[{"message":"Write to \"$GITHUB_ENV\" in a bash script.","filepath":"syn_multi_job_artifacts.yml","line":15,"column":38,"kind":"dangerous-write","snippet":"        PR_TITLE: ${{ github.event.pull_request.title }}\n                                     ^~~~~~~~~~~~~~~~","end_column":53}]

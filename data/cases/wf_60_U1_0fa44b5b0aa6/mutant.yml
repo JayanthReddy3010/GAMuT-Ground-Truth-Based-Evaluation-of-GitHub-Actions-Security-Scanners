@@ -1,0 +1,13 @@
+name: Synthetic PR Docs Verify
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Verify markdown
+      run: echo "Verifying markdown docs"

@@ -1,0 +1,158 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "reference": {
+        "file": "/work/.github/workflows/promptflow-evals-installation-test.yml",
+        "line": 19,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 442,
+        "end_offset": 461,
+        "scalar_end_offset": 461,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "reference": {
+        "file": "/work/.github/workflows/promptflow-evals-installation-test.yml",
+        "line": 20,
+        "column": 13,
+        "repository": "snok/install-poetry",
+        "ref": "v1",
+        "original": "snok/install-poetry@v1",
+        "source_text": "snok/install-poetry@v1",
+        "start_offset": 474,
+        "end_offset": 496,
+        "scalar_end_offset": 496,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `snok/install-poetry@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list snok/install-poetry' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference snok/install-poetry@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin snok/install-poetry@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "reference": {
+        "file": "/work/.github/workflows/promptflow-evals-installation-test.yml",
+        "line": 24,
+        "column": 13,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 679,
+        "end_offset": 705,
+        "scalar_end_offset": 705,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "reference": {
+        "file": "/work/.github/workflows/promptflow-evals-installation-test.yml",
+        "line": 42,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1152,
+        "end_offset": 1171,
+        "scalar_end_offset": 1171,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "reference": {
+        "file": "/work/.github/workflows/promptflow-evals-installation-test.yml",
+        "line": 43,
+        "column": 13,
+        "repository": "actions/download-artifact",
+        "ref": "v4",
+        "original": "actions/download-artifact@v4",
+        "source_text": "actions/download-artifact@v4",
+        "start_offset": 1184,
+        "end_offset": 1212,
+        "scalar_end_offset": 1212,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/download-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/download-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/download-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/download-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 5
+}

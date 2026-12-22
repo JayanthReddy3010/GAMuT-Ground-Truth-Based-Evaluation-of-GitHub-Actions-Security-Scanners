@@ -1,0 +1,100 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_105.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_105.yml",
+        "line": 46,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 1364,
+        "end_offset": 1383,
+        "scalar_end_offset": 1383,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_105.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_105.yml",
+        "line": 50,
+        "column": 13,
+        "repository": "github/codeql-action",
+        "subpath": "init",
+        "ref": "v4",
+        "original": "github/codeql-action/init@v4",
+        "source_text": "github/codeql-action/init@v4",
+        "start_offset": 1476,
+        "end_offset": 1504,
+        "scalar_end_offset": 1504,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `github/codeql-action/init@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list github/codeql-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference github/codeql-action/init@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin github/codeql-action/init@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_105.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_105.yml",
+        "line": 79,
+        "column": 13,
+        "repository": "github/codeql-action",
+        "subpath": "analyze",
+        "ref": "v4",
+        "original": "github/codeql-action/analyze@v4",
+        "source_text": "github/codeql-action/analyze@v4",
+        "start_offset": 3066,
+        "end_offset": 3097,
+        "scalar_end_offset": 3097,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `github/codeql-action/analyze@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list github/codeql-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference github/codeql-action/analyze@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin github/codeql-action/analyze@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 3
+}

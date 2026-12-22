@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_08",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:36.048779+00:00",
+  "completed_at": "2026-12-15T12:17:36.374968+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-1353",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/analyze-releases-for-adk-docs-updates.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 660,
+      "variant_id": 1824,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1355",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/copybara-pr-handler.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 661,
+      "variant_id": 1825,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1356",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/discussion_answering.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 662,
+      "variant_id": 1826,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1363",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/release-cherry-pick.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 663,
+      "variant_id": 1827,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1364",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/release-cut.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 664,
+      "variant_id": 1828,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1365",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/release-finalize.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 665,
+      "variant_id": 1829,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1367",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/release-publish.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 666,
+      "variant_id": 1830,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1370",
+      "repo": "google/adk-python",
+      "workflow_path": ".github/workflows/upload-adk-docs-to-vertex-ai-search.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 667,
+      "variant_id": 1831,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1432",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/aarch64_linux_bazel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 668,
+      "variant_id": 1832,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1433",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/aarch64_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 669,
+      "variant_id": 1833,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1434",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/aarch64_linux_zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 670,
+      "variant_id": 1834,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1435",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_linux_bazel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 671,
+      "variant_id": 1835,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1436",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 672,
+      "variant_id": 1836,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1437",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_linux_zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 673,
+      "variant_id": 1837,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1438",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_macos_bazel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 674,
+      "variant_id": 1838,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1439",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_macos_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 675,
+      "variant_id": 1839,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1440",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_macos_zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 676,
+      "variant_id": 1840,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1441",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_windows_bazel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 677,
+      "variant_id": 1841,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1442",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_windows_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 678,
+      "variant_id": 1842,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1443",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/amd64_windows_zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 679,
+      "variant_id": 1843,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1444",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/arm64_macos_bazel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 680,
+      "variant_id": 1844,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1445",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/arm64_macos_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 681,
+      "variant_id": 1845,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1446",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/arm64_macos_zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 682,
+      "variant_id": 1846,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1447",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/arm_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 683,
+      "variant_id": 1847,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1448",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/clang_format.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 684,
+      "variant_id": 1848,
+      "canonical_workflow_id": null
+    }
+  ]
+}

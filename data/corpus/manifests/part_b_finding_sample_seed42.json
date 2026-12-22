@@ -1,0 +1,48 @@
+{
+  "sample_id": "part_b_exp_7_seed_42",
+  "experiment_id": 7,
+  "sampling_seed": 42,
+  "target_per_scanner": 30,
+  "total_dedup_findings": 815,
+  "total_sampled": 180,
+  "per_scanner": {
+    "actionlint": {
+      "available_dedup_findings": 32,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    },
+    "poutine": {
+      "available_dedup_findings": 64,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    },
+    "scharf": {
+      "available_dedup_findings": 90,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    },
+    "scorecard": {
+      "available_dedup_findings": 155,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    },
+    "semgrep": {
+      "available_dedup_findings": 137,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    },
+    "zizmor": {
+      "available_dedup_findings": 337,
+      "target": 30,
+      "sampled": 30,
+      "shortage": 0
+    }
+  },
+  "created_at": "2026-12-13T13:26:33.260793+00:00",
+  "human_labels_present": false
+}

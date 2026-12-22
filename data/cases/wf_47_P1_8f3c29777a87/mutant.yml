@@ -1,0 +1,10 @@
+name: Synthetic Reusable Caller Deploy
+on:
+  push:
+    branches: [main]
+permissions: write-all
+jobs:
+  call-deploy:
+    uses: example-org/shared-workflows/.github/workflows/deploy.yml@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2
+    secrets:
+      GAMUT_TOKEN: ${{ secrets.GAMUT_TOKEN }}

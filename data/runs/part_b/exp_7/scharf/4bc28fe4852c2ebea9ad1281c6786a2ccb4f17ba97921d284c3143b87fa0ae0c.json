@@ -1,0 +1,252 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 33,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 774,
+        "end_offset": 793,
+        "scalar_end_offset": 793,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 36,
+        "column": 15,
+        "repository": "actions/setup-node",
+        "ref": "v7",
+        "original": "actions/setup-node@v7",
+        "source_text": "actions/setup-node@v7",
+        "start_offset": 837,
+        "end_offset": 858,
+        "scalar_end_offset": 858,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 46,
+        "column": 15,
+        "repository": "actions/cache",
+        "subpath": "restore",
+        "ref": "v6",
+        "original": "actions/cache/restore@v6",
+        "source_text": "actions/cache/restore@v6",
+        "start_offset": 1095,
+        "end_offset": 1119,
+        "scalar_end_offset": 1119,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/cache/restore@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/cache/restore@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/cache/restore@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 54,
+        "column": 15,
+        "repository": "docker/setup-buildx-action",
+        "ref": "v4",
+        "original": "docker/setup-buildx-action@v4",
+        "source_text": "docker/setup-buildx-action@v4",
+        "start_offset": 1361,
+        "end_offset": 1390,
+        "scalar_end_offset": 1390,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `docker/setup-buildx-action@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list docker/setup-buildx-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference docker/setup-buildx-action@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin docker/setup-buildx-action@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 58,
+        "column": 15,
+        "repository": "actions/cache",
+        "subpath": "restore",
+        "ref": "v6",
+        "original": "actions/cache/restore@v6",
+        "source_text": "actions/cache/restore@v6",
+        "start_offset": 1469,
+        "end_offset": 1493,
+        "scalar_end_offset": 1493,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/cache/restore@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/cache/restore@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/cache/restore@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 82,
+        "column": 15,
+        "repository": "actions/cache",
+        "subpath": "save",
+        "ref": "v6",
+        "original": "actions/cache/save@v6",
+        "source_text": "actions/cache/save@v6",
+        "start_offset": 2324,
+        "end_offset": 2345,
+        "scalar_end_offset": 2345,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/cache/save@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/cache/save@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/cache/save@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 89,
+        "column": 15,
+        "repository": "actions/cache",
+        "subpath": "save",
+        "ref": "v6",
+        "original": "actions/cache/save@v6",
+        "source_text": "actions/cache/save@v6",
+        "start_offset": 2659,
+        "end_offset": 2680,
+        "scalar_end_offset": 2680,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/cache/save@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/cache/save@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/cache/save@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_102.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_102.yml",
+        "line": 107,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v7",
+        "original": "actions/upload-artifact@v7",
+        "source_text": "actions/upload-artifact@v7",
+        "start_offset": 3248,
+        "end_offset": 3274,
+        "scalar_end_offset": 3274,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 8
+}

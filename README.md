@@ -100,9 +100,17 @@ Available launcher subcommands: `doctor`, `setup [--rebuild-scanners] [--skip-sc
 
 ---
 
-## G. Database & Scanner Setup
+## G. Database, Dataset & Scanner Setup
 
-- **PostgreSQL 16 (`docker-compose.yml`):** Starts `gamut-postgres` on `127.0.0.1:5433` with persistent volume `gamut_pgdata`. `./gamut.sh setup` creates `.env` (if missing, `chmod 600`), waits for `pg_isready`, creates `gamut_test` if absent, and runs `.venv/bin/gamut db-ping`, `.venv/bin/alembic upgrade head` (7 migrations to `f1a2b3c4d5e6`), and `.venv/bin/gamut sync-scanners`.
+- **PostgreSQL 16 (`docker-compose.yml`):** Starts `gamut-postgres` on `127.0.0.1:5433` with persistent volume `gamut_pgdata`. `./gamut.sh setup` creates `.env` (if missing, `chmod 600`), waits for `pg_isready`, creates `gamut_test` if absent, ensures `GAMUT_APP_USER` exists, runs `.venv/bin/gamut db-ping` and `.venv/bin/alembic upgrade head` (7 migrations to `f1a2b3c4d5e6`), automatically restores `data/seed/gamut_seed.sql.gz` if the `workflow` table is empty (`711` workflows, `1,902` variants, `315` cases, `24` experiments, `16,136` executions, `25,563` findings, `9,284` matches, `180` AI advisory assessments), and runs `.venv/bin/gamut sync-scanners`.
+- **Included Benchmark Datasets & Evidence:**
+  - `data/bases/` (`2` files): Part A v1 & v2 base workflow manifests.
+  - `data/cases/` (`1,361` files) & `data/cases_v2/` (`1,201` files): Part A v1 & v2 `(original, hardened, mutant, twin)` workflow cases.
+  - `data/corpus/` (`1,001` files): Part B real-world GitHub Actions workflow corpus & provenance manifests.
+  - `data/audit/` (`2` files) & `data/lab/` (`57` files): Stratified audit samples & lab experiment artifacts.
+  - `data/runs/` (`32,737` files; `8,091` `metadata.json` records): Raw scanner execution evidence (`stdout`, `stderr`, `result.json`, `metadata.json`).
+  - `data/probes/` (`90` files) & `data/schemas/` (`1` file): Synthetic scanner probes (including 81 historical probe JSONs) and workflow JSON schema.
+  - `results/` (`11` files): Exported Part A / Part A v2 metrics, validation, and review summaries.
 - **Eight Active Scanners (`scanners.lock`):** `zizmor` (`1.33.1`), `poutine` (`1.1.6`), `actionlint` (`1.7.12`), `semgrep` (`1.188.0`), `scharf` (`1.4.2`, replacing retired `frizbee` `0.1.12`), `gitleaks` (`8.30.1`), `scorecard` (`5.7.0`), and `octoscan` (`0.1.7`). All images are built from `docker/<name>/Dockerfile` without `latest` tags and verified via `./gamut.sh verify-scanners` (`exact_lock_digest` or `local_build_verified` via `org.gamut.build_input_hash`).
 - **Semgrep Rules (`scripts/fetch_semgrep_rules.py`):** The 27 Semgrep GitHub Actions rules (`Semgrep Rules License v1.0`, commit `8eb1ac1eaf0926a8b0434a68552f74edcda40db4`) are excluded from Git and automatically downloaded and SHA-256 verified into `data/semgrep_rules/github-actions/` during `setup`.
 
@@ -169,7 +177,7 @@ npm run test:e2e
 
 ## L. Research Integrity & Limitations
 
-- **Excluded Raw Corpora:** Third-party base/corpus workflows (`data/bases/`, `data/cases/`, `data/cases_v2/`, `data/corpus/`, `results/`) are excluded from the public repository; `truth/capability.yaml`, `truth/rule_mappings/`, `data/schemas/github-workflow.json`, and `data/probes/` are included for runtime and probe validation.
+- **Complete Benchmark Data & Sanitization:** All Part A (`data/cases/`), Part A v2 (`data/cases_v2/`), Part B (`data/corpus/`), `data/runs/`, `data/audit/`, `data/lab/`, `results/`, and the portable PostgreSQL seed (`data/seed/gamut_seed.sql.gz`) are included. Hardcoded original-machine prefixes in `data/runs/` `metadata.json`, `data/corpus/manifests/`, and `variant.storage_path` were normalized to portable relative paths (`resolve_storage_path` in `src/gamut/config.py`) without altering any scanner findings, hashes, or metrics.
 - **Ground Truth & AI Separation:** Part C AI outputs are strictly advisory and never substitute for ground truth; Part A multi-reviewer human inter-rater agreement (Cohen's κ) remains future work.
 - **No Unverified Accuracy Claims:** Scanner results depend on declared capability scope (`truth/capability.yaml`) and matching tolerance (`overlap`, `lines_2`, `lines_5`, `whole_step`).
 

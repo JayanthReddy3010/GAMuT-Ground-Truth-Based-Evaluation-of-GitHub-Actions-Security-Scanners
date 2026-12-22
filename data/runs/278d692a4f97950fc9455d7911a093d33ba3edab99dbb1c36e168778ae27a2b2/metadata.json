@@ -1,0 +1,41 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_j56vnxmu:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/.github/workflows/lambda-runtime-tests.yml"
+  ],
+  "config_hash": "d23079b260a6fab8e5b8f49e7b879df5b20aec721e1af842376dc83d4e665793",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 1,
+  "files_analysed": 1,
+  "image_digest": "sha256:fb55da7e1d92701a1343e1fae3ad030ec66c500d299e164eba15e8e7a77fd863",
+  "input_hash": "13612a65c41d3c5e8a7e22a4ea0762aa7f3120f75386d1ffff8690527741815f",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_j56vnxmu:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "278d692a4f97950fc9455d7911a093d33ba3edab99dbb1c36e168778ae27a2b2",
+  "runtime_ms": 1644,
+  "scanner_name": "actionlint",
+  "scanner_version": "1.7.12",
+  "started_at": "2026-12-07T16:49:26.589676+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

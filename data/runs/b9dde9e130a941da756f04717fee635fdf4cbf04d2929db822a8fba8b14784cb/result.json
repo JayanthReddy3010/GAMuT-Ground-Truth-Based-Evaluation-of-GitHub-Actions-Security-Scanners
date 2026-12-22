@@ -1,0 +1,1 @@
+[{"message":"Use of 'actions/checkout' with a custom ref.","filepath":"lint.yaml","line":33,"column":14,"kind":"dangerous-checkout","snippet":"        ref: ${{ github.event.pull_request.head.sha }}\n             ^~~","end_column":16}]

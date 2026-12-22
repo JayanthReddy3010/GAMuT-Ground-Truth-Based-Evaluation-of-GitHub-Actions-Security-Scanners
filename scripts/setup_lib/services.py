@@ -126,11 +126,136 @@ def ensure_frontend_deps(repo_root: Path, *, force: bool = False) -> None:
     )
 
 
+def _ensure_app_role(repo_root: Path) -> None:
+    """Create or update GAMUT_APP_USER role password on a fresh PostgreSQL instance."""
+    env = read_env_map(repo_root / ".env")
+    app_user = os.environ.get("GAMUT_APP_USER") or env.get("GAMUT_APP_USER", "gamut_app")
+    app_pw = os.environ.get("GAMUT_APP_PASSWORD") or env.get("GAMUT_APP_PASSWORD") or env.get("POSTGRES_PASSWORD", "")
+    admin_user = os.environ.get("POSTGRES_USER") or env.get("POSTGRES_USER", "gamut")
+    if not app_user or not app_pw or app_user == admin_user:
+        return
+    import textwrap
+
+    py = repo_root / ".venv" / "bin" / "python"
+    if not py.is_file():
+        return
+    code = textwrap.dedent("""
+        import os
+        from psycopg import sql
+        from gamut.db.engine import create_admin_engine
+
+        u, p = os.environ["_SEED_APP_U"], os.environ["_SEED_APP_P"]
+        eng = create_admin_engine()
+        raw = eng.raw_connection()
+        try:
+            with raw.cursor() as cur:
+                cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (u,))
+                if cur.fetchone():
+                    cur.execute(
+                        sql.SQL("ALTER ROLE {} WITH LOGIN NOINHERIT PASSWORD {}").format(
+                            sql.Identifier(u), sql.Literal(p)
+                        )
+                    )
+                else:
+                    cur.execute(
+                        sql.SQL("CREATE ROLE {} LOGIN NOINHERIT PASSWORD {}").format(
+                            sql.Identifier(u), sql.Literal(p)
+                        )
+                    )
+            raw.commit()
+        finally:
+            raw.close()
+            eng.dispose()
+    """)
+    sub_env = os.environ.copy()
+    sub_env["_SEED_APP_U"] = app_user
+    sub_env["_SEED_APP_P"] = app_pw
+    proc = subprocess.run([str(py), "-c", code], cwd=str(repo_root), env=sub_env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Failed to configure role {app_user}: {proc.stderr}")
+
+
+def seed_database_if_empty(repo_root: Path) -> bool:
+    """Restore data/seed/gamut_seed.sql.gz if workflow table is empty. Returns True if seeded."""
+    seed_gz = repo_root / "data" / "seed" / "gamut_seed.sql.gz"
+    if not seed_gz.is_file():
+        return False
+    py = repo_root / ".venv" / "bin" / "python"
+    cnt_proc = subprocess.run(
+        [
+            str(py),
+            "-c",
+            "from sqlalchemy import text; from gamut.db.engine import create_admin_engine; "
+            "e = create_admin_engine(); "
+            "print(e.connect().execute(text('SELECT count(*) FROM public.workflow')).scalar_one()); e.dispose()",
+        ],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+    )
+    if cnt_proc.returncode != 0 or cnt_proc.stdout.strip() != "0":
+        return False
+
+    import textwrap
+
+    print(f"[seed] Restoring benchmark dataset from {seed_gz.name} ...")
+    loader_code = textwrap.dedent("""
+        import gzip
+        import sys
+        from pathlib import Path
+        from gamut.db.engine import create_admin_engine
+
+        seed_path = Path(sys.argv[1])
+        engine = create_admin_engine()
+        raw_conn = engine.raw_connection()
+        try:
+            with raw_conn.cursor() as cur:
+                cur.execute("SET session_replication_role = replica")
+                with gzip.open(seed_path, "rt", encoding="utf-8") as fh:
+                    buf = []
+                    for line in fh:
+                        stripped = line.strip()
+                        if not buf and (not stripped or stripped.startswith("--") or stripped.startswith("\\\\")):
+                            continue
+                        buf.append(line)
+                        if stripped.endswith(";"):
+                            stmt = "".join(buf).strip()
+                            buf.clear()
+                            if stmt.upper().startswith("COPY ") and stmt.upper().endswith("FROM STDIN;"):
+                                with cur.copy(stmt) as copy:
+                                    for data_line in fh:
+                                        if data_line == "\\\\.\\n" or data_line == "\\\\.":
+                                            break
+                                        copy.write(data_line)
+                            else:
+                                cur.execute(stmt)
+            raw_conn.commit()
+        except Exception:
+            raw_conn.rollback()
+            raise
+        finally:
+            raw_conn.close()
+            engine.dispose()
+    """)
+    proc = subprocess.run(
+        [str(py), "-c", loader_code, str(seed_gz)],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Failed to seed database from {seed_gz}: {proc.stderr}")
+    print("[seed] Benchmark dataset restored successfully.")
+    return True
+
+
 def initialize_database(repo_root: Path) -> None:
-    """Verify DB connectivity, run Alembic migrations to head, and sync scanners.lock."""
+    """Verify DB connectivity, run Alembic migrations to head, seed if empty, and sync scanners.lock."""
     venv_bin = repo_root / ".venv" / "bin"
     _run_checked([str(venv_bin / "gamut"), "db-ping"], repo_root, "Check .env PostgreSQL settings.")
+    _ensure_app_role(repo_root)
     _run_checked([str(venv_bin / "alembic"), "upgrade", "head"], repo_root, "Inspect alembic/versions/.")
+    seed_database_if_empty(repo_root)
     _run_checked([str(venv_bin / "gamut"), "sync-scanners"], repo_root, "Check scanners.lock and truth/.")
 
 

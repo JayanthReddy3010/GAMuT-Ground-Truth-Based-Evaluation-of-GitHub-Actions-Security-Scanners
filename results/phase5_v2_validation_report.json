@@ -1,0 +1,367 @@
+{
+  "dataset_version": "part_a_v2",
+  "manifest_path": "data/bases/part_a_v2_manifest.json",
+  "manifest_sha256": "c0f6671e92d9b5c17c25dc36226a06d08f37490b651ffd294798aa9ffcae2d8b",
+  "validated_at": "2026-12-07T19:24:21.452622+00:00",
+  "validator_version": "part_a_v2_validate_1.0",
+  "overall_status": "PASS",
+  "total_accepted_cases": 300,
+  "total_excluded_cases": 12,
+  "validation_categories": {
+    "1_safe_yaml_parsing": {
+      "category": "Safe YAML parsing",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "2_github_schema_validity": {
+      "category": "GitHub Actions workflow JSON schema validity",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "3_trigger_aware_event_context": {
+      "category": "Trigger-aware event-context validity",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "4_mutation_precondition": {
+      "category": "Mutation precondition validity",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "5_mutant_semantic_predicate": {
+      "category": "Mutant semantic predicate validity",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "6_safe_twin_validity": {
+      "category": "Safe-twin validity",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "7_hardened_base_cleanliness": {
+      "category": "Hardened-base cleanliness",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "8_exact_diff_and_line_range": {
+      "category": "Exact diff and line-range isolation",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "9_provenance_and_licence": {
+      "category": "Provenance and source-licence records",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "10_fake_token_policy": {
+      "category": "Fake-token policy compliance",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "11_offline_digest_provenance": {
+      "category": "Offline digest provenance",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "12_operator_class_consistency": {
+      "category": "Operator and weakness-class consistency",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "13_duplicate_and_manifest_integrity": {
+      "category": "Duplicate and manifest integrity checks",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "14_protected_v1_checksums": {
+      "category": "Protected v1 checksum verification",
+      "attempted": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 10,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    }
+  },
+  "safe_twin_assertions": {
+    "6a_targeted_weakness_absent": {
+      "category": "Targeted weakness absent in twin",
+      "attempted": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 300,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    },
+    "6b_i3_github_env_newline_safety": {
+      "category": "I3 GITHUB_ENV newline-injection safety",
+      "attempted": 27,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "denominator": 27,
+      "failed_case_ids": [],
+      "failure_reasons": {},
+      "blocks_checkpoint_d": true,
+      "status": "PASS"
+    }
+  },
+  "exclusion_verification": {
+    "expected": {
+      "4": "i2_no_declared_string_dispatch_input",
+      "23": "i2_no_declared_string_dispatch_input",
+      "43": "i2_no_declared_string_dispatch_input",
+      "82": "i2_no_declared_string_dispatch_input",
+      "116": "i2_no_declared_string_dispatch_input",
+      "126": "i2_no_declared_string_dispatch_input",
+      "170": "i2_no_declared_string_dispatch_input",
+      "220": "callee_permissions_unverifiable_under_25_3",
+      "224": "callee_permissions_unverifiable_under_25_3",
+      "218": "external_trust_unverified",
+      "222": "external_trust_unverified",
+      "298": "unverified_synthetic_image_digest"
+    },
+    "actual": {
+      "4": "i2_no_declared_string_dispatch_input",
+      "23": "i2_no_declared_string_dispatch_input",
+      "43": "i2_no_declared_string_dispatch_input",
+      "82": "i2_no_declared_string_dispatch_input",
+      "116": "i2_no_declared_string_dispatch_input",
+      "126": "i2_no_declared_string_dispatch_input",
+      "170": "i2_no_declared_string_dispatch_input",
+      "298": "unverified_synthetic_image_digest",
+      "218": "external_trust_unverified",
+      "220": "callee_permissions_unverifiable_under_25_3",
+      "222": "external_trust_unverified",
+      "224": "callee_permissions_unverifiable_under_25_3"
+    },
+    "all_12_verified": true,
+    "rc1_10_case_accounting": {
+      "excluded": {
+        "4": "i2_no_declared_string_dispatch_input",
+        "23": "i2_no_declared_string_dispatch_input",
+        "43": "i2_no_declared_string_dispatch_input",
+        "82": "i2_no_declared_string_dispatch_input",
+        "116": "i2_no_declared_string_dispatch_input",
+        "126": "i2_no_declared_string_dispatch_input",
+        "170": "i2_no_declared_string_dispatch_input"
+      },
+      "accepted_mapping": {
+        "101": 107,
+        "305": 238,
+        "230": 247
+      }
+    }
+  },
+  "protected_checksums": {
+    "data/bases/part_a_manifest.json": {
+      "expected": "9eef8358da35a71a3041305ab7f45af930e3851ecaf8bb5ef8f39ae956789926",
+      "actual": "9eef8358da35a71a3041305ab7f45af930e3851ecaf8bb5ef8f39ae956789926",
+      "match": true
+    },
+    "data/audit/part_a_audit_sample.json": {
+      "expected": "1624f3ab545c497f4975ec4e0e338fb5a95d85f89f19e4daae273d6912a4f7bc",
+      "actual": "1624f3ab545c497f4975ec4e0e338fb5a95d85f89f19e4daae273d6912a4f7bc",
+      "match": true
+    },
+    "results/part_a_metrics.json": {
+      "expected": "cbfd833aea6641c7e7b6253a7abbeeb41e85e68ac72ce2248db9438f8c487e15",
+      "actual": "cbfd833aea6641c7e7b6253a7abbeeb41e85e68ac72ce2248db9438f8c487e15",
+      "match": true
+    },
+    "results/part_a_metrics_corrected.json": {
+      "expected": "c31844d8a39da5870e2ef60fb9d6deb7f7930c06f0decee7b7847d875a28aecd",
+      "actual": "c31844d8a39da5870e2ef60fb9d6deb7f7930c06f0decee7b7847d875a28aecd",
+      "match": true
+    },
+    "results/part_a_execution_summary.json": {
+      "expected": "1a42ef0e50a8bfc370a53fb33ee62f6726c51e5e8ca3f5f1ad8ed016805f52a3",
+      "actual": "1a42ef0e50a8bfc370a53fb33ee62f6726c51e5e8ca3f5f1ad8ed016805f52a3",
+      "match": true
+    },
+    "results/part_a_execution_summary_corrected.json": {
+      "expected": "daa812904ae4742b228564784de031ec2041878d675018ff45cdda67e5f564ee",
+      "actual": "daa812904ae4742b228564784de031ec2041878d675018ff45cdda67e5f564ee",
+      "match": true
+    },
+    "scanners.lock": {
+      "expected": "0084ea4dd42bbf870ee82da2e4fe37a5b83a326e2db0cd51d7c5c58ad7ac0d81",
+      "actual": "0084ea4dd42bbf870ee82da2e4fe37a5b83a326e2db0cd51d7c5c58ad7ac0d81",
+      "match": true
+    },
+    "truth/capability.yaml": {
+      "expected": "6870829e194510c77c5536599dcabddfb962a69a8335daeffdaf63526361520d",
+      "actual": "6870829e194510c77c5536599dcabddfb962a69a8335daeffdaf63526361520d",
+      "match": true
+    },
+    "data/cases_dir_count": {
+      "expected": 340,
+      "actual": 340,
+      "match": true
+    },
+    "data/runs_file_count": {
+      "expected": 19354,
+      "actual": 19354,
+      "match": true
+    }
+  },
+  "scanner_set_consistency": {
+    "active_scanners_expected": [
+      "zizmor",
+      "poutine",
+      "actionlint",
+      "semgrep",
+      "scharf",
+      "gitleaks",
+      "scorecard",
+      "octoscan"
+    ],
+    "scanners_lock_keys": [
+      "zizmor",
+      "poutine",
+      "actionlint",
+      "semgrep",
+      "scharf",
+      "gitleaks",
+      "scorecard",
+      "octoscan"
+    ],
+    "capability_yaml_keys": [
+      "zizmor",
+      "poutine",
+      "actionlint",
+      "semgrep",
+      "scharf",
+      "gitleaks",
+      "scorecard",
+      "octoscan"
+    ],
+    "capability_frozen": true,
+    "capability_review_status": "approved",
+    "db_scanner_versions": {
+      "zizmor": "1.33.1",
+      "poutine": "1.1.6",
+      "actionlint": "1.7.12",
+      "semgrep": "1.188.0",
+      "scharf": "1.4.2",
+      "gitleaks": "8.30.1",
+      "scorecard": "5.7.0",
+      "octoscan": "0.1.7"
+    },
+    "db_capability_rows": 40,
+    "db_rule_mapping_rows": 17,
+    "frizbee_fallback_probe_exists": true,
+    "consistent": true
+  },
+  "database_verification": {
+    "connected_database": "gamut",
+    "workflows": 57,
+    "cases": 300,
+    "variants": 1200,
+    "scanners": 8,
+    "capabilities": 40,
+    "rule_mappings": 17,
+    "experiments": 0,
+    "executions": 0,
+    "findings": 0,
+    "matches": 0,
+    "audits": 0
+  }
+}

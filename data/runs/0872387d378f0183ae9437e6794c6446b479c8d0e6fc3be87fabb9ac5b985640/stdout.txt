@@ -1,0 +1,1 @@
+[{"message":"unexpected key \"cache-mode\" for \"workflow\" section. expected one of \"concurrency\", \"defaults\", \"env\", \"jobs\", \"name\", \"on\", \"permissions\", \"run-name\"","filepath":"lambda-runtime-tests.yml","line":7,"column":1,"kind":"syntax-check","snippet":"cache-mode: read\n^~~~~~~~~~~","end_column":11}]

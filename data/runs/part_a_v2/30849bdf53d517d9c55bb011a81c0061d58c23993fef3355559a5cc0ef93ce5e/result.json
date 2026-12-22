@@ -1,0 +1,1 @@
+[{"message":"Use of 'actions/checkout' with a custom ref.","filepath":".github/workflows/ci_aws_kms_tls_auth.yml","line":25,"column":14,"kind":"dangerous-checkout","snippet":"        ref: ${{ github.event.pull_request.head.sha }}\n             ^~~","end_column":16}]

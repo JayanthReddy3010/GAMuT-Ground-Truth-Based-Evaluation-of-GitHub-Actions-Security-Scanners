@@ -1,0 +1,158 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website-deploy-preview.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website-deploy-preview.yml",
+        "line": 15,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 250,
+        "end_offset": 269,
+        "scalar_end_offset": 269,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website-deploy-preview.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website-deploy-preview.yml",
+        "line": 18,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v7",
+        "original": "actions/setup-node@v7",
+        "source_text": "actions/setup-node@v7",
+        "start_offset": 319,
+        "end_offset": 340,
+        "scalar_end_offset": 340,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website-deploy-preview.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website-deploy-preview.yml",
+        "line": 38,
+        "column": 13,
+        "repository": "actions/upload-artifact",
+        "ref": "v7",
+        "original": "actions/upload-artifact@v7",
+        "source_text": "actions/upload-artifact@v7",
+        "start_offset": 1023,
+        "end_offset": 1049,
+        "scalar_end_offset": 1049,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website-deploy-preview.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website-deploy-preview.yml",
+        "line": 51,
+        "column": 13,
+        "repository": "actions/download-artifact",
+        "ref": "v8",
+        "original": "actions/download-artifact@v8",
+        "source_text": "actions/download-artifact@v8",
+        "start_offset": 1357,
+        "end_offset": 1385,
+        "scalar_end_offset": 1385,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/download-artifact@v8`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v8' is not found on GitHub. Try 'scharf list actions/download-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/download-artifact@v8 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/download-artifact@v8 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website-deploy-preview.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website-deploy-preview.yml",
+        "line": 56,
+        "column": 13,
+        "repository": "Azure/static-web-apps-deploy",
+        "ref": "v1",
+        "original": "Azure/static-web-apps-deploy@v1",
+        "source_text": "Azure/static-web-apps-deploy@v1",
+        "start_offset": 1511,
+        "end_offset": 1542,
+        "scalar_end_offset": 1542,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `Azure/static-web-apps-deploy@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list Azure/static-web-apps-deploy' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference Azure/static-web-apps-deploy@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin Azure/static-web-apps-deploy@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 5
+}

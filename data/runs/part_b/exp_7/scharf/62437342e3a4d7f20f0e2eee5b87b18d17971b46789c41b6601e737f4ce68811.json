@@ -1,0 +1,98 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_94.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_94.yml",
+        "line": 26,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 484,
+        "end_offset": 503,
+        "scalar_end_offset": 503,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_94.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_94.yml",
+        "line": 28,
+        "column": 15,
+        "repository": "actions/setup-node",
+        "ref": "v3",
+        "original": "actions/setup-node@v3",
+        "source_text": "actions/setup-node@v3",
+        "start_offset": 543,
+        "end_offset": 564,
+        "scalar_end_offset": 564,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_94.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_94.yml",
+        "line": 43,
+        "column": 15,
+        "repository": "codecov/codecov-action",
+        "ref": "v2",
+        "original": "codecov/codecov-action@v2",
+        "source_text": "codecov/codecov-action@v2",
+        "start_offset": 1036,
+        "end_offset": 1061,
+        "scalar_end_offset": 1061,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `codecov/codecov-action@v2`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v2' is not found on GitHub. Try 'scharf list codecov/codecov-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference codecov/codecov-action@v2 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin codecov/codecov-action@v2 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 3
+}

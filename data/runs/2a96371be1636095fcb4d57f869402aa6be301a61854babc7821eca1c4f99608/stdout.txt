@@ -1,0 +1,68 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pr-labeler.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pr-labeler.yml",
+        "line": 12,
+        "column": 13,
+        "repository": "actions/labeler",
+        "ref": "v7",
+        "original": "actions/labeler@v7",
+        "source_text": "actions/labeler@v7",
+        "start_offset": 198,
+        "end_offset": 216,
+        "scalar_end_offset": 216,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/labeler@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/labeler' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/labeler@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/labeler@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pr-labeler.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pr-labeler.yml",
+        "line": 23,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v9",
+        "original": "actions/github-script@v9",
+        "source_text": "actions/github-script@v9",
+        "start_offset": 507,
+        "end_offset": 531,
+        "scalar_end_offset": 531,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v9`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v9' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v9 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v9 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 2
+}

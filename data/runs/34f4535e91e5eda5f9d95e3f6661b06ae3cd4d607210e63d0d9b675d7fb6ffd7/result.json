@@ -1,0 +1,75 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/codeql-analysis.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "analyze"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 568,
+              "end": 818
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1\n      with:\n        fetch-depth: 2\n        submodules: 'recursive'\n\n      # Install dependencies and build submodules before starting analysis.",
+          "comments": [
+            "# v7.0.1",
+            "# Install dependencies and build submodules before starting analysis."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/codeql-analysis.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

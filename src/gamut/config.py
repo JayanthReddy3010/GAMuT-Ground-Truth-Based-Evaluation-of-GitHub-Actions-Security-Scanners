@@ -66,3 +66,20 @@ def get_database_settings() -> DatabaseSettings:
         admin_password=password,
         app_user=os.environ.get("GAMUT_APP_USER", "gamut_app"),
     )
+
+
+def resolve_storage_path(raw: str | Path) -> Path:
+    """Resolve a stored workflow/variant path portably against PROJECT_ROOT."""
+    p = Path(raw)
+    if p.is_file():
+        return p
+    if not p.is_absolute():
+        return PROJECT_ROOT / p
+    posix = p.as_posix()
+    for marker in ("/data/", "/truth/", "/results/"):
+        idx = posix.find(marker)
+        if idx != -1:
+            candidate = PROJECT_ROOT / posix[idx + 1 :]
+            if candidate.exists():
+                return candidate
+    return p

@@ -1,0 +1,1 @@
+[{"message":"property \"target\" is not defined in object type {environment_name: string}","filepath":".github/workflows/syn_cloud_deploy.yml","line":19,"column":30,"kind":"expression","snippet":"        DISPATCH_TARGET: ${{ github.event.inputs.target }}\n                             ^~~~~~~~~~~~~~~~~~~~~~~~~~","end_column":55}]

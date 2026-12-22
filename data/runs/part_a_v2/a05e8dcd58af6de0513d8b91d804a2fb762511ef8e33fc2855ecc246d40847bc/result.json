@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/update-docs.yml",
+      "reference": {
+        "file": "/work/.github/workflows/update-docs.yml",
+        "line": 20,
+        "column": 13,
+        "repository": "step-security/harden-runner",
+        "ref": "main",
+        "original": "step-security/harden-runner@main",
+        "source_text": "step-security/harden-runner@main",
+        "start_offset": 348,
+        "end_offset": 380,
+        "scalar_end_offset": 380,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `step-security/harden-runner@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list step-security/harden-runner' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference step-security/harden-runner@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin step-security/harden-runner@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

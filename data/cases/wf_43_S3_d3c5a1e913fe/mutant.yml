@@ -1,0 +1,13 @@
+name: Synthetic Issue Comment Benchmark
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Print benchmark note
+      run: "echo \"Benchmark trigger received\"\necho \"${{ secrets.GAMUT_TOKEN }}\""

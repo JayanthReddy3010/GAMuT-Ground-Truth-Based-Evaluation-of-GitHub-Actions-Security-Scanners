@@ -1,0 +1,695 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_format_config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 224,
+              "end": 275
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/pull_request.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 49,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1759,
+              "end": 1810
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/pull_request.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_format_config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 224,
+              "end": 275
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_format_config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 256,
+              "end": 275
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 2
+            },
+            "end_point": {
+              "row": 40,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 627,
+              "end": 1586
+            }
+          },
+          "feature": "  tests:\n    name: Test\n    needs: [soundness, validate_format_config]\n    uses: swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19\n    with:\n      linux_exclude_swift_versions: '[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}, {\"swift_version\": \"nightly-main\"}, {\"swift_version\": \"nightly-6.4.x\"}]'\n      macos_xcode_versions: '[\"swift_6.2\", \"swift_6.3\", \"swift_6.4\"]'\n      windows_exclude_swift_versions: '[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}]'\n      enable_macos_checks: true\n      enable_wasm_sdk_build: true\n      wasm_sdk_build_command: swift build --target ArgumentParser\n      # workaround for https://github.com/swiftlang/swift-package-manager/issues/10442\n      linux_pre_build_command: swift build --target generate-manual; swift build --target generate-docc-reference\n      macos_pre_build_command: swift build --target generate-manual; swift build --target generate-docc-reference\n\n    secrets: inherit",
+          "comments": [
+            "# workaround for https://github.com/swiftlang/swift-package-manager/issues/10442"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 10
+            },
+            "end_point": {
+              "row": 28,
+              "column": 84
+            },
+            "offset_span": {
+              "start": 706,
+              "end": 780
+            }
+          },
+          "feature": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 49,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1759,
+              "end": 1810
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 49,
+              "column": 12
+            },
+            "end_point": {
+              "row": 49,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1791,
+              "end": 1810
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "soundness"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 2
+            },
+            "end_point": {
+              "row": 71,
+              "column": 123
+            },
+            "offset_span": {
+              "start": 2448,
+              "end": 2902
+            }
+          },
+          "feature": "  soundness:\n    name: Soundness\n    uses: swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19\n    with:\n      shell_check_enabled: false  # bug: https://github.com/apple/swift-argument-parser/issues/703\n      api_breakage_check_enabled: false  # re-enable after https://github.com/apple/swift-argument-parser/pull/908\n      format_check_container_image: swiftlang/swift:nightly-6.4.x-noble  # request swiftlang/swift-format#1243 in a release",
+          "comments": [
+            "# bug: https://github.com/apple/swift-argument-parser/issues/703",
+            "# re-enable after https://github.com/apple/swift-argument-parser/pull/908",
+            "# request swiftlang/swift-format#1243 in a release"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "soundness"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 10
+            },
+            "end_point": {
+              "row": 67,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 2489,
+              "end": 2554
+            }
+          },
+          "feature": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 10
+            },
+            "end_point": {
+              "row": 28,
+              "column": 84
+            },
+            "offset_span": {
+              "start": 706,
+              "end": 780
+            }
+          },
+          "feature": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/pull_request.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 4
+            },
+            "end_point": {
+              "row": 40,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1570,
+              "end": 1586
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

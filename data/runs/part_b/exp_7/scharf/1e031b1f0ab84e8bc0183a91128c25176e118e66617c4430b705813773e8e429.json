@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_89.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_89.yml",
+        "line": 108,
+        "column": 13,
+        "repository": "DamianReeves/write-file-action",
+        "ref": "v1.0",
+        "original": "DamianReeves/write-file-action@v1.0",
+        "source_text": "DamianReeves/write-file-action@v1.0",
+        "start_offset": 3660,
+        "end_offset": 3695,
+        "scalar_end_offset": 3695,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `DamianReeves/write-file-action@v1.0`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1.0' is not found on GitHub. Try 'scharf list DamianReeves/write-file-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference DamianReeves/write-file-action@v1.0 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin DamianReeves/write-file-action@v1.0 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

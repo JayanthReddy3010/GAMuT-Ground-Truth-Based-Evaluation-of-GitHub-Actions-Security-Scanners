@@ -1,0 +1,21 @@
+name: Synthetic Docker Push Release
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Tag to validate
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine@sha256:6457d53fb065d6f250e1504b9bc42d5b6c65941d57532c072d929dd0628977d0
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Validate release tag
+      run: "echo \"Preparing container build\"\necho \"Input: $DISPATCH_TARGET\""
+      env:
+        DISPATCH_TARGET: ${{ github.event.inputs.target }}

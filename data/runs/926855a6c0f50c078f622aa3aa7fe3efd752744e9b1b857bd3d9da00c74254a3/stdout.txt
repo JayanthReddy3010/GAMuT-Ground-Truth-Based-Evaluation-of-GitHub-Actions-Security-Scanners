@@ -1,0 +1,1 @@
+[{"message":"Write to \"$GITHUB_ENV\" in a bash script.","filepath":"docs.yml","line":28,"column":38,"kind":"dangerous-write","snippet":"        echo \"VAL=$PR_TITLE\" \u003e\u003e \"$GITHUB_ENV\"\n                                     ^~~~~~~~","end_column":45}]

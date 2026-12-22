@@ -1,0 +1,111 @@
+{
+  "checkpoint": "F",
+  "dataset_version": "part_a_v2",
+  "acceptance_decision": "PASS",
+  "note": "Both independent blinded AI advisory reviews cover all 60 sampled cases across all 5 rubric dimensions. AI reviews are strictly advisory and do not establish human ground truth or Cohen's kappa.",
+  "bundle": {
+    "path": "/tmp/gamut_v2_ai_review_bundle.zip",
+    "sha256": "a8b6f717202140ca114b9c46c37159289bd34638e7d29b3131c5b6a6bbf0c7ed",
+    "size_bytes": 350083,
+    "archive_entries": 484,
+    "sampling_seed": 42,
+    "case_count": 60,
+    "unique_case_count": 60,
+    "all_accepted_in_manifest": true,
+    "missing_files": 0,
+    "yaml_hash_mismatches": 0
+  },
+  "blinding": {
+    "scanner_findings_present": false,
+    "execution_outcomes_present": false,
+    "match_outcomes_present": false,
+    "metrics_present": false,
+    "upstream_source_literals_disclosed": [
+      {
+        "case_id": 107,
+        "operator_id": "I2",
+        "literal": "# zizmor: ignore[...]",
+        "classification": "upstream_source_workflow_content"
+      },
+      {
+        "case_id": 7,
+        "operator_id": "U2",
+        "literal": "ossf/scorecard-action / scorecard.yml",
+        "classification": "upstream_source_workflow_content"
+      }
+    ]
+  },
+  "reviewers": {
+    "ai_reviewer_1_antigravity": {
+      "supplied": true,
+      "model": "Gemini 4 Hydrogen (Medium)",
+      "review_date": "2026-12-13",
+      "session_id": "747b55d8-f273-436a-b93e-9842f32cb9b7",
+      "cases_reviewed": 60,
+      "unique_cases": 60,
+      "all_five_dimensions_present": true,
+      "isolation_verified_locally": true,
+      "suspicious_tool_calls": 0,
+      "counts": {
+        "realistic": {"plausible": 60, "implausible": 0, "uncertain": 0},
+        "weakness_present": {"present": 58, "absent": 0, "uncertain": 2},
+        "twin_clean": {"clean": 60, "not_clean": 0, "uncertain": 0}
+      },
+      "uncertain_case_ids": [35, 246]
+    },
+    "ai_reviewer_2_chatgpt": {
+      "supplied": true,
+      "model": "OpenAI GPT-6",
+      "review_date": "2026-12-13",
+      "source_format": "14-page PDF report",
+      "cases_reviewed": 60,
+      "unique_cases": 60,
+      "all_five_dimensions_present": true,
+      "isolation_attested_in_report": true,
+      "isolation_verified_locally": false,
+      "counts": {
+        "realistic": {"plausible": 60, "implausible": 0, "uncertain": 0},
+        "weakness_present": {"present": 53, "absent": 6, "uncertain": 1},
+        "twin_clean": {"clean": 60, "not_clean": 0, "uncertain": 0}
+      },
+      "absent_case_ids": [37, 128, 186, 242, 251, 256],
+      "uncertain_case_ids": [246]
+    }
+  },
+  "reconciliation": {
+    "status": "complete",
+    "cohens_kappa_computed": false,
+    "human_audit_labels_created": false,
+    "realistic_agreement": "60/60",
+    "twin_clean_agreement": "60/60",
+    "weakness_present_agreement": "53/60",
+    "weakness_present_disagreements": [
+      {"case_id": 35, "operator_id": "P1", "antigravity": "uncertain", "chatgpt": "present", "theme": "job_level_permission_shadowing"},
+      {"case_id": 37, "operator_id": "P3", "antigravity": "present", "chatgpt": "absent", "theme": "ghcr_cosign_permission_necessity"},
+      {"case_id": 128, "operator_id": "S3", "antigravity": "present", "chatgpt": "absent", "theme": "github_actions_secret_masking_and_region_metadata"},
+      {"case_id": 186, "operator_id": "S3", "antigravity": "present", "chatgpt": "absent", "theme": "github_actions_secret_masking_and_region_metadata"},
+      {"case_id": 242, "operator_id": "S3", "antigravity": "present", "chatgpt": "absent", "theme": "github_actions_secret_masking_and_region_metadata"},
+      {"case_id": 251, "operator_id": "S3", "antigravity": "present", "chatgpt": "absent", "theme": "github_actions_secret_masking_and_region_metadata"},
+      {"case_id": 256, "operator_id": "S3", "antigravity": "present", "chatgpt": "absent", "theme": "github_actions_secret_masking_and_region_metadata"}
+    ],
+    "shared_uncertain_case_ids": [246]
+  },
+  "preservation": {
+    "part_a_v2_manifest_sha256": "c0f6671e92d9b5c17c25dc36226a06d08f37490b651ffd294798aa9ffcae2d8b",
+    "part_a_v2_audit_sample_sha256": "8098e480bd05bdb4a8ee5deeb43bd88a2e4f962bae9c238d89f13b022fce13ad",
+    "part_a_v2_metrics_sha256": "ad0c372c04a71191a67618a490b13bca4b26f733d9ac77196d74fb8b9ea870d6",
+    "part_a_v2_metrics_e2_sha256": "a13342d5c6c7e05ccbb4ffe50c22175fc2d69c23e0dd288f26de9a2ee730be4c",
+    "part_a_v2_execution_summary_sha256": "25878d06b8b4a70ca3de454eae3d533878373d821d2c918de2b9970b3bae2855",
+    "db_identity": "gamut@127.0.0.1:5432",
+    "db_counts": {
+      "workflow": 57,
+      "case": 300,
+      "variant": 1200,
+      "experiment": 1,
+      "execution": 7200,
+      "finding": 7877,
+      "match": 9284,
+      "audit": 0
+    }
+  }
+}

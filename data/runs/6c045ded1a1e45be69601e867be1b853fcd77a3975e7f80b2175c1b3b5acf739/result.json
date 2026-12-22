@@ -1,0 +1,1 @@
+[{"message":"the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue","filepath":"gh_licence_checks.yml","line":52,"column":13,"kind":"action","snippet":"    - uses: actions/checkout@v3\n            ^~~~~~~~~~~~~~~~~~~","end_column":31}]

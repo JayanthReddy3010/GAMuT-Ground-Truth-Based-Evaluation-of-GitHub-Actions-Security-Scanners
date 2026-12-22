@@ -1,0 +1,13 @@
+name: Synthetic Issue Comment Benchmark
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@main
+    - name: Print benchmark note
+      run: echo "Benchmark trigger received"

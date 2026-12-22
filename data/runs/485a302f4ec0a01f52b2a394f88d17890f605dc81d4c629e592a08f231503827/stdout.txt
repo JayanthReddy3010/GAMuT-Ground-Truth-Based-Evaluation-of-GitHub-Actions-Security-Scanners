@@ -1,0 +1,198 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 416,
+              "end": 665
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@v7.0.1                                     # v7.0.1\n      with:\n        submodules: recursive\n\n      # Login against a Docker registry except on PR\n      # https://github.com/docker/login-action",
+          "comments": [
+            "# v7.0.1",
+            "# Login against a Docker registry except on PR",
+            "# https://github.com/docker/login-action"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 416,
+              "end": 665
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@v7.0.1                                     # v7.0.1\n      with:\n        submodules: recursive\n\n      # Login against a Docker registry except on PR\n      # https://github.com/docker/login-action",
+          "comments": [
+            "# v7.0.1",
+            "# Login against a Docker registry except on PR",
+            "# https://github.com/docker/login-action"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7.0.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 12
+            },
+            "end_point": {
+              "row": 28,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 454,
+              "end": 477
+            }
+          },
+          "feature": "actions/checkout@v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

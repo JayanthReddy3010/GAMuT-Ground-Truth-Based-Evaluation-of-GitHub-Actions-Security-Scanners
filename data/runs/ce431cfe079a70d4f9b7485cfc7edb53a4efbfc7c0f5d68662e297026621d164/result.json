@@ -1,0 +1,158 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/on-issue-labeled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/on-issue-labeled.yml",
+        "line": 19,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 514,
+        "end_offset": 533,
+        "scalar_end_offset": 533,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/on-issue-labeled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/on-issue-labeled.yml",
+        "line": 22,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v6",
+        "original": "actions/github-script@v6",
+        "source_text": "actions/github-script@v6",
+        "start_offset": 577,
+        "end_offset": 601,
+        "scalar_end_offset": 601,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/on-issue-labeled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/on-issue-labeled.yml",
+        "line": 42,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v6",
+        "original": "actions/github-script@v6",
+        "source_text": "actions/github-script@v6",
+        "start_offset": 1367,
+        "end_offset": 1391,
+        "scalar_end_offset": 1391,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/on-issue-labeled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/on-issue-labeled.yml",
+        "line": 56,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1894,
+        "end_offset": 1913,
+        "scalar_end_offset": 1913,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/on-issue-labeled.yml",
+      "reference": {
+        "file": "/work/.github/workflows/on-issue-labeled.yml",
+        "line": 57,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v6",
+        "original": "actions/github-script@v6",
+        "source_text": "actions/github-script@v6",
+        "start_offset": 1926,
+        "end_offset": 1950,
+        "scalar_end_offset": 1950,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 5
+}

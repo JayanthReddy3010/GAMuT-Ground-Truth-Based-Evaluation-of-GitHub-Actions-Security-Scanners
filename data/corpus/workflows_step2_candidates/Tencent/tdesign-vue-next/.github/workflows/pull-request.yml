@@ -1,0 +1,143 @@
+name: MAIN_PULL_REQUEST
+
+on:
+  pull_request:
+    branches: [develop, main, compositionAPI]
+    # opened：当 PR 创建时触发
+    # synchronize：当 PR 的源分支有新的提交时触发
+    # reopened：当关闭的 PR 重新打开时触发
+    types: [opened, synchronize, reopened]
+  # workflow_dispatch：允许手动触发工作流
+  workflow_dispatch:
+
+# todo: paopao
+# jobs:
+#   call-test-build:
+#     uses: Tencent/tdesign/.github/workflows/test-build.yml@main
+
+jobs:
+  check:
+    # 在最新版本的 Ubuntu 环境中运行
+    runs-on: ubuntu-latest
+    steps:
+      - uses: TDesignOteam/workflows/actions/check-email@main
+
+  lint:
+    # 如果需要依赖 check 任务，可以取消注释
+    # needs: check
+    # 在最新版本的 Ubuntu 环境中运行
+    runs-on: ubuntu-latest
+    steps:
+      # 检出代码仓库，并递归初始化子模块
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      # 设置 pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # 设置 Node.js 环境，版本为 22
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: 'pnpm'
+
+      # 安装依赖
+      - run: pnpm install --frozen-lockfile
+
+      # 运行代码 lint 检查
+      - run: pnpm run lint
+
+  test:
+    # 任务显示名：test (web) / test (mobile)
+    name: test (${{ matrix.scope }})
+    # 如果需要依赖 check 任务，可以取消注释
+    # needs: check
+    # 在最新版本的 Ubuntu 环境中运行
+    runs-on: ubuntu-latest
+    strategy:
+      # 矩阵中某项失败时，其余项继续执行
+      fail-fast: false
+      matrix:
+        # scope：测试范围（web / mobile），script：对应的测试命令
+        include:
+          - scope: web
+            script: test:web
+          - scope: mobile
+            script: test:mobile
+    steps:
+      # 检出代码仓库，并递归初始化子模块
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      # 设置 pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # 设置 Node.js 环境，版本为 22
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: 'pnpm'
+
+      # 安装依赖
+      - run: pnpm install --frozen-lockfile
+
+      # 运行测试
+      - name: Test
+        run: pnpm run ${{ matrix.script }}
+
+  build:
+    # 任务显示名：build (web) / build (mobile) / build (chat) / build (nuxt) / build (auto-import-resolver)
+    name: build (${{ matrix.scope }})
+    # 在最新版本的 Ubuntu 环境中运行
+    runs-on: ubuntu-latest
+    strategy:
+      # 矩阵中某项失败时，其余项继续执行
+      fail-fast: false
+      matrix:
+        # scope：构建范围，script：构建命令，package：dry-run 发布校验的包名
+        include:
+          - scope: web
+            script: build:web
+            package: tdesign-vue-next
+          - scope: mobile
+            script: build:mobile
+            package: tdesign-mobile-vue
+          - scope: chat
+            script: build:chat
+            package: '@tdesign-vue-next/chat'
+          - scope: nuxt
+            script: build:nuxt
+            package: '@tdesign-vue-next/nuxt'
+          - scope: auto-import-resolver
+            script: build:auto-import-resolver
+            package: '@tdesign-vue-next/auto-import-resolver'
+    steps:
+      # 检出代码仓库，并递归初始化子模块
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      # 设置 pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # 设置 Node.js 环境，版本为 22
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: 'pnpm'
+
+      # 安装依赖
+      - run: pnpm install --frozen-lockfile
+
+      # 运行构建任务
+      - name: Build
+        run: pnpm run ${{ matrix.script }}
+
+      # 发布预检（dry-run 不会真正发布）
+      - name: Publish (dry-run)
+        run: pnpm -F ${{ matrix.package }} publish --no-git-checks --dry-run

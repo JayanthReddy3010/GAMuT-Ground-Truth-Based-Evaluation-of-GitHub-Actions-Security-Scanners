@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":"syn_issue_comment_docs.yml","line":14,"column":63,"kind":"expression-injection","end_column":63}]

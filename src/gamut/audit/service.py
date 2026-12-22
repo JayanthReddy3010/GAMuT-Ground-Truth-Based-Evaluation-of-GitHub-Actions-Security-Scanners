@@ -108,9 +108,11 @@ def _load_sample_manifest(sample_path: Path | None = None) -> dict[str, Any]:
 
 
 def _read_variant_yaml(variant: Variant | None) -> str:
-    if variant is None:
+    from gamut.config import resolve_storage_path
+
+    if variant is None or not variant.storage_path:
         return ""
-    p = Path(variant.storage_path)
+    p = resolve_storage_path(variant.storage_path)
     if p.is_file():
         return p.read_text(encoding="utf-8")
     return ""

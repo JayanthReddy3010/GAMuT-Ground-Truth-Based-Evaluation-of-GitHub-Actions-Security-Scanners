@@ -1,0 +1,26 @@
+name: Synthetic Multi-Job Artifacts
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Build artifact
+      run: echo "artifact-data" > report.txt
+      env:
+        GAMUT_TOKEN: ghp_GamutProbe9xKp2LmN4qRs7TuVwXyZ123456
+    - uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808
+      with:
+        name: build-report
+        path: report.txt
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Verify build output
+      run: echo "Verification complete"

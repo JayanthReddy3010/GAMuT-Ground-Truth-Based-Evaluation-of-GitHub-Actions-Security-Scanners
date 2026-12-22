@@ -1,0 +1,76 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 6
+            },
+            "end_point": {
+              "row": 34,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 424,
+              "end": 673
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1\n      with:\n        submodules: recursive\n\n      # Login against a Docker registry except on PR\n      # https://github.com/docker/login-action",
+          "comments": [
+            "# v7.0.1",
+            "# Login against a Docker registry except on PR",
+            "# https://github.com/docker/login-action"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/docker-publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+[{"message":"Use of 'actions/checkout' with a custom ref.","filepath":".github/workflows/syn_issue_comment_bench.yml","line":13,"column":14,"kind":"dangerous-checkout","snippet":"        ref: refs/pull/${{ github.event.issue.number }}/merge\n             ^~~~~~~~~~~~~","end_column":26}]

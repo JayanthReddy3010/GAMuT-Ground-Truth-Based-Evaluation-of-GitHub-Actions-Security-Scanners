@@ -1,0 +1,68 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/gh_licence_checks.yml",
+      "reference": {
+        "file": "/work/.github/workflows/gh_licence_checks.yml",
+        "line": 52,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 897,
+        "end_offset": 916,
+        "scalar_end_offset": 916,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/gh_licence_checks.yml",
+      "reference": {
+        "file": "/work/.github/workflows/gh_licence_checks.yml",
+        "line": 54,
+        "column": 13,
+        "repository": "zoomchan-cxj/actions-license",
+        "ref": "v0.1.0",
+        "original": "zoomchan-cxj/actions-license@v0.1.0",
+        "source_text": "zoomchan-cxj/actions-license@v0.1.0",
+        "start_offset": 984,
+        "end_offset": 1019,
+        "scalar_end_offset": 1019,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `zoomchan-cxj/actions-license@v0.1.0`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v0.1.0' is not found on GitHub. Try 'scharf list zoomchan-cxj/actions-license' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference zoomchan-cxj/actions-license@v0.1.0 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin zoomchan-cxj/actions-license@v0.1.0 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 2
+}

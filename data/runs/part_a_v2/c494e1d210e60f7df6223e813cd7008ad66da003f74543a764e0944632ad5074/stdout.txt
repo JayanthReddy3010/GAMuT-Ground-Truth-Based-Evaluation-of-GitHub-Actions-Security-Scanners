@@ -1,0 +1,130 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pull_request.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pull_request.yml",
+        "line": 16,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 256,
+        "end_offset": 275,
+        "scalar_end_offset": 275,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pull_request.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pull_request.yml",
+        "line": 29,
+        "column": 11,
+        "repository": "swiftlang/github-workflows",
+        "subpath": ".github/workflows/swift_package_test.yml",
+        "ref": "0.0.19",
+        "original": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19",
+        "source_text": "swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19",
+        "start_offset": 706,
+        "end_offset": 780,
+        "scalar_end_offset": 780,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference '0.0.19' is not found on GitHub. Try 'scharf list swiftlang/github-workflows' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pull_request.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pull_request.yml",
+        "line": 50,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 1791,
+        "end_offset": 1810,
+        "scalar_end_offset": 1810,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pull_request.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pull_request.yml",
+        "line": 68,
+        "column": 11,
+        "repository": "swiftlang/github-workflows",
+        "subpath": ".github/workflows/soundness.yml",
+        "ref": "0.0.19",
+        "original": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19",
+        "source_text": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19",
+        "start_offset": 2489,
+        "end_offset": 2554,
+        "scalar_end_offset": 2554,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference '0.0.19' is not found on GitHub. Try 'scharf list swiftlang/github-workflows' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 4
+}

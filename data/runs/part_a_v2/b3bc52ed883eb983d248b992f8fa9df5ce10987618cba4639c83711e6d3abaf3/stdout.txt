@@ -1,0 +1,1 @@
+[{"message":"Write to \"$GITHUB_ENV\" in a bash script.","filepath":".github/workflows/ci.yaml","line":25,"column":19,"kind":"dangerous-write","snippet":"      uses: codecov/codecov-action@v5\n                  ^~~~~~~~~~~~~~~~~~~","end_column":37}]

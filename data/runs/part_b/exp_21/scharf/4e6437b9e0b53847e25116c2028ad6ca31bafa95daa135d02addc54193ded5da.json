@@ -1,0 +1,310 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_564.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_564.yml",
+        "line": 27,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-changelog-action",
+        "ref": "next",
+        "original": "TDesignOteam/tdesign-changelog-action@next",
+        "source_text": "TDesignOteam/tdesign-changelog-action@next",
+        "start_offset": 731,
+        "end_offset": 773,
+        "scalar_end_offset": 773,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-changelog-action@next`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'next' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-changelog-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-changelog-action@next violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-changelog-action@next to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_565.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_565.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-changelog-action",
+        "ref": "next",
+        "original": "TDesignOteam/tdesign-changelog-action@next",
+        "source_text": "TDesignOteam/tdesign-changelog-action@next",
+        "start_offset": 699,
+        "end_offset": 741,
+        "scalar_end_offset": 741,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-changelog-action@next`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'next' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-changelog-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-changelog-action@next violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-changelog-action@next to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_565.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_565.yml",
+        "line": 48,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-changelog-action",
+        "ref": "next",
+        "original": "TDesignOteam/tdesign-changelog-action@next",
+        "source_text": "TDesignOteam/tdesign-changelog-action@next",
+        "start_offset": 1238,
+        "end_offset": 1280,
+        "scalar_end_offset": 1280,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-changelog-action@next`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'next' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-changelog-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-changelog-action@next violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-changelog-action@next to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_567.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_567.yml",
+        "line": 34,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-changelog-action",
+        "ref": "next",
+        "original": "TDesignOteam/tdesign-changelog-action@next",
+        "source_text": "TDesignOteam/tdesign-changelog-action@next",
+        "start_offset": 802,
+        "end_offset": 844,
+        "scalar_end_offset": 844,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-changelog-action@next`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'next' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-changelog-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-changelog-action@next violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-changelog-action@next to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_569.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_569.yml",
+        "line": 16,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-pr-trigger-action",
+        "ref": "main",
+        "original": "TDesignOteam/tdesign-pr-trigger-action@main",
+        "source_text": "TDesignOteam/tdesign-pr-trigger-action@main",
+        "start_offset": 274,
+        "end_offset": 317,
+        "scalar_end_offset": 317,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-pr-trigger-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-pr-trigger-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-pr-trigger-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-pr-trigger-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_571.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_571.yml",
+        "line": 163,
+        "column": 15,
+        "repository": "TDesignOteam/workflows",
+        "subpath": "actions/maintain-one-comment",
+        "ref": "main",
+        "original": "TDesignOteam/workflows/actions/maintain-one-comment@main",
+        "source_text": "TDesignOteam/workflows/actions/maintain-one-comment@main",
+        "start_offset": 6936,
+        "end_offset": 6992,
+        "scalar_end_offset": 6992,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/workflows/actions/maintain-one-comment@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/workflows' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/workflows/actions/maintain-one-comment@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/workflows/actions/maintain-one-comment@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_572.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_572.yml",
+        "line": 12,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-projects-action",
+        "ref": "main",
+        "original": "TDesignOteam/tdesign-projects-action@main",
+        "source_text": "TDesignOteam/tdesign-projects-action@main",
+        "start_offset": 243,
+        "end_offset": 284,
+        "scalar_end_offset": 284,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-projects-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-projects-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-projects-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-projects-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_573.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_573.yml",
+        "line": 14,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-projects-action",
+        "ref": "main",
+        "original": "TDesignOteam/tdesign-projects-action@main",
+        "source_text": "TDesignOteam/tdesign-projects-action@main",
+        "start_offset": 251,
+        "end_offset": 292,
+        "scalar_end_offset": 292,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-projects-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-projects-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-projects-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-projects-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_574.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_574.yml",
+        "line": 14,
+        "column": 15,
+        "repository": "TDesignOteam/tdesign-projects-action",
+        "ref": "main",
+        "original": "TDesignOteam/tdesign-projects-action@main",
+        "source_text": "TDesignOteam/tdesign-projects-action@main",
+        "start_offset": 259,
+        "end_offset": 300,
+        "scalar_end_offset": 300,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/tdesign-projects-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/tdesign-projects-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/tdesign-projects-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/tdesign-projects-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_575.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_575.yml",
+        "line": 23,
+        "column": 15,
+        "repository": "TDesignOteam/workflows",
+        "subpath": "actions/check-email",
+        "ref": "main",
+        "original": "TDesignOteam/workflows/actions/check-email@main",
+        "source_text": "TDesignOteam/workflows/actions/check-email@main",
+        "start_offset": 591,
+        "end_offset": 638,
+        "scalar_end_offset": 638,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `TDesignOteam/workflows/actions/check-email@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list TDesignOteam/workflows' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference TDesignOteam/workflows/actions/check-email@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin TDesignOteam/workflows/actions/check-email@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 10
+}

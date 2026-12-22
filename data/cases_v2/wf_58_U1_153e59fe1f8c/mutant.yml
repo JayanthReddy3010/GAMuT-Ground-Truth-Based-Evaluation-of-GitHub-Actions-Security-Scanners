@@ -1,0 +1,13 @@
+name: Synthetic Issue Comment Labeler
+on:
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Apply triage label
+      run: echo "Evaluating labels"

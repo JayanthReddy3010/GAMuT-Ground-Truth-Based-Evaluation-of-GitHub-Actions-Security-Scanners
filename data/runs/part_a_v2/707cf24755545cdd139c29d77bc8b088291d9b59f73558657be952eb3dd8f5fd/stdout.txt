@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/stale-issue.yml",
+      "reference": {
+        "file": "/work/.github/workflows/stale-issue.yml",
+        "line": 15,
+        "column": 13,
+        "repository": "aws-actions/stale-issue-cleanup",
+        "ref": "v4",
+        "original": "aws-actions/stale-issue-cleanup@v4",
+        "source_text": "aws-actions/stale-issue-cleanup@v4",
+        "start_offset": 238,
+        "end_offset": 272,
+        "scalar_end_offset": 272,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `aws-actions/stale-issue-cleanup@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list aws-actions/stale-issue-cleanup' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference aws-actions/stale-issue-cleanup@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin aws-actions/stale-issue-cleanup@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

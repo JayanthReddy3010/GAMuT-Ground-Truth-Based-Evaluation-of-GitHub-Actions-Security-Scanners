@@ -1,0 +1,25 @@
+{
+  "adapter_version": "1.0",
+  "argv": [
+    "scanner"
+  ],
+  "config_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "input_hash": "0fa0e960e8e20d58a886d0f5a2d7714199954e42bdb1c175e809902960e3b2c0",
+  "memory": "1g",
+  "mounts": [],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "2b6f11b039ac349236bdf560839f1a1351d8b543b579a2003290a66b0faac46f",
+  "runtime_ms": 10,
+  "scanner_name": "zizmor",
+  "scanner_version": "1.0.0",
+  "started_at": "2026-12-15T11:52:48.166128+00:00",
+  "status": "completed_zero_findings",
+  "timeout_seconds": 60
+}

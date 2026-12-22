@@ -1,0 +1,109 @@
+[
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/syn_reusable_caller_deploy.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "call-deploy"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "example-org/shared-workflows/.github/workflows/deploy.yml@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 10
+            },
+            "end_point": {
+              "row": 8,
+              "column": 108
+            },
+            "offset_span": {
+              "start": 133,
+              "end": 231
+            }
+          },
+          "feature": "example-org/shared-workflows/.github/workflows/deploy.yml@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/syn_reusable_caller_deploy.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "call-deploy"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 4
+            },
+            "end_point": {
+              "row": 9,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 252
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

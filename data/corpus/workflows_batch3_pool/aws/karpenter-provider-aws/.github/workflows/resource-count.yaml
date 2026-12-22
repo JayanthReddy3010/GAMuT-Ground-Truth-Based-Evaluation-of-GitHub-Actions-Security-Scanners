@@ -1,0 +1,33 @@
+name: ResourceCount
+on:
+  schedule:
+    - cron: '3 */1 * * *' # every hour
+  workflow_dispatch:
+# A newer run replaces any older run still waiting to start; in-flight runs finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+permissions:
+  id-token: write # aws-actions/configure-aws-credentials@v4.0.1
+jobs:
+  counter:
+    if: vars.CI_ACCOUNT_ID != '' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [us-east-2, us-west-2, eu-west-1, eu-north-1, us-east-1]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.CI_ACCOUNT_ID }}:role/${{ vars.CI_ROLE_NAME }}
+          aws-region: ${{ matrix.region }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: test/hack/resource/go.mod
+          check-latest: true
+          cache-dependency-path: "test/hack/resource/go.sum"
+      - run: go run main.go
+        working-directory: ./test/hack/resource/count
+        name: "Run resource count script"

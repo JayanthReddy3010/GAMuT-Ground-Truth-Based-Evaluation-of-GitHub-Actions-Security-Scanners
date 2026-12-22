@@ -1,0 +1,891 @@
+{
+  "dest_dir": "data/corpus/workflows_batch2",
+  "fetched_count": 30,
+  "skipped_count": 32,
+  "fetched": [
+    {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/docs.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/docs.yml",
+      "original_sha256": "7013e8bad92f1f40c52f5eec79e3181a8eb5fc3e04b90ac47bf5d3d07b2246c5",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/pypi-nightly.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/pypi-nightly.yml",
+      "original_sha256": "8f8749d2621d768a71460258b7000d84e94001d8eb27d6685ad54533500a1817",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/pypi-release.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/pypi-release.yml",
+      "original_sha256": "a9903851e511308b018ed800479c4cbdc5840ae327283707845af1392416008f",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/tests.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/tests.yml",
+      "original_sha256": "8e5a6f51f369fb594b124f8a37b87b981d7762e8d386b73c8bb8965be19364b9",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/autorebase.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/autorebase.yml",
+      "original_sha256": "9ce249c94908398a1520e821a3d45dbc4f522cd3108f58cc1894967fd126ae56",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/bump-podfile-lock.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/bump-podfile-lock.yml",
+      "original_sha256": "63cd77ebae5722466c8c84d3335f345cdcf398959237fd79f36f8d8bc308c077",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/cache-reaper.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/cache-reaper.yml",
+      "original_sha256": "1f41008c07daaf9f32877bb2143b33275b0c28c3c04edc7fccf9061b16946ce8",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/check-for-reproducer.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/check-for-reproducer.yml",
+      "original_sha256": "4de73221d3530d7dc36e4461d9a40a40a34dc17e439e67abad030775bc70181f",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/close-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/close-pr.yml",
+      "original_sha256": "53de30896e33c2e10938904c78f97a5217a5d8c50879e1b108ff1c1dbf05733d",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/create-draft-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/create-draft-release.yml",
+      "original_sha256": "9bf3e37ce486c7b7d0a0aaaeebc066daac9c49535ca46de4a1d16a0d4554fe33",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/create-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/create-release.yml",
+      "original_sha256": "c54b951e16f531ba65b31dd87903d2286f625997ad63e18cb3fc73a496103365",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/danger-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/danger-pr.yml",
+      "original_sha256": "c553a20a135894b425670e46078caaf03a6868dde0d41d07c4bdc58aabb07f4e",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/generate-changelog.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/generate-changelog.yml",
+      "original_sha256": "1618f535dd0c1f5037dd9b09efe2fa66242608a1bdb6866a22cbd9d36fe944c9",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-build-rntester.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-build-rntester.yml",
+      "original_sha256": "095dc2b0b8051e9907a6c9c7f2a90e926f6ac984817d6b348af995280b6aaf22",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-build-website.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-build-website.yml",
+      "original_sha256": "b23043483f8716f64da76cb369cde28ebdde3381430524a7559533e2e1bd6199",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-pr.yml",
+      "original_sha256": "0982f6cebed3ae978d1653734271ff083172fa2f1fc81bea7f8ed8dd566781e8",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-publish.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-publish.yml",
+      "original_sha256": "08a3b23522ab024b609f729c652a9e2cf116ae7d79472efd5e0cfa99f6cc84a9",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-react-native-test-app-integration.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-react-native-test-app-integration.yml",
+      "original_sha256": "922fc0b920b8e61cf0f462300b2989556147a61f705ad15ad0cb0440f9cd96c0",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-test-react-native-macos-init.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-test-react-native-macos-init.yml",
+      "original_sha256": "6f0b3008a79ebf1d6078b5a116a1162f7971f490d5f3ef548b510b7c4bf27d2c",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/monitor-new-issues.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/monitor-new-issues.yml",
+      "original_sha256": "d0f5d0cae9633be2957c0a420d42e0e5c16595cf4e667246a785a53e54802e53",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/needs-attention.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/needs-attention.yml",
+      "original_sha256": "1185ce294fbf4891524f305631fa19d2a0c8ac47d714bfd4dc2b6f92fac7a465",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/nightly.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/nightly.yml",
+      "original_sha256": "04201b41c1eff35db83682c4faff886676ed69c628c0d0df443eec6db16bb89b",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/on-issue-labeled.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/on-issue-labeled.yml",
+      "original_sha256": "3aab826f25d4a714867acdf105d81a9fd9d58072e0558ab6538c88e4e1727fb9",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/prebuild-ios-core.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/prebuild-ios-core.yml",
+      "original_sha256": "701cc9d4ab18071876c42ccc0752c27d838f1f859765efec987e35a5698fae9f",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/prebuild-ios-dependencies.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/prebuild-ios-dependencies.yml",
+      "original_sha256": "a87f3a8ecefb3ad148f09a55fbd774aed09b9ddc0c8bdafa8060e74578d6b223",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/publish-bumped-packages.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/publish-bumped-packages.yml",
+      "original_sha256": "b471ed552fe3c0ad528e3c90a5e6dc0a27f8f6ec541104a255a602732103dd65",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/publish-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/publish-release.yml",
+      "original_sha256": "0b3ff32339b058dbd46c64408b9ba2abf45a98d8987bb0786ae066867ebba830",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/retry-workflow.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/retry-workflow.yml",
+      "original_sha256": "7af244b5923052cdb12507b1a4b45f60e12178ab02c2dbf359e74a9174fc38d4",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/stale-bot.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/stale-bot.yml",
+      "original_sha256": "0b0e05a11d8ec98dd6d9e5169290517b50a235eba6510176573df5a9a1d54263",
+      "fetch_status": "fetched_ok"
+    },
+    {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/test-all.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/test-all.yml",
+      "original_sha256": "ab2fd7e98a105d53493ade8efe1620606e4561505812c8c2747a6f8d49eefc1c",
+      "fetch_status": "fetched_ok"
+    }
+  ],
+  "skipped": [
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/backport.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-apo.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-azure.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-calc-x.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-chartqa.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-claude-code.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-compat.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-examples.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-latest.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-rag.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-spider.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-tinker.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-unit.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/badge-unsloth.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/benchmark.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/dashboard.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-apo.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-azure.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-calc-x.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-chartqa.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-claude-code.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-compat.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-rag.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-spider.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-tinker.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/examples-unsloth.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/issue-comment.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/playground.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/tests-full.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/check-nightly.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/codeql-analysis.yml",
+      "reason": "empty_or_status_404"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/test-libraries-on-nightlies.yml",
+      "reason": "empty_or_status_404"
+    }
+  ],
+  "source_metadata_map": {
+    "microsoft/agent-lightning/.github/workflows/docs.yml": {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/docs.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/docs.yml",
+      "original_sha256": "7013e8bad92f1f40c52f5eec79e3181a8eb5fc3e04b90ac47bf5d3d07b2246c5",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/agent-lightning/.github/workflows/pypi-nightly.yml": {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/pypi-nightly.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/pypi-nightly.yml",
+      "original_sha256": "8f8749d2621d768a71460258b7000d84e94001d8eb27d6685ad54533500a1817",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/agent-lightning/.github/workflows/pypi-release.yml": {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/pypi-release.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/pypi-release.yml",
+      "original_sha256": "a9903851e511308b018ed800479c4cbdc5840ae327283707845af1392416008f",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/agent-lightning/.github/workflows/tests.yml": {
+      "source_repo": "microsoft/agent-lightning",
+      "path": ".github/workflows/tests.yml",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:21.081491+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "source_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/tests.yml",
+      "original_sha256": "8e5a6f51f369fb594b124f8a37b87b981d7762e8d386b73c8bb8965be19364b9",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/autorebase.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/autorebase.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/autorebase.yml",
+      "original_sha256": "9ce249c94908398a1520e821a3d45dbc4f522cd3108f58cc1894967fd126ae56",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/bump-podfile-lock.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/bump-podfile-lock.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/bump-podfile-lock.yml",
+      "original_sha256": "63cd77ebae5722466c8c84d3335f345cdcf398959237fd79f36f8d8bc308c077",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/cache-reaper.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/cache-reaper.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/cache-reaper.yml",
+      "original_sha256": "1f41008c07daaf9f32877bb2143b33275b0c28c3c04edc7fccf9061b16946ce8",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/check-for-reproducer.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/check-for-reproducer.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/check-for-reproducer.yml",
+      "original_sha256": "4de73221d3530d7dc36e4461d9a40a40a34dc17e439e67abad030775bc70181f",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/close-pr.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/close-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/close-pr.yml",
+      "original_sha256": "53de30896e33c2e10938904c78f97a5217a5d8c50879e1b108ff1c1dbf05733d",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/create-draft-release.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/create-draft-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/create-draft-release.yml",
+      "original_sha256": "9bf3e37ce486c7b7d0a0aaaeebc066daac9c49535ca46de4a1d16a0d4554fe33",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/create-release.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/create-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/create-release.yml",
+      "original_sha256": "c54b951e16f531ba65b31dd87903d2286f625997ad63e18cb3fc73a496103365",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/danger-pr.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/danger-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/danger-pr.yml",
+      "original_sha256": "c553a20a135894b425670e46078caaf03a6868dde0d41d07c4bdc58aabb07f4e",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/generate-changelog.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/generate-changelog.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/generate-changelog.yml",
+      "original_sha256": "1618f535dd0c1f5037dd9b09efe2fa66242608a1bdb6866a22cbd9d36fe944c9",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-build-rntester.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-build-rntester.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-build-rntester.yml",
+      "original_sha256": "095dc2b0b8051e9907a6c9c7f2a90e926f6ac984817d6b348af995280b6aaf22",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-build-website.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-build-website.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-build-website.yml",
+      "original_sha256": "b23043483f8716f64da76cb369cde28ebdde3381430524a7559533e2e1bd6199",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-pr.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-pr.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-pr.yml",
+      "original_sha256": "0982f6cebed3ae978d1653734271ff083172fa2f1fc81bea7f8ed8dd566781e8",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-publish.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-publish.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-publish.yml",
+      "original_sha256": "08a3b23522ab024b609f729c652a9e2cf116ae7d79472efd5e0cfa99f6cc84a9",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-react-native-test-app-integration.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-react-native-test-app-integration.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-react-native-test-app-integration.yml",
+      "original_sha256": "922fc0b920b8e61cf0f462300b2989556147a61f705ad15ad0cb0440f9cd96c0",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/microsoft-test-react-native-macos-init.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/microsoft-test-react-native-macos-init.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/microsoft-test-react-native-macos-init.yml",
+      "original_sha256": "6f0b3008a79ebf1d6078b5a116a1162f7971f490d5f3ef548b510b7c4bf27d2c",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/monitor-new-issues.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/monitor-new-issues.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/monitor-new-issues.yml",
+      "original_sha256": "d0f5d0cae9633be2957c0a420d42e0e5c16595cf4e667246a785a53e54802e53",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/needs-attention.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/needs-attention.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/needs-attention.yml",
+      "original_sha256": "1185ce294fbf4891524f305631fa19d2a0c8ac47d714bfd4dc2b6f92fac7a465",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/nightly.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/nightly.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/nightly.yml",
+      "original_sha256": "04201b41c1eff35db83682c4faff886676ed69c628c0d0df443eec6db16bb89b",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/on-issue-labeled.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/on-issue-labeled.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/on-issue-labeled.yml",
+      "original_sha256": "3aab826f25d4a714867acdf105d81a9fd9d58072e0558ab6538c88e4e1727fb9",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/prebuild-ios-core.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/prebuild-ios-core.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/prebuild-ios-core.yml",
+      "original_sha256": "701cc9d4ab18071876c42ccc0752c27d838f1f859765efec987e35a5698fae9f",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/prebuild-ios-dependencies.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/prebuild-ios-dependencies.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/prebuild-ios-dependencies.yml",
+      "original_sha256": "a87f3a8ecefb3ad148f09a55fbd774aed09b9ddc0c8bdafa8060e74578d6b223",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/publish-bumped-packages.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/publish-bumped-packages.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/publish-bumped-packages.yml",
+      "original_sha256": "b471ed552fe3c0ad528e3c90a5e6dc0a27f8f6ec541104a255a602732103dd65",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/publish-release.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/publish-release.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/publish-release.yml",
+      "original_sha256": "0b3ff32339b058dbd46c64408b9ba2abf45a98d8987bb0786ae066867ebba830",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/retry-workflow.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/retry-workflow.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/retry-workflow.yml",
+      "original_sha256": "7af244b5923052cdb12507b1a4b45f60e12178ab02c2dbf359e74a9174fc38d4",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/stale-bot.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/stale-bot.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/stale-bot.yml",
+      "original_sha256": "0b0e05a11d8ec98dd6d9e5169290517b50a235eba6510176573df5a9a1d54263",
+      "fetch_status": "fetched_ok"
+    },
+    "microsoft/react-native-macos/.github/workflows/test-all.yml": {
+      "source_repo": "microsoft/react-native-macos",
+      "path": ".github/workflows/test-all.yml",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "licence": "MIT",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "licence_verified_at": "2026-12-13T13:16:38.437595+00:00",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "source_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/test-all.yml",
+      "original_sha256": "ab2fd7e98a105d53493ade8efe1620606e4561505812c8c2747a6f8d49eefc1c",
+      "fetch_status": "fetched_ok"
+    }
+  }
+}

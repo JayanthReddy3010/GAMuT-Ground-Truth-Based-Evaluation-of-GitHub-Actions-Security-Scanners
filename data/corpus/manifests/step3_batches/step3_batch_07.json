@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_07",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:35.568394+00:00",
+  "completed_at": "2026-12-15T12:17:36.046085+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0930",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/checkov.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 635,
+      "variant_id": 1799,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0931",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/codeql.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 636,
+      "variant_id": 1800,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0932",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/dependency-review-action.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 637,
+      "variant_id": 1801,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0933",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/gh-pages.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 638,
+      "variant_id": 1802,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0934",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/merge-prevention.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 639,
+      "variant_id": 1803,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0935",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/powershell.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 640,
+      "variant_id": 1804,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0936",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/pre-commit.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 641,
+      "variant_id": 1805,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0937",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/pull-request-lint.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 642,
+      "variant_id": 1806,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0938",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/python.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 643,
+      "variant_id": 1807,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0942",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/scanners.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 644,
+      "variant_id": 1808,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0943",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/scorecard-analysis.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 645,
+      "variant_id": 1809,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0944",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/semgrep.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 646,
+      "variant_id": 1810,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0945",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/stale.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 647,
+      "variant_id": 1811,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0946",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/trivy.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 648,
+      "variant_id": 1812,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0947",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/typescript.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 649,
+      "variant_id": 1813,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0961",
+      "repo": "cisco/ChezScheme",
+      "workflow_path": ".github/workflows/ci.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 650,
+      "variant_id": 1814,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1277",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/autoclose.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 651,
+      "variant_id": 1815,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1278",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/build-pull-request.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 652,
+      "variant_id": 1816,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1279",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/build-release.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 653,
+      "variant_id": 1817,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1280",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 654,
+      "variant_id": 1818,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1281",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/index-io-backward-compatibility.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 655,
+      "variant_id": 1819,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1282",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/nightly.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 656,
+      "variant_id": 1820,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1283",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/publish-docs.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 657,
+      "variant_id": 1821,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1284",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/retry_build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 658,
+      "variant_id": 1822,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1285",
+      "repo": "facebookresearch/faiss",
+      "workflow_path": ".github/workflows/update-doxygen.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 659,
+      "variant_id": 1823,
+      "canonical_workflow_id": null
+    }
+  ]
+}

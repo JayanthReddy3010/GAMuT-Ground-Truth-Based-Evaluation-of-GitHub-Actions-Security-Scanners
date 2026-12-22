@@ -1,0 +1,13 @@
+name: Synthetic PR Lint Check
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@main
+    - name: Run linter
+      run: echo "Running lint checks"

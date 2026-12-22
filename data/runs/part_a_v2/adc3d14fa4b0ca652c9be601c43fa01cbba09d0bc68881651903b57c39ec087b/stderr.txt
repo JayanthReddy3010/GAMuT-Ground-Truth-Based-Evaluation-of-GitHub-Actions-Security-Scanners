@@ -1,0 +1,2 @@
+[90m8:07PM[0m [32mINF[0m [1mscanned ~553 bytes (553 bytes) in 9.74ms[0m
+[90m8:07PM[0m [33mWRN[0m [1mleaks found: 1[0m

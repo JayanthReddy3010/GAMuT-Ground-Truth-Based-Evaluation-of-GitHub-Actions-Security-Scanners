@@ -1,0 +1,2417 @@
+{
+  "catalog_csv": "data/corpus/manifests/sparkrew_workflow_diversity_features.csv",
+  "total_catalog_workflows": 2722,
+  "total_catalog_repos": 388,
+  "repos_checked": 15,
+  "eligible_repos_count": 12,
+  "rejected_repos_count": 3,
+  "unverified_remaining_repos_count": 373,
+  "eligible_workflows_in_checked_repos": 515,
+  "checked_repos": [
+    {
+      "repo": "microsoft/promptflow",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/promptflow",
+      "default_branch": "main",
+      "commit_sha": "33a68c9d3cf349d7fdfad1f41969af27543c0406",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/promptflow/33a68c9d3cf349d7fdfad1f41969af27543c0406/LICENSE",
+      "verified_at": "2026-12-13T13:15:44.376670+00:00"
+    },
+    {
+      "repo": "Azure/azure-rest-api-specs",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/Azure/azure-rest-api-specs",
+      "default_branch": "main",
+      "commit_sha": "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5",
+      "license_file_ref": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/99aa1b09f5ef59e56dedd40d56a1c76c756afcb5/LICENSE",
+      "verified_at": "2026-12-13T13:15:47.442860+00:00"
+    },
+    {
+      "repo": "Tencent/ncnn",
+      "spdx_license": "NOASSERTION",
+      "eligible": false,
+      "reason": "unverified_or_missing_license:NOASSERTION",
+      "evidence_url": "https://api.github.com/repos/Tencent/ncnn",
+      "default_branch": "master",
+      "commit_sha": null,
+      "license_file_ref": null,
+      "verified_at": "2026-12-13T13:16:00.479314+00:00"
+    },
+    {
+      "repo": "Azure/Azure-Sentinel",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/Azure/Azure-Sentinel",
+      "default_branch": "master",
+      "commit_sha": "0309771b45f2d8438867be84061f0a4163aad081",
+      "license_file_ref": "https://raw.githubusercontent.com/Azure/Azure-Sentinel/0309771b45f2d8438867be84061f0a4163aad081/LICENSE",
+      "verified_at": "2026-12-13T13:16:00.936582+00:00"
+    },
+    {
+      "repo": "aws/aws-cdk",
+      "spdx_license": "Apache-2.0",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/aws/aws-cdk",
+      "default_branch": "main",
+      "commit_sha": "2b5c370074944b5f199df53ae27f5ee52dc34628",
+      "license_file_ref": "https://raw.githubusercontent.com/aws/aws-cdk/2b5c370074944b5f199df53ae27f5ee52dc34628/LICENSE",
+      "verified_at": "2026-12-13T13:16:02.726235+00:00"
+    },
+    {
+      "repo": "microsoft/onnxruntime",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/onnxruntime",
+      "default_branch": "main",
+      "commit_sha": "b416cef17b4ee8f43ecc933c69fbd001a74a6ac1",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/onnxruntime/b416cef17b4ee8f43ecc933c69fbd001a74a6ac1/LICENSE",
+      "verified_at": "2026-12-13T13:16:04.567079+00:00"
+    },
+    {
+      "repo": "Tencent/Hippy",
+      "spdx_license": "Apache-2.0",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/Tencent/Hippy",
+      "default_branch": "main",
+      "commit_sha": "673984dd3890708b83e3a5daa93d738bc7f2ba8a",
+      "license_file_ref": "https://raw.githubusercontent.com/Tencent/Hippy/673984dd3890708b83e3a5daa93d738bc7f2ba8a/LICENSE",
+      "verified_at": "2026-12-13T13:16:06.640502+00:00"
+    },
+    {
+      "repo": "google/or-tools",
+      "spdx_license": "Apache-2.0",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/google/or-tools",
+      "default_branch": "main",
+      "commit_sha": "c678df2f12bf24f6c9d7a227f207a8f9b9b44c89",
+      "license_file_ref": "https://raw.githubusercontent.com/google/or-tools/c678df2f12bf24f6c9d7a227f207a8f9b9b44c89/LICENSE",
+      "verified_at": "2026-12-13T13:16:18.407484+00:00"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/agent-lightning",
+      "default_branch": "main",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/LICENSE",
+      "verified_at": "2026-12-13T13:16:21.081491+00:00"
+    },
+    {
+      "repo": "aws/karpenter-provider-aws",
+      "spdx_license": "Apache-2.0",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/aws/karpenter-provider-aws",
+      "default_branch": "main",
+      "commit_sha": "0d26bcdd78222a419ae64f637ecc016f4258ed17",
+      "license_file_ref": "https://raw.githubusercontent.com/aws/karpenter-provider-aws/0d26bcdd78222a419ae64f637ecc016f4258ed17/LICENSE",
+      "verified_at": "2026-12-13T13:16:22.741440+00:00"
+    },
+    {
+      "repo": "microsoft/genaiscript",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/genaiscript",
+      "default_branch": "main",
+      "commit_sha": "58c3659578fbd9f3fb332a14dd462ae0412880fb",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/genaiscript/58c3659578fbd9f3fb332a14dd462ae0412880fb/LICENSE",
+      "verified_at": "2026-12-13T13:16:24.474055+00:00"
+    },
+    {
+      "repo": "microsoft/msquic",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/msquic",
+      "default_branch": "main",
+      "commit_sha": "52cd4a7521c767edb4f94407e45c4f8db59e017d",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/msquic/52cd4a7521c767edb4f94407e45c4f8db59e017d/LICENSE",
+      "verified_at": "2026-12-13T13:16:36.473880+00:00"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "spdx_license": "MIT",
+      "eligible": true,
+      "reason": "permissive_spdx_and_license_file_verified",
+      "evidence_url": "https://api.github.com/repos/microsoft/react-native-macos",
+      "default_branch": "main",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "license_file_ref": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/LICENSE",
+      "verified_at": "2026-12-13T13:16:38.437595+00:00"
+    },
+    {
+      "repo": "NVIDIA/cccl",
+      "spdx_license": "NOASSERTION",
+      "eligible": false,
+      "reason": "unverified_or_missing_license:NOASSERTION",
+      "evidence_url": "https://api.github.com/repos/NVIDIA/cccl",
+      "default_branch": "main",
+      "commit_sha": null,
+      "license_file_ref": null,
+      "verified_at": "2026-12-13T13:16:40.184082+00:00"
+    },
+    {
+      "repo": "NVIDIA/Megatron-LM",
+      "spdx_license": "NOASSERTION",
+      "eligible": false,
+      "reason": "unverified_or_missing_license:NOASSERTION",
+      "evidence_url": "https://api.github.com/repos/NVIDIA/Megatron-LM",
+      "default_branch": "main",
+      "commit_sha": null,
+      "license_file_ref": null,
+      "verified_at": "2026-12-13T13:16:40.667059+00:00"
+    }
+  ],
+  "unverified_remaining": [
+    {
+      "repo": "facebook/react-native",
+      "workflow_count": 25,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/react",
+      "workflow_count": 24,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode-cpptools",
+      "workflow_count": 24,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/mcp",
+      "workflow_count": 23,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/retina",
+      "workflow_count": 23,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/s2n-tls",
+      "workflow_count": 22,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/cpu_features",
+      "workflow_count": 22,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/tdesign",
+      "workflow_count": 21,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/cinder",
+      "workflow_count": 21,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Microsoft365DSC",
+      "workflow_count": 20,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/agent-framework",
+      "workflow_count": 20,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/semantic-kernel",
+      "workflow_count": 20,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_count": 19,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/azurelinux",
+      "workflow_count": 19,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/ebpf-for-windows",
+      "workflow_count": 19,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "IBM/mcp-context-forge",
+      "workflow_count": 18,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/adk-python",
+      "workflow_count": 18,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/magika",
+      "workflow_count": 18,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Generative-AI-for-beginners-dotnet",
+      "workflow_count": 18,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "workflow_count": 18,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-nio",
+      "workflow_count": 17,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/fluentui",
+      "workflow_count": 17,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "workflow_count": 17,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/cherry-markdown",
+      "workflow_count": 16,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/docusaurus",
+      "workflow_count": 16,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/lexical",
+      "workflow_count": 16,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/osv-scanner",
+      "workflow_count": 16,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/FluidFramework",
+      "workflow_count": 16,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/pyrefly",
+      "workflow_count": 15,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/perfetto",
+      "workflow_count": 15,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/SynapseML",
+      "workflow_count": 15,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode-python",
+      "workflow_count": 15,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/windows-rs",
+      "workflow_count": 15,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/cuda-python",
+      "workflow_count": 14,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_count": 14,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/LightGBM",
+      "workflow_count": 14,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/bicep",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "IBM/sarama",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/amazon-eks-ami",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/gluonts",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/mountpoint-s3",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/sapling",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/velox",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/go-containerregistry",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/DirectXTK",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/DirectXTex",
+      "workflow_count": 13,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/amazon-vpc-cni-k8s",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-cli",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-lambda-rust-runtime",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sam-cli",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-pandas",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/xformers",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/benchmark",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/mtail",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/autogen",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/kiota",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode",
+      "workflow_count": 12,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/langextract",
+      "workflow_count": 11,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/osv.dev",
+      "workflow_count": 11,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/poml",
+      "workflow_count": 11,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-cli",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/NeMo-Retriever",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/TensorRT-LLM",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/garak",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/puerts",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-go-v2",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-js-v3",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-php",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/agent-squad",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/Ax",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/hermes",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/zstd",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/A2UI",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/oss-fuzz",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/graphrag",
+      "workflow_count": 10,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/Model-Optimizer",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/TransformerEngine",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-ruby",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/jsii",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/aws-lambda-web-adapter",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/yoga",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/faiss",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/fonts",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/tunix",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/garnet",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/typespec",
+      "workflow_count": 9,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/nvidia-container-toolkit",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/physicsnemo",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/container",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/amazon-bedrock-agentcore-samples",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/aws-sdk-rust",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/openzl",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/rocksdb",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/zx",
+      "workflow_count": 8,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-sdk-for-python",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/pkl",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-cpp",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/copilot-cli",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/folly",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/OpenSK",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/XNNPACK",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/adk-samples",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/brotli",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/filament",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/re2",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/zerocopy",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/TypeScript-Website",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/WSL",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/azure-pipelines-tasks",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/azuredatastudio",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/fluentui-system-icons",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/playwright-dotnet",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/pxt",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/react-native-windows",
+      "workflow_count": 7,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-sdk-for-js",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/warp",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/TNN",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/fbthrift",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/accompanist",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/flatbuffers",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gson",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gvisor",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/libphonenumber",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/security-research",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/timesketch",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/trillian",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/PowerToys",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Windows-driver-samples",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/presidio",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "workflow_count": 6,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-sdk-for-java",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-sdk-for-net",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/TensorRT",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/cutlass",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/containerization",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-protobuf",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/amazon-ecs-agent",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/eks-anywhere",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/sagemaker-python-sdk",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/serverless-application-model",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/amazon-ecr-credential-helper",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/llrt",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/proxygen",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/react-strict-dom",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/redex",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/relay",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/watchman",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/hydra",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/clusterfuzz",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/comprehensive-rust",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/draco",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/generative-ai-docs",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/mozc",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/wireit",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/AirSim",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/FLAML",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/GSL",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Web-Dev-For-Beginners",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/generative-ai-for-beginners",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/mcp",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/pyright",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vcpkg",
+      "workflow_count": 5,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/PyRIT",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/gpu-operator",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/stdexec",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/spring-cloud-tencent",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-lambda-go",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-js",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/jscodeshift",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/litho",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/metro",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/wangle",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/AITemplate",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/detectron2",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/cadvisor",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/earthengine-api",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/flax",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/highway",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/jsonnet",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/sentencepiece",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/syzkaller",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/tamperchrome",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/tsunami-security-scanner",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/CsWin32",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/RD-Agent",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/debugpy",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/fluentui-blazor",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/magentic-ui",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/playwright-python",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/pylance-release",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/typescript-go",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode-copilot-chat",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/winget-cli",
+      "workflow_count": 4,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/AKS",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/autorest",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-functions-host",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-powershell",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/axlearn",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-log",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/aws-sdk-java",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/buck2",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/fresco",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/igl",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/infer",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/pyre-check",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/audiocraft",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/fairseq",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/mmf",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/nevergrad",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/breakpad",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/closure-compiler",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/differential-privacy",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/ksp",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/model-viewer",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/yapf",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/DirectXShaderCompiler",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/ML-For-Beginners",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Microsoft.IO.RecyclableMemoryStream",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Olive",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/PTVS",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Security-101",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/TypeChat",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/fast",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/litebox",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/terminal",
+      "workflow_count": 3,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/Azurite",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "IBM/plex",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/DALI",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/AI-Infra-Guard",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/Shadow",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/libpag",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/xLua",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/chalice",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/deequ",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/facebook-android-sdk",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/facebook-ios-sdk",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/prophet",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/react-native-website",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/stylex",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/below",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/katran",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/AugLy",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/blt",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/fairscale",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/flow_matching",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/habitat-lab",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/vjepa2",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/adk-go",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/autocxx",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/bloaty",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/brax",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/clasp",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/copybara",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/dagger",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/docsy",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/error-prone",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/go-github",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/go-querystring",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/google-java-format",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/grr",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gts",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/guava",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/oboe",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/pytype",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/snappy",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/tarpc",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/AI-For-Beginners",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/LLMLingua",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/RulesEngine",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/TinyTroupe",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/VFSForGit",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/ai-agents-for-beginners",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/call-center-ai",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/clarity",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/code-with-engineering-playbook",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/edit",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/inshellisense",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/kernel-memory",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/microsoft-ui-xaml",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/monaco-editor",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/perfview",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/playwright-mcp",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/rushstack",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/tsyringe",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode-extension-samples",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/wil",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/winget-pkgs",
+      "workflow_count": 2,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Azure/azure-quickstart-templates",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "NVIDIA/Isaac-GR00T",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/Tendis",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/WeKnora",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/tmagic-editor",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "Tencent/wujie",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/embedding-atlas",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/foundationdb",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/password-manager-resources",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-algorithms",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-argument-parser",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-async-algorithms",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "apple/swift-collections",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "aws/containers-roadmap",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/aws-well-architected-labs",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "awslabs/git-secrets",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "cisco/ChezScheme",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "cisco/openh264",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/FBRetainCycleDetector",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/Haxl",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/duckling",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/flow",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/hhvm",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/idb",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/mcrouter",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebook/memlab",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookincubator/oomd",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/Kats",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/Pearl",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/dinov2",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/dinov3",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/fvcore",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/habitat-sim",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/omnilingual-asr",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/pytorch3d",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/sam-audio",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "facebookresearch/sam3",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/auto",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/automl",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/bindiff",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/boringssl",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/cel-spec",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gemma.cpp",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gnostic",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/go-cloud",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/go-cmp",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/gops",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/guice",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/j2objc",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/jimfs",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/material-design-icons",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/nsjail",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/open-location-code",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/pprof",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/python-fire",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/recaptcha",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/s2geometry",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/seesaw",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/shaderc",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/starlark-go",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/truth",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "google/wuffs",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Detours",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/Mastering-GitHub-Copilot-for-Paired-Programming",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/ProcDump-for-Linux",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/ProcMon-for-Linux",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/STL",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/SandDance",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/SysmonForLinux",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/TRELLIS",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/UFO",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/WPF-Samples",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/WindowsAppSDK",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/calculator",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/codetour",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/data-formulator",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/hummingbird",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/promptbench",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/restler-fuzzer",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/sudo",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/tsdoc",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/verona",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    },
+    {
+      "repo": "microsoft/vscode-pull-request-github",
+      "workflow_count": 1,
+      "eligible": false,
+      "reason": "unverified_api_budget_limit"
+    }
+  ]
+}

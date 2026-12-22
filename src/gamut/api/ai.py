@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -366,18 +365,14 @@ def explain_why_missed(
     exec_status = mut_exec.status if mut_exec else "unknown"
     is_exec_failure = exec_status in ("failed", "timed_out", "incomplete", "unsupported", "skipped")
 
+    from gamut.config import resolve_storage_path
+
     hard_v = db.get(Variant, case.hardened_variant_id)
     mut_v = db.get(Variant, case.mutant_variant_id)
-    hard_txt = (
-        Path(hard_v.storage_path).read_text(encoding="utf-8")
-        if hard_v and Path(hard_v.storage_path).is_file()
-        else ""
-    )
-    mut_txt = (
-        Path(mut_v.storage_path).read_text(encoding="utf-8")
-        if mut_v and Path(mut_v.storage_path).is_file()
-        else ""
-    )
+    hard_p = resolve_storage_path(hard_v.storage_path) if hard_v and hard_v.storage_path else None
+    mut_p = resolve_storage_path(mut_v.storage_path) if mut_v and mut_v.storage_path else None
+    hard_txt = hard_p.read_text(encoding="utf-8") if hard_p and hard_p.is_file() else ""
+    mut_txt = mut_p.read_text(encoding="utf-8") if mut_p and mut_p.is_file() else ""
     diff_txt = _unified_diff(hard_txt, mut_txt, "hardened.yml", "mutant.yml")
 
     cap = db.scalars(

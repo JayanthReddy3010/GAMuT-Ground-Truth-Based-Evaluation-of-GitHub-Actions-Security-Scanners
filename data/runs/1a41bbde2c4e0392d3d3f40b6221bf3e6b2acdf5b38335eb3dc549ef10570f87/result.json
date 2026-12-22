@@ -1,0 +1,1 @@
+[{"message":"property \"target\" is not defined in object type {}","filepath":".github/workflows/codeql.yml","line":47,"column":30,"kind":"expression","snippet":"        DISPATCH_TARGET: ${{ github.event.inputs.target }}\n                             ^~~~~~~~~~~~~~~~~~~~~~~~~~","end_column":55}]

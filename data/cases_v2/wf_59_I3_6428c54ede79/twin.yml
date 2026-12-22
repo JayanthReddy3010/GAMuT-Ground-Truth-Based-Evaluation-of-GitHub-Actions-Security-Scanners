@@ -1,0 +1,15 @@
+name: Synthetic Issue Comment Docs Preview
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Check docs links
+      run: "echo \"Checking documentation links\"\nSAFE_VAL=\"$(printf '%s' \"$COMMENT_BODY\" | tr '\\r\\n' '  ')\"\n{\n  echo \"VAL<<EOF_GAMUT_SAFE_VALUE\"\n  printf '%s\\n' \"$SAFE_VAL\"\n  echo \"EOF_GAMUT_SAFE_VALUE\"\n} >> \"$GITHUB_ENV\""
+      env:
+        COMMENT_BODY: ${{ github.event.comment.body }}

@@ -1,0 +1,14 @@
+name: Synthetic Issue Comment Triage
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  issues: read
+  contents: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@main
+    - name: Inspect comment
+      run: echo "Triaging issue comment"

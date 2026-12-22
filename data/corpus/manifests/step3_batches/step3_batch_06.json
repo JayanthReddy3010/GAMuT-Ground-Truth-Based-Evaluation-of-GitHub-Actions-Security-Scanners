@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_06",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:35.174286+00:00",
+  "completed_at": "2026-12-15T12:17:35.566356+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0719",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/stale-issue.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 610,
+      "variant_id": 1774,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0819",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_aws_kms_tls_auth.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 611,
+      "variant_id": 1775,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0820",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_compliance.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 612,
+      "variant_id": 1776,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0821",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_freebsd.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 613,
+      "variant_id": 1777,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0822",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_linting.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 614,
+      "variant_id": 1778,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0823",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_openbsd.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 615,
+      "variant_id": 1779,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0824",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_pr_title.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 616,
+      "variant_id": 1780,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0825",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/ci_rust.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 617,
+      "variant_id": 1781,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0826",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/codebuild.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 618,
+      "variant_id": 1782,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0828",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/dashboard.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 619,
+      "variant_id": 1783,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0829",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/dependencies.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 620,
+      "variant_id": 1784,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0830",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/docs.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 621,
+      "variant_id": 1785,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0831",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/gha_osx_tests.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 622,
+      "variant_id": 1786,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0832",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/policy_snapshot.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 623,
+      "variant_id": 1787,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0833",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/private_sync.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 624,
+      "variant_id": 1788,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0834",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/proof_ci.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 625,
+      "variant_id": 1789,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0835",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/regression_ci.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 626,
+      "variant_id": 1790,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0836",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/seccomp.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 627,
+      "variant_id": 1791,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0837",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/stale.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 628,
+      "variant_id": 1792,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0838",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/team_label.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 629,
+      "variant_id": 1793,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0839",
+      "repo": "aws/s2n-tls",
+      "workflow_path": ".github/workflows/usage_guide.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 630,
+      "variant_id": 1794,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0926",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/bandit.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 631,
+      "variant_id": 1795,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0927",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/cfn_nag.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 632,
+      "variant_id": 1796,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0928",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/check-gh-pages-builds.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 633,
+      "variant_id": 1797,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0929",
+      "repo": "awslabs/mcp",
+      "workflow_path": ".github/workflows/check-license-header.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 634,
+      "variant_id": 1798,
+      "canonical_workflow_id": null
+    }
+  ]
+}

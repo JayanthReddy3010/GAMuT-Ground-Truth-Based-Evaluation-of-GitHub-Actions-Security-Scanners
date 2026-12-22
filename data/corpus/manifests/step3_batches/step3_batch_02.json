@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_02",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:32.864298+00:00",
+  "completed_at": "2026-12-15T12:17:33.515702+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0158",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/docker-multiplatform.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 510,
+      "variant_id": 1674,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0160",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/docker-scan.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 511,
+      "variant_id": 1675,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0162",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/license-check.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 512,
+      "variant_id": 1676,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0163",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/lint-web.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 513,
+      "variant_id": 1677,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0164",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/lint.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 514,
+      "variant_id": 1678,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0165",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/linting-full.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 515,
+      "variant_id": 1679,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0167",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/pytest.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 516,
+      "variant_id": 1680,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0168",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/python-package.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 517,
+      "variant_id": 1681,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0171",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/vitest.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 518,
+      "variant_id": 1682,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0174",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/apidiff.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 519,
+      "variant_id": 1683,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0175",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/cache-cleanup.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 520,
+      "variant_id": 1684,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0176",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/ci.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 521,
+      "variant_id": 1685,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0177",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/codeql-analysis.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 522,
+      "variant_id": 1686,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0178",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/dependency-review.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 523,
+      "variant_id": 1687,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0179",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/fuzz.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 524,
+      "variant_id": 1688,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0180",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/fvt-main.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 525,
+      "variant_id": 1689,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0181",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/fvt-pr.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 526,
+      "variant_id": 1690,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0182",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/fvt.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 527,
+      "variant_id": 1691,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0183",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/i386.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 528,
+      "variant_id": 1692,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0184",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/renovate-config.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 529,
+      "variant_id": 1693,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0185",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/scorecard.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 530,
+      "variant_id": 1694,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0186",
+      "repo": "IBM/sarama",
+      "workflow_path": ".github/workflows/stale.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 531,
+      "variant_id": 1695,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0288",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/bandit.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 532,
+      "variant_id": 1696,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0289",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/build-docs.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 533,
+      "variant_id": 1697,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0290",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/build-wheel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 534,
+      "variant_id": 1698,
+      "canonical_workflow_id": null
+    }
+  ]
+}

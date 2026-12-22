@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/pull-request-lint.yml",
+      "reference": {
+        "file": "/work/.github/workflows/pull-request-lint.yml",
+        "line": 25,
+        "column": 13,
+        "repository": "amannn/action-semantic-pull-request",
+        "ref": "main",
+        "original": "amannn/action-semantic-pull-request@main",
+        "source_text": "amannn/action-semantic-pull-request@main",
+        "start_offset": 449,
+        "end_offset": 489,
+        "scalar_end_offset": 489,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `amannn/action-semantic-pull-request@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list amannn/action-semantic-pull-request' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference amannn/action-semantic-pull-request@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin amannn/action-semantic-pull-request@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

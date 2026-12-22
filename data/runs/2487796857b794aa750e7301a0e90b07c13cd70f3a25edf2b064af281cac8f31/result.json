@@ -1,0 +1,188 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 15,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 288,
+        "end_offset": 309,
+        "scalar_end_offset": 309,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 23,
+        "column": 13,
+        "repository": "codecov/codecov-action",
+        "ref": "v5",
+        "original": "codecov/codecov-action@v5",
+        "source_text": "codecov/codecov-action@v5",
+        "start_offset": 523,
+        "end_offset": 548,
+        "scalar_end_offset": 548,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `codecov/codecov-action@v5`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v5' is not found on GitHub. Try 'scharf list codecov/codecov-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference codecov/codecov-action@v5 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin codecov/codecov-action@v5 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 30,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 741,
+        "end_offset": 762,
+        "scalar_end_offset": 762,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 39,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 991,
+        "end_offset": 1012,
+        "scalar_end_offset": 1012,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 48,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 1234,
+        "end_offset": 1255,
+        "scalar_end_offset": 1255,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/ci.yaml",
+      "reference": {
+        "file": "/work/.github/workflows/ci.yaml",
+        "line": 57,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 1479,
+        "end_offset": 1500,
+        "scalar_end_offset": 1500,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 6
+}

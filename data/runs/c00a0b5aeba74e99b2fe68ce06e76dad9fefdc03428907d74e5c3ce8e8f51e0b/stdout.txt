@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":".github/workflows/release-checks.yaml","line":40,"column":936,"kind":"expression-injection","snippet":"        CURRENT_SMITHY_RS_VERSION=$(jq -r \".dependencies.smithyRsVersion\" config.json)","end_column":936}]

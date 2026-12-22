@@ -24,26 +24,20 @@ frontend/playwright-report/
 node_modules/
 dist/
 
-# Protected GAMuT benchmark data, raw evidence, corpora & local results
-data/bases/
-data/audit/
-data/cases/wf_*
-data/cases_v2/
-data/corpus/
-data/runs/
-data/lab/
+# Fetched third-party rules, runtime uploads & staging artifacts
 data/semgrep_rules/
 data/uploads/
-/results/
 review_upload/
 
-# Archives, database dumps & logs
+# Archives, database dumps & logs (preserve benchmark evidence under data/runs/)
 *.zip
 *.tar.gz
 *.sql
+!src/gamut/db/sql/*.sql
 *.dump
 *.bak
 *.log
+!data/runs/**/*.log
 
 # OS & IDE
 .DS_Store

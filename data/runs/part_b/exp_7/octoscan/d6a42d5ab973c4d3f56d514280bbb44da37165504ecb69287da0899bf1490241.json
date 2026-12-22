@@ -1,0 +1,4 @@
+Usage:
+	octoscan scan [options] --list-rules
+	octoscan scan [options] <target>
+	octoscan scan [options] <target> [--debug-rules --filter-triggers=<triggers> --filter-run --ignore=<pattern> ((--disable-rules | --enable-rules ) <rules>) --config-file <config>]

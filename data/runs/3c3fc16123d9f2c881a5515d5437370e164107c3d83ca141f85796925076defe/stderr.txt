@@ -1,0 +1,20 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file tracked by git with 14 Code rules:
+  Scanning 1 file with 11 yaml rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 3 (3 blocking)
+ • Rules run: 11
+ • Targets scanned: 1
+ • Parsed lines: ~97.9%
+ • No ignore information available
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 11 rules on 1 file: 3 findings.
