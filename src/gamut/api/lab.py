@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -411,11 +410,15 @@ def list_operators(
             .order_by(Variant.id.asc())
             .limit(1)
         ).first()
-        if var is not None and Path(var.storage_path).is_file():
-            txt = Path(var.storage_path).read_text(encoding="utf-8")
-            _, pr = parse_safe_yaml(txt)
-            if pr.passed:
-                wf_yaml = txt
+        if var is not None:
+            from gamut.config import resolve_storage_path
+
+            vp = resolve_storage_path(var.storage_path)
+            if vp.is_file():
+                txt = vp.read_text(encoding="utf-8")
+                _, pr = parse_safe_yaml(txt)
+                if pr.passed:
+                    wf_yaml = txt
 
     items: list[dict[str, Any]] = []
     for op_id in sorted(OPERATORS.keys()):

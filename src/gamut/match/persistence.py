@@ -115,9 +115,9 @@ def _read_yaml_text(variant: Variant | None) -> str | None:
     if variant is None:
         return None
     if variant.storage_path:
-        p = Path(variant.storage_path)
-        if not p.is_absolute():
-            p = Path(__file__).resolve().parents[3] / p
+        from gamut.config import resolve_storage_path
+
+        p = resolve_storage_path(variant.storage_path)
         if p.is_file():
             return p.read_bytes().decode("utf-8")
     return getattr(variant, "content", None)

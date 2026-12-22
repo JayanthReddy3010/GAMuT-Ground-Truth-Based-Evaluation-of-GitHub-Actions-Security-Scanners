@@ -7,7 +7,6 @@ import hashlib
 import io
 import json
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
@@ -392,7 +391,10 @@ def create_experiment(
             .order_by(Variant.id.asc())
             .limit(1)
         ).first()
-        if orig_var is None or not Path(orig_var.storage_path).is_file():
+        from gamut.config import resolve_storage_path
+
+        orig_path = resolve_storage_path(orig_var.storage_path) if orig_var is not None else None
+        if orig_var is None or orig_path is None or not orig_path.is_file():
             raise HTTPException(
                 status_code=404,
                 detail={
@@ -401,7 +403,7 @@ def create_experiment(
                     "details": {},
                 },
             )
-        wf_yaml = Path(orig_var.storage_path).read_text(encoding="utf-8")
+        wf_yaml = orig_path.read_text(encoding="utf-8")
         try:
             artifact = generate_mutation(
                 workflow_yaml=wf_yaml,
