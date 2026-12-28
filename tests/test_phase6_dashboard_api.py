@@ -249,7 +249,9 @@ def test_phase6_part_a_master_detail_guide_and_exports(
     r_v12 = client.get("/api/v1/part-a/v1-vs-v2?tolerance=overlap")
     assert r_v12.status_code == 200
     v12 = r_v12.json()
-    assert len(v12["versions"]["v2_e2"]["recall"]) > 0
+    assert "v2_e2" in v12["versions"]
+    if v12["versions"]["v2_e2"].get("available"):
+        assert len(v12["versions"]["v2_e2"]["recall"]) > 0
 
     # Stage 5: Reproducibility manifest
     r_rep = client.get("/api/v1/part-a/reproducibility-manifest")

@@ -73,10 +73,12 @@ class PartAWorkflowCasesResponse(BaseModel):
 
 
 def _read_variant_text(session: Session, variant_id: int) -> str:
+    from gamut.config import resolve_storage_path
+
     var = session.get(Variant, variant_id)
     if var is None or not var.storage_path:
         return ""
-    p = Path(var.storage_path)
+    p = resolve_storage_path(var.storage_path)
     if not p.is_file():
         return ""
     return p.read_text(encoding="utf-8", errors="replace")

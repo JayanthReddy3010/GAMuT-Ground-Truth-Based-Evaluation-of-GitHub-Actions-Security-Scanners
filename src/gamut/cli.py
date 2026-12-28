@@ -12,6 +12,9 @@ from pathlib import Path
 from sqlalchemy import select, text
 
 from gamut import __version__
+from gamut.ai.embeddings import get_embedding_provider
+from gamut.ai.indexer import index_retrieval_corpus
+from gamut.config import PROJECT_ROOT
 from gamut.db.engine import create_admin_engine, create_app_engine, make_session_factory
 from gamut.db.models.execution import Execution
 from gamut.db.models.ops import Experiment, Job
@@ -271,7 +274,51 @@ def build_parser() -> argparse.ArgumentParser:
     met.add_argument("--tolerance", default="overlap", choices=list(ALLOWED_TOLERANCES))
     met.add_argument("--seed", type=int, default=DEFAULT_BOOTSTRAP_SEED)
     met.add_argument("--replicates", type=int, default=DEFAULT_BOOTSTRAP_REPLICATES)
+
+    aix = sub.add_parser("ai-index", help="Index allowlisted docs and evidence for Stage D RAG")
+    aix.add_argument("--no-db", action="store_true", help="Skip DB workflow/case/finding summaries")
+    aix.add_argument(
+        "--no-embeddings",
+        action="store_true",
+        help="Skip local embedding generation (FTS-only index)",
+    )
     return parser
+
+
+def _cmd_ai_index(*, include_db: bool, use_embeddings: bool) -> int:
+    provider = None
+    if use_embeddings:
+        provider, status = get_embedding_provider()
+        if provider is None and status.reason:
+            print(
+                f"Embedding unavailable ({status.reason}); indexing lexical FTS only.",
+                file=sys.stderr,
+            )
+    engine = create_app_engine()
+    try:
+        with make_session_factory(engine).begin() as session:
+            summary = index_retrieval_corpus(
+                session,
+                repo_root=PROJECT_ROOT,
+                include_db_records=include_db,
+                embedding_provider=provider,
+            )
+            print(
+                json.dumps(
+                    {
+                        "total_candidates": summary.total_candidates,
+                        "inserted": summary.inserted,
+                        "updated": summary.updated,
+                        "unchanged": summary.unchanged,
+                        "deactivated": summary.deactivated,
+                        "embedded": summary.embedded,
+                        "embedding_model": summary.embedding_model,
+                    }
+                )
+            )
+        return 0
+    finally:
+        engine.dispose()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -310,6 +357,8 @@ def main(argv: list[str] | None = None) -> int:
             args.seed,
             args.replicates,
         )
+    if args.command == "ai-index":
+        return _cmd_ai_index(include_db=not args.no_db, use_embeddings=not args.no_embeddings)
     return 1
 
 

@@ -6,7 +6,6 @@ import json
 import random
 from collections import defaultdict
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -178,9 +177,14 @@ def generate_multi_experiment_ai_sample(
 
 
 def _extract_yaml_excerpt(storage_path: str | None, line_start: int | None, line_end: int | None) -> str:
-    if not storage_path or not Path(storage_path).is_file():
+    if not storage_path:
         return ""
-    lines = Path(storage_path).read_text(encoding="utf-8", errors="replace").splitlines()
+    from gamut.config import resolve_storage_path
+
+    p = resolve_storage_path(storage_path)
+    if not p.is_file():
+        return ""
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
     if line_start is None:
         return "\n".join(f"{i + 1}: {ln}" for i, ln in enumerate(lines[:80]))
     start = max(1, line_start - 15)

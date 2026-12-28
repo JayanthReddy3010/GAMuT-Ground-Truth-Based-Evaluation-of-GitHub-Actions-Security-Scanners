@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 
 from gamut.part_b.expansion_prep import normalize_repo_id, verify_repo_licence_github
 
@@ -67,7 +68,15 @@ def test_gap02_licence_verification_all_dispositions_and_hashes() -> None:
 
 def test_gap02_register_reconciliation_and_no_duplicates() -> None:
     """Verify the generated GAP-02 register reconciles all 388 repos with zero duplicates."""
-    reg_path = Path("/home/gjaya/gamut/data/corpus/manifests/part_b_gap02_licence_evidence_register.json")
+    reg_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "corpus"
+        / "manifests"
+        / "part_b_gap02_licence_evidence_register.json"
+    )
+    if not reg_path.is_file():
+        pytest.skip("Corpus manifest excluded from public release")
     data = json.loads(reg_path.read_text(encoding="utf-8"))
     repos = data["repositories"]
     counts = data["counts"]

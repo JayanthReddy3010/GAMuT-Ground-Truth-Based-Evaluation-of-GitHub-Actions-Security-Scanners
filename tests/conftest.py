@@ -37,6 +37,10 @@ _EXPECTED_TRUNCATE_TABLES: tuple[str, ...] = (
     "public.job",
     "public.experiment",
     "public.ai_call",
+    "public.ai_retrieval_chunk",
+    "public.ai_upload_chunk",
+    "public.ai_upload_item",
+    "public.ai_upload_session",
 )
 
 
@@ -103,7 +107,11 @@ def _ensure_test_database_and_schema() -> None:
                   public.finding_label_id_seq,
                   public.experiment_id_seq,
                   public.job_id_seq,
-                  public.ai_call_id_seq
+                  public.ai_call_id_seq,
+                  public.ai_retrieval_chunk_id_seq,
+                  public.ai_upload_session_id_seq,
+                  public.ai_upload_item_id_seq,
+                  public.ai_upload_chunk_id_seq
                 TO "{TEST_APP_USER}"
                 """
             )
@@ -144,6 +152,12 @@ def _ensure_test_database_and_schema() -> None:
             )
             conn.exec_driver_sql(
                 f'GRANT SELECT ON public.promotion_audit_log TO "{TEST_APP_USER}"'
+            )
+            conn.exec_driver_sql(
+                f'GRANT SELECT, INSERT, UPDATE, DELETE ON public.ai_retrieval_chunk TO "{TEST_APP_USER}"'
+            )
+            conn.exec_driver_sql(
+                f'GRANT SELECT, INSERT, UPDATE, DELETE ON public.ai_upload_session, public.ai_upload_item, public.ai_upload_chunk TO "{TEST_APP_USER}"'
             )
             conn.exec_driver_sql(
                 f"""
@@ -208,10 +222,8 @@ def app_engine(admin_engine: Engine) -> Generator[Engine]:
             conn.exec_driver_sql(f'ALTER ROLE "{TEST_APP_USER}" WITH PASSWORD NULL')
 
 
-@pytest.fixture(autouse=True)
-def clean_tables(admin_engine: Engine) -> Generator[None]:
-    """Keep only gamut_test clean between integration tests (fail-closed guard)."""
-    yield
+def _truncate_test_tables(admin_engine: Engine) -> None:
+    """Truncate only gamut_test tables (fail-closed guard against non-test databases)."""
     if admin_engine.url.database != TEST_DB_NAME:
         raise RuntimeError(f"Refusing to truncate non-test database: {admin_engine.url.database!r}")
     with admin_engine.begin() as conn:
@@ -236,3 +248,11 @@ def clean_tables(admin_engine: Engine) -> Generator[None]:
                 "RESTART IDENTITY CASCADE"
             )
         )
+
+
+@pytest.fixture(autouse=True)
+def clean_tables(admin_engine: Engine) -> Generator[None]:
+    """Keep only gamut_test clean before and after each integration test (fail-closed guard)."""
+    _truncate_test_tables(admin_engine)
+    yield
+    _truncate_test_tables(admin_engine)

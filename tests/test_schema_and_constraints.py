@@ -27,6 +27,11 @@ EXPECTED_TABLES = {
 ADDITIVE_TABLES = {
     "finding_sample_item",  # Phase 7 (Part B finding-label queue)
     "promotion_audit_log",  # Phase 8 (atomic interactive promotion audit)
+    "ai_advisory_assessment",  # Step 5 (Part B AI advisory review; e5f6a7b8c9d0)
+    "ai_retrieval_chunk",  # Stage D (FTS + pgvector retrieval chunks; a7b8c9d0e1f2)
+    "ai_upload_session",  # Stage E (session-scoped uploads; b8c9d0e1f2a3)
+    "ai_upload_item",  # Stage E (b8c9d0e1f2a3)
+    "ai_upload_chunk",  # Stage E (b8c9d0e1f2a3)
 }
 
 

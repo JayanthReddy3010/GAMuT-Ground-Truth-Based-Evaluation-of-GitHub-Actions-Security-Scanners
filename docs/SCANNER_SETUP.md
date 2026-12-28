@@ -25,17 +25,25 @@ All scanner images, versions, digests, and configuration hashes are pinned in `s
 
 ## Building & Verifying Scanner Images
 
-Build any pinned image from its `docker/<name>/Dockerfile`:
+Use `./gamut.sh verify-scanners` to inspect all 8 active scanner images (`exact_lock_digest` or `local_build_verified` via `org.gamut.build_input_hash`) and verify the 27 Semgrep rules. Missing or stale images are built automatically by `./gamut.sh setup` (or manually below):
+
+Build any pinned image from its `docker/<name>/Dockerfile` using the image tags expected in `scanners.lock`:
 
 ```bash
-docker build -t gamut/zizmor:1.33.1 docker/zizmor
-docker build -t gamut/poutine:1.1.6 docker/poutine
-docker build -t gamut/actionlint:1.7.12 docker/actionlint
-docker build -t gamut/semgrep:1.188.0 docker/semgrep
-docker build -t gamut/scharf:1.4.2 docker/scharf
-docker build -t gamut/gitleaks:8.30.1 docker/gitleaks
-docker build -t gamut/scorecard:5.7.0 docker/scorecard
-docker build -t gamut/octoscan:0.1.7 docker/octoscan
+docker build -t gamut-zizmor:phase1 docker/zizmor
+docker build -t gamut-poutine:phase1 docker/poutine
+docker build -t gamut-actionlint:phase1 docker/actionlint
+docker build -t gamut-semgrep:phase1 docker/semgrep
+docker build -t gamut-scharf:phase1 docker/scharf
+docker build -t gamut-gitleaks:phase1 docker/gitleaks
+docker build -t gamut-scorecard:phase1 docker/scorecard
+docker build -t gamut-octoscan:phase1 docker/octoscan
+```
+
+For **Semgrep**, retrieve the pinned `github-actions` ruleset (`Semgrep Rules License v1.0`, commit `8eb1ac1eaf0926a8b0434a68552f74edcda40db4` from `https://github.com/semgrep/semgrep-rules`) before running Semgrep scans:
+
+```bash
+.venv/bin/python scripts/fetch_semgrep_rules.py
 ```
 
 Verify adapter/normaliser tests (no Docker required) and live probe tests (Docker required):

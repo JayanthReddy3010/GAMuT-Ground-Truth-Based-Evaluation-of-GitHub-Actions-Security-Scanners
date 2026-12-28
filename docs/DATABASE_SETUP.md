@@ -1,6 +1,6 @@
 # PostgreSQL Database Setup
 
-GAMuT uses **PostgreSQL 16** running in Docker (`gamut-postgres`, mapped to `127.0.0.1:5433`) so it does not conflict with any host PostgreSQL service on port `5432`.
+GAMuT uses **PostgreSQL 16** with **`pgvector`** (`pgvector/pgvector:pg16` in `docker-compose.yml`, mapped to `127.0.0.1:5433`) so it does not conflict with any host PostgreSQL service on port `5432`. `pgvector` is required by Stage D semantic retrieval (`public.ai_retrieval_chunk.embedding`).
 
 > **Important:** Do not stop, remove, or modify any host PostgreSQL service on port `5432`. Always target `127.0.0.1:5433`.
 
@@ -39,7 +39,26 @@ Verify application connectivity from Python:
 .venv/bin/alembic current
 ```
 
-Current expected head revision: `d4a1b2c3e5f6` (after Part B `b2e4c19a7f01` and Phase 8 `c3f9a12d4e80`, `d4a1b2c3e5f6`).
+Current expected head revision: `a7b8c9d0e1f2` (adds `CREATE EXTENSION IF NOT EXISTS vector`, `public.ai_retrieval_chunk` with generated `search_tsv`, GIN index `ix_ai_retrieval_chunk_tsv`, `embedding vector`, and `gamut_app` grants on top of `f1a2b3c4d5e6`).
+
+Verify `pgvector`, the retrieval table, and the GIN index:
+
+```bash
+docker exec -i gamut-postgres psql -U gamut -d gamut -Atc "SELECT extname, extversion FROM pg_extension WHERE extname = 'vector';"
+docker exec -i gamut-postgres psql -U gamut -d gamut -c "\d+ public.ai_retrieval_chunk"
+```
+
+### Existing-Volume Compatibility (`postgres:16` $\rightarrow$ `pgvector/pgvector:pg16`)
+
+If you already have an existing `gamut_pgdata` volume created under `postgres:16`, **do not delete `gamut_pgdata` or run `docker compose down -v`** to enable `pgvector`. Both images use PostgreSQL 16 and share the same data-directory format. Recreate only the stateless container and apply the migration:
+
+```bash
+docker stop gamut-postgres && docker rm gamut-postgres
+docker compose up -d
+.venv/bin/alembic upgrade head
+```
+
+For a **fresh bootstrap** on an empty volume, `docker compose up -d` followed by `.venv/bin/alembic upgrade head` creates the `vector` extension and all tables automatically.
 
 ## 5. Stop PostgreSQL Safely
 

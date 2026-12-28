@@ -17,8 +17,8 @@ from gamut.part_a.benchmark import run_part_a_benchmark_and_eval
 from gamut.part_a.pipeline import DEFAULT_MANIFEST_PATH, run_part_a_generation
 from gamut.part_a.selection import DEFAULT_SELECTION_SEED, select_part_a_bases
 
-DEFAULT_REAL_BASES_JSON = Path(
-    "/mnt/c/Users/gjaya/.gemini/antigravity/brain/9035fa29-f676-4d4c-adb0-aa8c7a0dd8cf/scratch/verified_real_bases.json"
+DEFAULT_REAL_BASES_JSON = (
+    Path(__file__).resolve().parents[1] / "data" / "bases" / "verified_real_bases.json"
 )
 
 

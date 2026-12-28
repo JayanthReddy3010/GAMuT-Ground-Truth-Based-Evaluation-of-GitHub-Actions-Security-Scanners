@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useOptionalAIAssistant } from "../context/AIAssistantContext";
+import AIExplanationPanel from "./AIExplanationPanel";
 
 interface FindingModalProps {
   findingId: number | null;
@@ -8,6 +10,23 @@ interface FindingModalProps {
 export default function FindingModal({ findingId, onClose }: FindingModalProps) {
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+  const assistant = useOptionalAIAssistant();
+  const updateCtx = assistant?.updateDashboardContext;
+
+  useEffect(() => {
+    if (!updateCtx) return;
+    if (findingId !== null) {
+      updateCtx({
+        findingId,
+        modal: { kind: "finding", findingId },
+      });
+    } else {
+      updateCtx({
+        findingId: undefined,
+        modal: undefined,
+      });
+    }
+  }, [updateCtx, findingId]);
 
   useEffect(() => {
     if (!findingId) {
@@ -68,6 +87,13 @@ export default function FindingModal({ findingId, onClose }: FindingModalProps) 
             </table>
             <h4>Raw Normalised Finding JSON</h4>
             <div className="code-block">{JSON.stringify(detail.finding.raw, null, 2)}</div>
+            <AIExplanationPanel
+              explanationType="finding"
+              context={{ finding_id: findingId }}
+              contextKey={`finding-${findingId}`}
+              buttonLabel="Explain Finding with AI"
+              compact
+            />
           </div>
         )}
       </div>

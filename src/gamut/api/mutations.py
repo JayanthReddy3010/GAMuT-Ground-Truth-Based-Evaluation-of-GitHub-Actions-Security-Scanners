@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -61,7 +60,9 @@ def _load_workflow_yaml(db: Session, workflow_id: int) -> tuple[Workflow, str]:
             },
         )
 
-    storage = Path(orig_variant.storage_path)
+    from gamut.config import resolve_storage_path
+
+    storage = resolve_storage_path(orig_variant.storage_path)
     if not storage.is_file():
         raise HTTPException(
             status_code=404,

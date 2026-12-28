@@ -30,8 +30,17 @@ test("GAMuT UI shell, Guide view, sidebar collapse, and persistent theme toggle"
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
-  // Navigate across all 9 tabs in dark mode
-  for (const id of ["benchmark", "scanners", "audit", "v1v2", "corpus", "lab", "ai", "about"]) {
+  // Navigate across all top-level tabs and expandable Interactive Lab sub-pages in dark mode
+  for (const id of ["benchmark", "scanners", "dataset_quality", "corpus"]) {
+    await page.getByTestId(`nav-${id}`).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  }
+  await page.getByTestId("nav-lab").click();
+  for (const subId of ["nav-lab-operator", "nav-lab-custom", "nav-lab-upload"]) {
+    await page.getByTestId(subId).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  }
+  for (const id of ["ai", "about"]) {
     await page.getByTestId(`nav-${id}`).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   }

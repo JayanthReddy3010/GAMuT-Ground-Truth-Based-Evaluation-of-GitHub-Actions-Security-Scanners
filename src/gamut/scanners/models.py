@@ -32,6 +32,7 @@ class ScannerSpec:
     default_invocation: str
     config_hash: str
     adapter_version: str = "1.0.0"
+    build_input_hash: str | None = None
 
 
 @dataclass(frozen=True)

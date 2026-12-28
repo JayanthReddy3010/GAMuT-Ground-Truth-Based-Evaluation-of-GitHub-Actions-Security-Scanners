@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
-from pathlib import Path
+import secrets
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from gamut.ai.chat_schemas import MAX_CHAT_REQUEST_BYTES, ChatRequest, ChatResponse
 from gamut.ai.number_check import verify_narrative_numbers
+from gamut.ai.schemas import EvidenceError, ExplainRequest, ExplainResponse
 from gamut.ai.service import (
     AiConfig,
     AiProviderError,
@@ -366,18 +369,14 @@ def explain_why_missed(
     exec_status = mut_exec.status if mut_exec else "unknown"
     is_exec_failure = exec_status in ("failed", "timed_out", "incomplete", "unsupported", "skipped")
 
+    from gamut.config import resolve_storage_path
+
     hard_v = db.get(Variant, case.hardened_variant_id)
     mut_v = db.get(Variant, case.mutant_variant_id)
-    hard_txt = (
-        Path(hard_v.storage_path).read_text(encoding="utf-8")
-        if hard_v and Path(hard_v.storage_path).is_file()
-        else ""
-    )
-    mut_txt = (
-        Path(mut_v.storage_path).read_text(encoding="utf-8")
-        if mut_v and Path(mut_v.storage_path).is_file()
-        else ""
-    )
+    hard_p = resolve_storage_path(hard_v.storage_path) if hard_v and hard_v.storage_path else None
+    mut_p = resolve_storage_path(mut_v.storage_path) if mut_v and mut_v.storage_path else None
+    hard_txt = hard_p.read_text(encoding="utf-8") if hard_p and hard_p.is_file() else ""
+    mut_txt = mut_p.read_text(encoding="utf-8") if mut_p and mut_p.is_file() else ""
     diff_txt = _unified_diff(hard_txt, mut_txt, "hardened.yml", "mutant.yml")
 
     cap = db.scalars(
@@ -848,9 +847,143 @@ def get_ai_call(call_id: int, db: Annotated[Session, Depends(get_db)]) -> dict[s
         "purpose": row.purpose,
         "model": row.model,
         "model_version": row.model_version,
-        "prompt": row.prompt,
+        "prompt": redact_secrets(row.prompt),
         "prompt_hash": row.prompt_hash,
-        "response": row.response,
-        "audit_metadata": row.number_check_result,
+        "response": redact_secrets(row.response),
+        "audit_metadata": _redact_obj(row.number_check_result),
         "created_at": row.created_at.isoformat(),
     }
+
+
+@router.post("/explain", response_model=ExplainResponse)
+def explain_endpoint(
+    payload: ExplainRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> ExplainResponse:
+    """Unified Phase 2 evidence-grounded explanation endpoint (§10, §23.2)."""
+    from gamut.ai.engine import explain_with_evidence
+
+    try:
+        return explain_with_evidence(
+            db,
+            explanation_type=payload.explanation_type,
+            raw_context=payload.context,
+        )
+    except EvidenceError as exc:
+        raise HTTPException(
+            status_code=exc.status_code,
+            detail={
+                "code": exc.code,
+                "message": redact_secrets(exc.message),
+                "details": exc.details,
+            },
+        ) from exc
+
+
+_AI_SESSION_COOKIE_NAME = "gamut_ai_session"
+_AI_SESSION_COOKIE_RE = re.compile(r"^[A-Za-z0-9_-]{24,128}$")
+
+
+@router.get("/suggestions")
+def get_initial_suggestions(
+    dashboard_id: str = "guide",
+    route: str = "/",
+    case_id: int | None = None,
+    workflow_id: int | None = None,
+    experiment_id: int | None = None,
+) -> dict[str, Any]:
+    """Return server-verified initial follow-up suggestions for a dashboard route."""
+    from gamut.ai.chat_context import ResolvedChatContext
+    from gamut.ai.chat_schemas import ChatDashboardContext
+    from gamut.ai.suggestions import build_initial_suggestions
+
+    try:
+        ctx_in = ChatDashboardContext(
+            dashboard_id=dashboard_id,  # type: ignore[arg-type]
+            route=route or "/",
+            case_id=case_id,
+            workflow_id=workflow_id,
+            experiment_id=experiment_id,
+        )
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "invalid_dashboard_context",
+                "message": "Invalid dashboard context for suggestions.",
+                "details": {},
+            },
+        ) from exc
+
+    resolved = ResolvedChatContext(
+        dashboard_id=ctx_in.dashboard_id,
+        route=ctx_in.route,
+        tolerance="overlap",
+        case_id=ctx_in.case_id,
+        workflow_id=ctx_in.workflow_id,
+        experiment_id=ctx_in.experiment_id,
+    )
+    items = build_initial_suggestions(ctx_in.dashboard_id, resolved)
+    return {
+        "dashboard_id": ctx_in.dashboard_id,
+        "suggestions": [s.model_dump() for s in items],
+    }
+
+
+@router.post("/chat", response_model=ChatResponse)
+async def chat_endpoint(
+    request: Request,
+    response: Response,
+    db: Annotated[Session, Depends(get_db)],
+) -> ChatResponse:
+    """Stage C dashboard-aware conversational assistant endpoint (§10.1)."""
+    from gamut.ai.chat_engine import handle_chat
+
+    raw_body = await request.body()
+    if len(raw_body) > MAX_CHAT_REQUEST_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail={
+                "code": "payload_too_large",
+                "message": f"Chat request exceeds {MAX_CHAT_REQUEST_BYTES} bytes.",
+                "details": {},
+            },
+        )
+
+    try:
+        raw_json = json.loads(raw_body.decode("utf-8"))
+        payload = ChatRequest.model_validate(raw_json)
+    except (UnicodeDecodeError, ValueError, ValidationError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "request_validation_error",
+                "message": "Invalid chat request payload.",
+                "details": {},
+            },
+        ) from exc
+
+    session_secret = request.cookies.get(_AI_SESSION_COOKIE_NAME, "")
+    if not _AI_SESSION_COOKIE_RE.match(session_secret):
+        session_secret = secrets.token_urlsafe(32)
+        response.set_cookie(
+            key=_AI_SESSION_COOKIE_NAME,
+            value=session_secret,
+            httponly=True,
+            samesite="lax",
+            path="/",
+            max_age=3600,
+        )
+    owner_key = hashlib.sha256(session_secret.encode("utf-8")).hexdigest()[:32]
+
+    try:
+        return handle_chat(db, payload, session_owner_key=owner_key)
+    except EvidenceError as exc:
+        raise HTTPException(
+            status_code=exc.status_code,
+            detail={
+                "code": exc.code,
+                "message": redact_secrets(exc.message),
+                "details": exc.details,
+            },
+        ) from exc

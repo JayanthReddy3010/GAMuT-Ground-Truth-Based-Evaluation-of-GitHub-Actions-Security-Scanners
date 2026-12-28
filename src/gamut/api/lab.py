@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -366,7 +365,10 @@ def get_workflow_content(
         .order_by(Variant.id.asc())
         .limit(1)
     ).first()
-    if var is None or not Path(var.storage_path).is_file():
+    from gamut.config import resolve_storage_path
+
+    resolved = resolve_storage_path(var.storage_path) if var is not None else None
+    if var is None or resolved is None or not resolved.is_file():
         raise HTTPException(
             status_code=404,
             detail={
@@ -379,7 +381,7 @@ def get_workflow_content(
         "workflow_id": workflow_id,
         "variant": variant,
         "content_hash": var.content_hash,
-        "content": Path(var.storage_path).read_text(encoding="utf-8"),
+        "content": resolved.read_text(encoding="utf-8"),
     }
 
 
@@ -408,11 +410,15 @@ def list_operators(
             .order_by(Variant.id.asc())
             .limit(1)
         ).first()
-        if var is not None and Path(var.storage_path).is_file():
-            txt = Path(var.storage_path).read_text(encoding="utf-8")
-            _, pr = parse_safe_yaml(txt)
-            if pr.passed:
-                wf_yaml = txt
+        if var is not None:
+            from gamut.config import resolve_storage_path
+
+            vp = resolve_storage_path(var.storage_path)
+            if vp.is_file():
+                txt = vp.read_text(encoding="utf-8")
+                _, pr = parse_safe_yaml(txt)
+                if pr.passed:
+                    wf_yaml = txt
 
     items: list[dict[str, Any]] = []
     for op_id in sorted(OPERATORS.keys()):

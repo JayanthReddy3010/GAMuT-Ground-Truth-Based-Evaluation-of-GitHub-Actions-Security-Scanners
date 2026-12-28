@@ -32,6 +32,7 @@ data/cases_v2/
 data/corpus/
 data/runs/
 data/lab/
+data/uploads/
 results/
 review_upload/
 
@@ -48,3 +49,10 @@ review_upload/
 Thumbs.db
 .vscode/
 .idea/
+
+# Migrated runtime/staging ignores from public_release
+data/semgrep_rules/
+data/uploads/
+review_upload/
+!src/gamut/db/sql/*.sql
+.gamut_run/

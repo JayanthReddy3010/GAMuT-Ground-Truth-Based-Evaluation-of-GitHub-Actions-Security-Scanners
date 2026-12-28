@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from gamut.api.ai import router as ai_router
+from gamut.api.ai_uploads import router as ai_uploads_router
 from gamut.api.audit import router as audit_router
 from gamut.api.corpus import router as corpus_router
 from gamut.api.evaluation import router as evaluation_router
@@ -68,6 +69,7 @@ def create_app() -> FastAPI:
     application.include_router(audit_router)
     application.include_router(corpus_router)
     application.include_router(part_a_router)
+    application.include_router(ai_uploads_router)
     application.include_router(ai_router)
 
     @application.exception_handler(HTTPException)

@@ -203,8 +203,10 @@ def process_one_job(engine: Engine, cfg: WorkerConfig) -> bool:
                 max_attempts=cfg.max_attempts,
             )
             return True
+        from gamut.config import resolve_storage_path
+
         wf = session.get(Workflow, variant.workflow_id)
-        storage_path = Path(variant.storage_path)
+        storage_path = resolve_storage_path(variant.storage_path)
         if not storage_path.is_file():
             fail_or_requeue_job(
                 session,
@@ -296,7 +298,7 @@ def process_one_job(engine: Engine, cfg: WorkerConfig) -> bool:
         )
         retryable_infra = db_status == "timed_out" or (
             db_status == "failed"
-            and (db_error or "").startswith(("docker_exec_error:", "image_digest_"))
+            and (db_error or "").startswith("docker_exec_error:")
         )
         if retryable_infra:
             fail_or_requeue_job(

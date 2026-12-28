@@ -36,7 +36,9 @@ def _gemini_cfg(**overrides) -> AiConfig:
 
 
 def test_gemini_config_validation_and_factory(monkeypatch: pytest.MonkeyPatch) -> None:
-    # 1. Valid Gemini settings
+    # 1. Valid Gemini settings (without fallback configured)
+    monkeypatch.setenv("GAMUT_AI_FALLBACK_PROVIDER", "")
+    monkeypatch.setenv("GAMUT_AI_FALLBACK_MODEL", "")
     monkeypatch.setenv("GAMUT_AI_PROVIDER", "gemini")
     monkeypatch.setenv("GAMUT_AI_MODEL", "gemini-2.5-flash")
     monkeypatch.setenv("GAMUT_AI_API_KEY", "AIzaSyFakeTestSecretKey1234567890")
@@ -192,3 +194,54 @@ def test_existing_ollama_and_openai_compatible_remain_compatible(monkeypatch: py
     assert oa_cfg.configured is True
     assert isinstance(get_ai_provider(oa_cfg), OpenAICompatibleProvider)
     assert get_ai_provider(oa_cfg).generate("s", "u").text == "openai-ok"
+
+
+def test_hybrid_gemini_primary_ollama_fallback_and_consent(monkeypatch: pytest.MonkeyPatch) -> None:
+    from gamut.ai.service import FallbackAiProvider, is_external_provider
+
+    cfg = _gemini_cfg(
+        fallback_provider="ollama",
+        fallback_model="qwen2.5:3b",
+        fallback_base_url="http://127.0.0.1:11434",
+    )
+    assert is_external_provider(cfg) is True
+    prov = get_ai_provider(cfg)
+    assert isinstance(prov, FallbackAiProvider)
+
+    def fake_post(url: str, **kw) -> httpx.Response:
+        if "generativelanguage.googleapis.com" in url:
+            raise httpx.ReadTimeout("gemini primary timed out")
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"message": {"content": "ollama-fallback-ok"}},
+        )
+
+    monkeypatch.setattr(ai_svc.httpx, "post", fake_post)
+    res = prov.generate("s", "u")
+    assert res.provider == "ollama"
+    assert res.model == "qwen2.5:3b"
+    assert res.text == "ollama-fallback-ok"
+
+
+def test_fallback_image_never_drops_images_to_text_only() -> None:
+    from gamut.ai.service import AiGenerationResult, FallbackAiProvider, ImageInput
+
+    class _FailImgPrimary:
+        def generate(self, *a, **kw):
+            raise AiProviderError("down")
+
+        def generate_with_images(self, *a, **kw):
+            raise AiProviderError("gemini down")
+
+    class _TextOnlyFallback:
+        def generate(self, *a, **kw):
+            return AiGenerationResult("fabricated", "qwen2.5:3b", "latest", "ollama")
+
+    fb = FallbackAiProvider(_FailImgPrimary(), _TextOnlyFallback())
+    with pytest.raises(AiProviderError, match="does not support multimodal image analysis"):
+        fb.generate_with_images(
+            "sys",
+            "usr",
+            [ImageInput(mime_type="image/png", data_base64="AAAA", display_name="a.png")],
+        )

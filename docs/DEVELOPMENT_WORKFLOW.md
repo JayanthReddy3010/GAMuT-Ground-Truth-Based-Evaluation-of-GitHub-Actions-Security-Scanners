@@ -16,12 +16,12 @@ git checkout -b feat/<short-topic>
 Before committing or sharing changes:
 
 ```bash
-# Backend lint & non-Docker tests (runs against gamut_test)
+# Backend lint & safe tests (runs against gamut_test; excludes live Docker scanner runs)
 .venv/bin/ruff check src tests
-.venv/bin/pytest tests/ --ignore=tests/test_phase1_probes.py --ignore=tests/test_phase3_real_scanners.py -k "not docker" -q
+.venv/bin/pytest tests/ --ignore=tests/test_phase3_real_scanners.py -q
 
-# Frontend typecheck & production build
-cd frontend && npx tsc --noEmit && npm run build
+# Frontend typecheck, production build & Playwright E2E (requires backend on :8000)
+cd frontend && npm run typecheck && npm run build && npm run test:e2e
 
 # Git whitespace check
 git diff --check

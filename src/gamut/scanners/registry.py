@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -33,10 +35,27 @@ DEFAULT_TIMEOUTS: dict[str, int] = {
 }
 
 
+def compute_build_input_hash(repo_root: Path, name: str, entry: dict[str, Any]) -> str:
+    """Compute a deterministic hash of Dockerfile + pinned lockfile inputs."""
+    dockerfile = repo_root / "docker" / name / "Dockerfile"
+    df_bytes = dockerfile.read_bytes() if dockerfile.is_file() else b""
+    payload = {
+        "dockerfile_sha256": hashlib.sha256(df_bytes).hexdigest(),
+        "version": entry.get("version"),
+        "source_url": entry.get("source_url"),
+        "archive_sha256": entry.get("archive_sha256"),
+        "binary_sha256": entry.get("binary_sha256"),
+        "config_hash": entry.get("config_hash"),
+    }
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 @lru_cache(maxsize=2)
 def load_scanners_lock(lock_path: Path | None = None) -> dict[str, ScannerSpec]:
     """Load the 8 active pinned scanners from scanners.lock."""
     path = lock_path or DEFAULT_LOCK_PATH
+    repo_root = path.resolve().parent if (path.resolve().parent / "docker").is_dir() else _REPO_ROOT
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     raw_scanners: dict[str, Any] = data.get("scanners") or {}
     specs: dict[str, ScannerSpec] = {}
@@ -51,6 +70,7 @@ def load_scanners_lock(lock_path: Path | None = None) -> dict[str, ScannerSpec]:
             default_invocation=str(info["default_invocation"]),
             config_hash=str(info["config_hash"]),
             adapter_version=ADAPTER_VERSION,
+            build_input_hash=compute_build_input_hash(repo_root, name, info),
         )
     return specs
 

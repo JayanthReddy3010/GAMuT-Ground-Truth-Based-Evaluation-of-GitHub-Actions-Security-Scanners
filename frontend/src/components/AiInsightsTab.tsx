@@ -4,27 +4,27 @@ export default function AiInsightsTab() {
   const [status, setStatus] = useState<any>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // 1. Result Narrative
+  // Result Narrative
   const [narScope, setNarScope] = useState<"part_a" | "part_b">("part_a");
   const [narTol, setNarTol] = useState("overlap");
   const [narrativeRes, setNarrativeRes] = useState<any>(null);
 
-  // 2. Why did scanner X miss this?
+  // Why did scanner X miss this?
   const [whyCaseId, setWhyCaseId] = useState("1");
   const [whyScannerId, setWhyScannerId] = useState("1");
   const [whyRes, setWhyRes] = useState<any>(null);
 
-  // 3. AI-Assisted Workflow Selection
-  const [nlQuery, setNlQuery] = useState("Part B workflows triggered by pull_request_target");
+  // AI-Assisted Workflow Selection
+  const [nlQuery, setNlQuery] = useState("Corpus workflows triggered by pull_request_target");
   const [draftedFilterJson, setDraftedFilterJson] = useState<string>("");
   const [filterMeta, setFilterMeta] = useState<any>(null);
   const [executedWorkflows, setExecutedWorkflows] = useState<any>(null);
 
-  // 4. Exploratory Finding Clustering
+  // Exploratory Finding Clustering
   const [clusterPart, setClusterPart] = useState<"A" | "B">("B");
   const [clusterRes, setClusterRes] = useState<any>(null);
 
-  // 5. Rule-to-Class Mapping Draft
+  // Rule-to-Class Mapping Draft
   const [mapScannerId, setMapScannerId] = useState("1");
   const [mapRuleId, setMapRuleId] = useState("template-injection");
   const [mapDoc, setMapDoc] = useState("Detects untrusted GitHub event context in run steps.");
@@ -89,7 +89,7 @@ export default function AiInsightsTab() {
     if (!res.ok) {
       if (res.status === 502 && !j?.error) {
         throw new Error(
-          "Backend API unreachable (HTTP 502 Bad Gateway). Ensure the FastAPI server is running on 127.0.0.1:8000."
+          "Backend API unreachable (HTTP 502 Bad Gateway). Ensure the FastAPI server is running on 127.0.0.1:8000.",
         );
       }
       if (j?.error?.code === "ai_provider_error") {
@@ -125,7 +125,7 @@ export default function AiInsightsTab() {
           case_id: Number(whyCaseId),
           scanner_id: Number(whyScannerId),
           tolerance: "overlap",
-        })
+        }),
       );
     } catch (e: any) {
       setErrorMsg(e?.message || "Why-missed failed");
@@ -188,7 +188,7 @@ export default function AiInsightsTab() {
           scanner_id: Number(mapScannerId),
           rule_id: mapRuleId,
           rule_documentation: mapDoc,
-        })
+        }),
       );
     } catch (e: any) {
       setErrorMsg(e?.message || "Mapping draft failed");
@@ -199,193 +199,475 @@ export default function AiInsightsTab() {
   }
 
   return (
-    <div>
-      <h2>AI Insights (Part C — Optional Advisory Analysis)</h2>
+    <div className="bm-root" data-testid="ai-insights-page">
+      <div className="bm-header">
+        <div>
+          <h2 className="bm-title">AI Insights</h2>
+          <p className="bm-subtitle">
+            Optional advisory narratives, miss-analysis hypotheses, closed-schema workflow filtering, exploratory clustering, and mapping drafts.
+          </p>
+        </div>
+        {status && (
+          <span className={`sc-cap-badge ${status.available ? "sc-cap-yes" : "sc-cap-partial"}`}>
+            {status.provider ? `${status.provider}${status.model ? ` · ${status.model}` : ""}` : "Optional Provider"}
+          </span>
+        )}
+      </div>
 
       <div className="caption-banner" data-testid="ai-status-banner">
-        <strong>Provider Status:</strong>{" "}
-        {status?.message || "Checking optional AI provider configuration..."}{" "}
-        | AI never scans, scores, ranks scanners, or modifies ground-truth labels.
+        <strong>Provider &amp; Research Boundary:</strong>{" "}
+        {status?.message || "Checking optional AI provider configuration..."} · AI outputs are strictly advisory and never scan, score, rank scanners, or modify ground-truth labels.
       </div>
 
       {errorMsg && (
-        <div className="error-box" role="alert" data-testid="ai-error-box" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+        <div
+          className="error-box"
+          role="alert"
+          data-testid="ai-error-box"
+          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+        >
           <span>{errorMsg}</span>
           {lastFailedRetry && (
-            <button type="button" className="btn btn-sm" onClick={lastFailedRetry} disabled={Object.values(loadingOps).some(Boolean)} data-testid="ai-retry-btn">
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={lastFailedRetry}
+              disabled={Object.values(loadingOps).some(Boolean)}
+              data-testid="ai-retry-btn"
+            >
               Retry
             </button>
           )}
         </div>
       )}
 
-      {/* 1. Result Narrative */}
-      <div className="card" data-testid="ai-narrative-card">
-        <h3>1. Result Narrative (with Mandatory Number Checker)</h3>
-        <div className="filters-row">
-          <select value={narScope} onChange={(e) => setNarScope(e.target.value as "part_a" | "part_b")}>
-            <option value="part_a">Part A Benchmark</option>
-            <option value="part_b">Part B Corpus</option>
+      {/* Result Narrative */}
+      <section className="bm-card" data-testid="ai-narrative-card">
+        <div className="bm-card-head">
+          <div>
+            <h3>Result Narrative</h3>
+            <p className="bm-card-desc">
+              Generate an advisory summary of stored evaluation metrics, verified automatically by the deterministic number checker.
+            </p>
+          </div>
+        </div>
+        <div className="bm-filters">
+          <select
+            className="bm-select"
+            aria-label="Narrative dataset scope"
+            value={narScope}
+            onChange={(e) => setNarScope(e.target.value as "part_a" | "part_b")}
+          >
+            <option value="part_a">Controlled Benchmark</option>
+            <option value="part_b">Real-World Corpus</option>
           </select>
-          <select value={narTol} onChange={(e) => setNarTol(e.target.value)}>
+          <select
+            className="bm-select"
+            aria-label="Narrative tolerance"
+            value={narTol}
+            onChange={(e) => setNarTol(e.target.value)}
+          >
             <option value="overlap">overlap</option>
             <option value="lines_2">lines_2</option>
             <option value="lines_5">lines_5</option>
             <option value="whole_step">whole_step</option>
           </select>
-          <button className="btn btn-primary" onClick={handleNarrative} disabled={!!loadingOps.narrative} data-testid="ai-narrative-btn">
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleNarrative}
+            disabled={!!loadingOps.narrative}
+            data-testid="ai-narrative-btn"
+          >
             {loadingOps.narrative ? "Generating..." : "Generate Narrative"}
           </button>
         </div>
         {narrativeRes && (
-          <div data-testid="ai-narrative-result">
-            <span className="chip">{narrativeRes.label}</span>{" "}
-            <span>Number Check: <strong>{String(narrativeRes.number_check?.passed)}</strong> ({narrativeRes.number_check?.checked_count} numbers verified)</span>
-            <p style={{ whiteSpace: "pre-wrap" }}>{narrativeRes.narrative}</p>
-            <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-              <small>Call #{narrativeRes.call_id} | Evidence: <code>{JSON.stringify(narrativeRes.evidence_refs)}</code></small>
+          <div className="dq-version-box" data-testid="ai-narrative-result">
+            <div className="dq-version-head">
+              <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                <span className="bm-pill">{narrativeRes.label}</span>
+                <span className={`sc-cap-badge ${narrativeRes.number_check?.passed ? "sc-cap-yes" : "sc-cap-partial"}`}>
+                  Number Check: {narrativeRes.number_check?.passed ? "PASS" : "WARN"} ({narrativeRes.number_check?.checked_count ?? 0} verified)
+                </span>
+              </div>
               {narrativeRes.call_id && (
-                <button type="button" className="btn btn-sm" onClick={() => openAuditCall(narrativeRes.call_id)} data-testid="ai-inspect-call-btn">
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => openAuditCall(narrativeRes.call_id)}
+                  data-testid="ai-inspect-call-btn"
+                >
                   Inspect Audit Record
                 </button>
               )}
             </div>
+            <p style={{ whiteSpace: "pre-wrap", margin: "8px 0" }}>{narrativeRes.narrative}</p>
+            <div className="muted" style={{ fontSize: "0.78rem" }}>
+              Call <span className="bm-wf-id">#{narrativeRes.call_id}</span> · Evidence:{" "}
+              <code>{JSON.stringify(narrativeRes.evidence_refs)}</code>
+            </div>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* 2. Why did scanner X miss this? */}
-      <div className="card" data-testid="ai-why-missed-card">
-        <h3>2. &ldquo;Why did scanner X miss this?&rdquo;</h3>
-        <div className="filters-row">
-          <input value={whyCaseId} onChange={(e) => setWhyCaseId(e.target.value)} placeholder="Case ID..." style={{ width: "100px" }} />
-          <select value={whyScannerId} onChange={(e) => setWhyScannerId(e.target.value)}>
-            {scanners.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.version})</option>)}
+      {/* Why Did the Scanner Miss This? */}
+      <section className="bm-card" data-testid="ai-why-missed-card">
+        <div className="bm-card-head">
+          <div>
+            <h3>Why Did the Scanner Miss This?</h3>
+            <p className="bm-card-desc">
+              Formulate an advisory hypothesis for a benchmark case and scanner execution (labeled strictly as a hypothesis, not verified evidence).
+            </p>
+          </div>
+        </div>
+        <div className="bm-filters">
+          <input
+            className="bm-input"
+            aria-label="Benchmark Case ID"
+            value={whyCaseId}
+            onChange={(e) => setWhyCaseId(e.target.value)}
+            placeholder="Case ID..."
+            style={{ width: "110px" }}
+          />
+          <select
+            className="bm-select"
+            aria-label="Scanner for miss analysis"
+            value={whyScannerId}
+            onChange={(e) => setWhyScannerId(e.target.value)}
+          >
+            {scanners.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name} (v{s.version})
+              </option>
+            ))}
           </select>
-          <button className="btn btn-primary" onClick={handleWhyMissed} disabled={!!loadingOps.whyMissed} data-testid="ai-why-missed-btn">
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleWhyMissed}
+            disabled={!!loadingOps.whyMissed}
+            data-testid="ai-why-missed-btn"
+          >
             {loadingOps.whyMissed ? "Analyzing..." : "Analyze Case Result"}
           </button>
         </div>
         {whyRes && (
-          <div data-testid="ai-why-missed-result">
-            <span className="chip">{whyRes.label}</span>{" "}
-            <span>Execution: <code>{whyRes.execution_status}</code> | Match: <code>{whyRes.match_outcome ?? "N/A"}</code> | Detection Miss: <strong>{String(whyRes.is_detection_miss)}</strong></span>
-            <p><strong>Hypothesis:</strong> {whyRes.hypothesis}</p>
-            <p><strong>Uncertainties:</strong> {whyRes.uncertainties}</p>
-            <p><strong>Limitations:</strong> {whyRes.limitations}</p>
-            <div className="code-block">{whyRes.diff || "(no diff available)"}</div>
+          <div className="dq-version-box" data-testid="ai-why-missed-result">
+            <div className="dq-version-head">
+              <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                <span className="bm-pill">{whyRes.label || "Hypothesis (Advisory)"}</span>
+                <span className="bm-pill bm-pill-muted">Execution: {whyRes.execution_status}</span>
+                <span className="bm-pill bm-pill-muted">Match: {whyRes.match_outcome ?? "N/A"}</span>
+                <span className="bm-pill bm-pill-muted">Detection Miss: {String(whyRes.is_detection_miss)}</span>
+              </div>
+            </div>
+            <div className="dq-version-meta" style={{ gap: "8px", marginTop: "6px" }}>
+              <div>
+                <strong>Hypothesis:</strong> {whyRes.hypothesis}
+              </div>
+              <div>
+                <strong>Uncertainties:</strong> {whyRes.uncertainties}
+              </div>
+              <div>
+                <strong>Limitations:</strong> {whyRes.limitations}
+              </div>
+            </div>
+            <div className="code-block" style={{ marginTop: "10px" }}>
+              {whyRes.diff || "(no diff available)"}
+            </div>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* 3. AI-Assisted Workflow Selection */}
-      <div className="card" data-testid="ai-filter-card">
-        <h3>3. AI-Assisted Workflow Selection (&sect;23.3 Closed Schema)</h3>
-        <div className="filters-row">
-          <input style={{ minWidth: "min(100%, 260px)", width: "100%", flex: 1 }} value={nlQuery} onChange={(e) => setNlQuery(e.target.value)} data-testid="ai-filter-input" />
-          <button className="btn btn-primary" onClick={handleDraftFilter} disabled={!!loadingOps.filter} data-testid="ai-filter-draft-btn">
+      {/* AI-Assisted Workflow Selection */}
+      <section className="bm-card" data-testid="ai-filter-card">
+        <div className="bm-card-head">
+          <div>
+            <h3>AI-Assisted Workflow Selection</h3>
+            <p className="bm-card-desc">
+              Draft a closed-schema structured filter JSON from natural language, inspect or edit the JSON, and execute a deterministic query.
+            </p>
+          </div>
+        </div>
+        <div className="bm-filters">
+          <input
+            className="bm-input"
+            aria-label="Natural language workflow filter query"
+            style={{ minWidth: "min(100%, 260px)", flex: 1 }}
+            value={nlQuery}
+            onChange={(e) => setNlQuery(e.target.value)}
+            data-testid="ai-filter-input"
+          />
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleDraftFilter}
+            disabled={!!loadingOps.filter}
+            data-testid="ai-filter-draft-btn"
+          >
             {loadingOps.filter ? "Drafting..." : "Draft Structured Filter"}
           </button>
         </div>
         {filterMeta && (
           <div data-testid="ai-filter-draft-result">
-            <p><span className="chip">{filterMeta.label}</span> Inspect or edit JSON before executing:</p>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+              <span className="bm-pill">{filterMeta.label}</span>
+              <span className="muted" style={{ fontSize: "0.82rem" }}>
+                Inspect or edit the validated structured filter JSON before running:
+              </span>
+            </div>
             <textarea
               rows={8}
-              style={{ width: "100%", fontFamily: "monospace", padding: "8px" }}
+              className="dq-yaml-textarea"
+              style={{ minHeight: "170px" }}
               value={draftedFilterJson}
               onChange={(e) => setDraftedFilterJson(e.target.value)}
               data-testid="ai-filter-json"
             />
-            <button className="btn btn-primary" style={{ marginTop: "8px" }} onClick={handleConfirmAndRunFilter} disabled={!!loadingOps.execFilter} data-testid="ai-filter-confirm-btn">
-              {loadingOps.execFilter ? "Executing..." : "Confirm & Execute Deterministic SQL Query"}
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              style={{ marginTop: "10px" }}
+              onClick={handleConfirmAndRunFilter}
+              disabled={!!loadingOps.execFilter}
+              data-testid="ai-filter-confirm-btn"
+            >
+              {loadingOps.execFilter ? "Executing..." : "Confirm & Execute Deterministic Query"}
             </button>
           </div>
         )}
         {executedWorkflows && (
-          <div style={{ marginTop: "10px" }} data-testid="ai-filter-exec-result">
-            <strong>Matched Workflows:</strong> {executedWorkflows.total} (showing {executedWorkflows.items?.length || 0})
+          <div style={{ marginTop: "12px" }} data-testid="ai-filter-exec-result">
+            <div style={{ marginBottom: "8px", fontSize: "0.86rem" }}>
+              <strong>Matched Workflows:</strong> {executedWorkflows.total} (showing {executedWorkflows.items?.length || 0})
+            </div>
+            {(executedWorkflows.items || []).length > 0 && (
+              <div className="bm-table-wrap">
+                <table className="bm-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Repository</th>
+                      <th>Path</th>
+                      <th>Source</th>
+                      <th>Triggers</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {executedWorkflows.items.map((w: any) => (
+                      <tr key={w.id}>
+                        <td>
+                          <span className="bm-wf-id">#{w.id}</span>
+                        </td>
+                        <td>
+                          <span className="bm-cell-trunc" title={w.source_repo}>
+                            {w.source_repo}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="bm-wf-id bm-cell-trunc" title={w.path}>
+                            {w.path}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="bm-pill bm-pill-muted">{w.source_kind}</span>
+                        </td>
+                        <td>{(w.triggers || []).join(", ") || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
-      </div>
+      </section>
 
-      {/* 4. Exploratory Finding Clustering */}
-      <div className="card" data-testid="ai-cluster-card">
-        <h3>4. Exploratory Finding Clustering</h3>
-        <div className="filters-row">
-          <select value={clusterPart} onChange={(e) => setClusterPart(e.target.value as "A" | "B")}>
-            <option value="B">Part B Corpus Findings</option>
-            <option value="A">Part A Findings</option>
+      {/* Exploratory Finding Clustering */}
+      <section className="bm-card" data-testid="ai-cluster-card">
+        <div className="bm-card-head">
+          <div>
+            <h3>Finding Clustering</h3>
+            <p className="bm-card-desc">
+              Exploratory grouping of stored scanner findings (not ground truth or scanner ranking).
+            </p>
+          </div>
+        </div>
+        <div className="bm-filters">
+          <select
+            className="bm-select"
+            aria-label="Clustering dataset scope"
+            value={clusterPart}
+            onChange={(e) => setClusterPart(e.target.value as "A" | "B")}
+          >
+            <option value="B">Real-World Corpus Findings</option>
+            <option value="A">Controlled Benchmark Findings</option>
           </select>
-          <button className="btn btn-primary" onClick={handleCluster} disabled={!!loadingOps.cluster} data-testid="ai-cluster-btn">
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleCluster}
+            disabled={!!loadingOps.cluster}
+            data-testid="ai-cluster-btn"
+          >
             {loadingOps.cluster ? "Clustering..." : "Cluster Findings"}
           </button>
         </div>
         {clusterRes && (
           <div data-testid="ai-cluster-result">
-            <span className="chip">{clusterRes.label}</span>{" "}
-            <small>
-              Part {clusterRes.part || clusterPart}
-              {clusterRes.experiment_id != null ? ` | Experiment #${clusterRes.experiment_id}` : ""}
-              {Array.isArray(clusterRes.unassigned_finding_ids) && clusterRes.unassigned_finding_ids.length > 0
-                ? ` | Unassigned: ${clusterRes.unassigned_finding_ids.length}`
-                : ""}
-              {" | Exploratory grouping only (not ground truth)"}
-            </small>
-            {(clusterRes.clusters || []).map((cl: any, idx: number) => {
-              const validIds: number[] = Array.from(
-                new Set<number>(
-                  (cl.finding_ids || []).filter(
-                    (id: any) => typeof id === "number" && Boolean(clusterRes.findings_by_id?.[id])
-                  )
-                )
-              );
-              return (
-                <div key={idx} style={{ marginTop: "8px", padding: "8px", border: "1px solid var(--border-subtle)", borderRadius: "6px" }}>
-                  <strong>{cl.cluster_name}</strong> ({validIds.length} findings) — {cl.description}
-                  {validIds.length > 0 && (
-                    <div>
-                      <small>Finding IDs: {validIds.join(", ")}</small>
+            <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginBottom: "10px" }}>
+              <span className="bm-pill">{clusterRes.label}</span>
+              <span className="bm-pill bm-pill-muted">
+                {clusterRes.part === "A" ? "Controlled Benchmark" : "Real-World Corpus"}
+              </span>
+              {clusterRes.experiment_id != null && (
+                <span className="bm-pill bm-pill-muted">Experiment #{clusterRes.experiment_id}</span>
+              )}
+              {Array.isArray(clusterRes.unassigned_finding_ids) && clusterRes.unassigned_finding_ids.length > 0 && (
+                <span className="bm-pill bm-pill-muted">Unassigned: {clusterRes.unassigned_finding_ids.length}</span>
+              )}
+            </div>
+            <div className="dq-two-col">
+              {(clusterRes.clusters || []).map((cl: any, idx: number) => {
+                const validIds: number[] = Array.from(
+                  new Set<number>(
+                    (cl.finding_ids || []).filter(
+                      (id: any) => typeof id === "number" && Boolean(clusterRes.findings_by_id?.[id]),
+                    ),
+                  ),
+                );
+                return (
+                  <div key={idx} className="dq-version-box">
+                    <div className="dq-version-head">
+                      <strong>{cl.cluster_name}</strong>
+                      <span className="bm-pill bm-pill-muted">{validIds.length} findings</span>
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                    <div className="dq-version-meta">
+                      <div>{cl.description}</div>
+                      {validIds.length > 0 && (
+                        <div>
+                          Finding IDs: <span className="bm-wf-id">{validIds.join(", ")}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* 5. Rule-to-Class Mapping Draft */}
-      <div className="card" data-testid="ai-mapping-card">
-        <h3>5. Rule-to-Class Mapping Draft (Human Verification Required)</h3>
-        <div className="filters-row">
-          <select value={mapScannerId} onChange={(e) => setMapScannerId(e.target.value)}>
-            {scanners.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.version})</option>)}
+      {/* Rule-to-Class Mapping Drafts */}
+      <section className="bm-card" data-testid="ai-mapping-card">
+        <div className="bm-card-head">
+          <div>
+            <h3>Rule-to-Class Mapping Drafts</h3>
+            <p className="bm-card-desc">
+              Suggest a candidate weakness class for a scanner rule; human verification is required before any mapping change.
+            </p>
+          </div>
+        </div>
+        <div className="bm-filters">
+          <select
+            className="bm-select"
+            aria-label="Scanner for mapping draft"
+            value={mapScannerId}
+            onChange={(e) => setMapScannerId(e.target.value)}
+          >
+            {scanners.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name} (v{s.version})
+              </option>
+            ))}
           </select>
-          <input value={mapRuleId} onChange={(e) => setMapRuleId(e.target.value)} placeholder="Rule ID..." />
-          <input value={mapDoc} onChange={(e) => setMapDoc(e.target.value)} placeholder="Rule documentation..." style={{ flex: 1 }} />
-          <button className="btn btn-primary" onClick={handleMappingDraft} disabled={!!loadingOps.mapping} data-testid="ai-mapping-btn">
+          <input
+            className="bm-input"
+            aria-label="Rule ID"
+            value={mapRuleId}
+            onChange={(e) => setMapRuleId(e.target.value)}
+            placeholder="Rule ID..."
+          />
+          <input
+            className="bm-input"
+            aria-label="Rule documentation"
+            value={mapDoc}
+            onChange={(e) => setMapDoc(e.target.value)}
+            placeholder="Rule documentation..."
+            style={{ minWidth: "240px", flex: 1 }}
+          />
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleMappingDraft}
+            disabled={!!loadingOps.mapping}
+            data-testid="ai-mapping-btn"
+          >
             {loadingOps.mapping ? "Drafting..." : "Draft Mapping"}
           </button>
         </div>
         {mapRes && (
-          <div data-testid="ai-mapping-result">
-            <span className="chip">{mapRes.label}</span>{" "}
-            <span>Suggested Class: <code>{mapRes.suggested_class ?? "none"}</code> | Human Verification Required: <strong>{String(mapRes.human_verification_required)}</strong></span>
-            <p>{mapRes.reasoning}</p>
+          <div className="bm-table-wrap" data-testid="ai-mapping-result">
+            <table className="bm-table">
+              <thead>
+                <tr>
+                  <th>Rule ID</th>
+                  <th>Suggested Class</th>
+                  <th>Human Verification</th>
+                  <th>Advisory Label</th>
+                  <th>Reasoning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code>{mapRuleId}</code>
+                  </td>
+                  <td>
+                    <span className="bm-pill">{mapRes.suggested_class ?? "none"}</span>
+                  </td>
+                  <td>
+                    <span className="sc-cap-badge sc-cap-partial">
+                      {mapRes.human_verification_required ? "Required" : "No"}
+                    </span>
+                  </td>
+                  <td>
+                    <span className="bm-pill bm-pill-muted">{mapRes.label}</span>
+                  </td>
+                  <td>{mapRes.reasoning}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         )}
-      </div>
+      </section>
 
       {auditCallDetail && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={`AI Audit Call #${auditCallDetail.id}`} onClick={() => setAuditCallDetail(null)}>
-          <div className="card modal-panel modal-panel-xl" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-              <h3 style={{ margin: 0 }}>AI Call Audit Record #{auditCallDetail.id}</h3>
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => setAuditCallDetail(null)}>Close</button>
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`AI Audit Call #${auditCallDetail.id}`}
+          onClick={() => setAuditCallDetail(null)}
+        >
+          <div className="bm-card modal-panel modal-panel-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="bm-card-head">
+              <div>
+                <h3>AI Call Audit Record #{auditCallDetail.id}</h3>
+                <p className="bm-card-desc">
+                  Purpose: <code>{auditCallDetail.purpose}</code> · Model: <code>{auditCallDetail.model}</code> (
+                  {auditCallDetail.model_version})
+                </p>
+              </div>
+              <button type="button" className="btn btn-sm btn-primary" onClick={() => setAuditCallDetail(null)}>
+                Close
+              </button>
             </div>
-            <p><strong>Purpose:</strong> <code>{auditCallDetail.purpose}</code> | <strong>Model:</strong> <code>{auditCallDetail.model}</code> ({auditCallDetail.model_version})</p>
-            <pre className="yaml-lines" style={{ padding: "10px", background: "var(--bg-code)", borderRadius: "var(--radius-md)" }}>
+            <pre
+              className="yaml-lines"
+              style={{ padding: "12px", background: "var(--bm-subsurface)", borderRadius: "10px", border: "1px solid var(--bm-border)" }}
+            >
               {JSON.stringify(auditCallDetail, null, 2)}
             </pre>
           </div>
