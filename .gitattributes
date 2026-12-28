@@ -1,0 +1,7 @@
+# Targeted cross-platform hygiene rules (R1)
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.sql.gz binary
+*.gz binary
+*.png binary
+*.jpg binary

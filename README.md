@@ -88,7 +88,6 @@ Static security analyzers for GitHub Actions workflows (`pull_request`, `pull_re
 ```text
 gamut/
 ├── README.md                        # Project overview, setup, and operational guide
-├── GAMUT_ANTIGRAVITY_HANDOVER.md    # Project continuity & historical state handover
 ├── pyproject.toml / uv.lock         # Python package metadata and locked dependencies
 ├── scanners.lock                    # Pinned scanner versions, hashes, and image digests
 ├── docker-compose.yml               # PostgreSQL 16 Docker service definition
@@ -260,7 +259,7 @@ GAMuT is currently configured for **local / single-host research execution** (`1
 
 - **Single-author ground-truth audit:** Part A validation was completed by a single reviewer with AI advisory checks rather than two independent human reviewers (no Cohen's kappa yet).
 - **Historical `DEF-05` `T1` span sensitivity:** Documented in Part A reports (`results/` and `docs/`).
-- **Scanner capability & input-path scope:** `octoscan` and `gitleaks` reported zero findings on the 650-workflow Part B corpus (`docs/RESEARCH_INTEGRITY_ITEMS_1_2_INVESTIGATION.md`), and scanners are evaluated strictly within their declared capability matrix (`truth/capability.yaml`).
+- **Scanner capability & input-path scope:** `octoscan` and `gitleaks` reported zero findings on the 650-workflow Part B corpus (documented in the external research-integrity archive), and scanners are evaluated strictly within their declared capability matrix (`truth/capability.yaml`).
 - **Part B ground truth:** Real-world corpus workflows have no exhaustive ground truth; therefore recall, precision, and F1 are not computed on Part B.
 - **Local research deployment:** No multi-tenant auth or HTTPS termination is bundled in the FastAPI app.
 
@@ -268,6 +267,6 @@ GAMuT is currently configured for **local / single-host research execution** (`1
 
 ## 17. Citation, Licensing & Documentation Index
 
-- **Repository License:** No root `LICENSE` file is currently present in the repository; benchmark workflow corpora and third-party scanners retain their respective upstream licences (see `scanners.lock` and `docs/phase5_licensing_and_provenance.md`).
+- **Repository License:** MIT License (see [`LICENSE`](LICENSE)); benchmark workflow corpora and third-party scanners retain their respective upstream licences (see `scanners.lock` and `docs/phase5_licensing_and_provenance.md`).
 - **Upstream Dataset Citation:** Fares et al. (SparKRew), *Systematic Comparison of GitHub Actions Workflow Security Scanners* (Zenodo `10.5281/zenodo.23129389`).
 - **Documentation Index:** See [`docs/README.md`](docs/README.md) for setup guides, methodology specs, research documentation, and audit reports.
