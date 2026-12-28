@@ -20,6 +20,11 @@ class ErrorResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str = "ok"
     database: str = "ok"
+    service: str = "gamut-api"
+    pid: int | None = None
+    repo_root: str | None = None
+    source_fingerprint: str | None = None
+    worker: dict[str, Any] | None = None
 
 
 class TargetsRequest(BaseModel):

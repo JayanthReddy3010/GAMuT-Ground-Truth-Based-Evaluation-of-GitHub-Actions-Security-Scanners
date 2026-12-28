@@ -425,6 +425,26 @@ def _terminate_pid_gracefully(pid: int, timeout_s: float = 5.0) -> None:
         pass
 
 
+def _current_source_fingerprint(repo_root: Path) -> str | None:
+    import hashlib
+
+    root = repo_root.resolve()
+    h = hashlib.sha256()
+    src_dir = root / "src" / "gamut"
+    if src_dir.is_dir():
+        for p in sorted(src_dir.rglob("*.py")):
+            rel = p.relative_to(root).as_posix()
+            h.update(rel.encode("utf-8"))
+            h.update(b"\x00")
+            h.update(p.read_bytes())
+            h.update(b"\x00")
+    lock_file = root / "scanners.lock"
+    if lock_file.is_file():
+        h.update(b"scanners.lock\x00")
+        h.update(lock_file.read_bytes())
+    return h.hexdigest()[:16]
+
+
 def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
     """Inspect running backend/worker state and detect stale or unmanaged processes."""
     import json
@@ -434,10 +454,18 @@ def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
     meta_file = run_dir / "backend.meta.json"
     managed_pid = _read_pid(be_pid_file)
     repo_pids = _find_repo_uvicorn_pids(repo_root)
+    health_json = _http_json("http://127.0.0.1:8000/api/v1/health")
     http_ok = _http_ok("http://127.0.0.1:8000/api/v1/health")
+    port_open = http_ok or check_port_open("127.0.0.1", 8000)
     worker_status = _http_json("http://127.0.0.1:8000/api/v1/worker/status") if http_ok else None
     current_commit = _current_git_commit(repo_root)
+    current_fingerprint = _current_source_fingerprint(repo_root)
     running_commit: str | None = None
+    running_fingerprint: str | None = (
+        str(health_json.get("source_fingerprint"))
+        if isinstance(health_json, dict) and health_json.get("source_fingerprint")
+        else None
+    )
     if meta_file.is_file() and managed_pid is not None:
         try:
             meta = json.loads(meta_file.read_text(encoding="utf-8"))
@@ -446,26 +474,49 @@ def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
                 and meta.get("repo_root") in (None, str(repo_root.resolve()))
             ):
                 running_commit = meta.get("git_commit")
+                if running_fingerprint is None and meta.get("source_fingerprint"):
+                    running_fingerprint = str(meta.get("source_fingerprint"))
         except (OSError, ValueError):
             running_commit = None
 
     pid = managed_pid or (repo_pids[0] if repo_pids else None)
     managed = managed_pid is not None
+    foreign_occupant = False
+    if http_ok and isinstance(health_json, dict):
+        if health_json.get("service") not in (None, "gamut-api"):
+            foreign_occupant = True
+        elif health_json.get("repo_root") not in (None, str(repo_root.resolve())):
+            foreign_occupant = True
+    elif http_ok and health_json is None and not managed and not repo_pids:
+        foreign_occupant = True
     stale_reason: str | None = None
-    if http_ok:
+    if http_ok and not foreign_occupant:
         if not managed:
             stale_reason = "unmanaged backend process without .gamut_run/backend.pid"
         elif current_commit and running_commit != current_commit:
             stale_reason = f"running commit {running_commit or 'unknown'} != HEAD {current_commit[:8]}"
+        elif (
+            current_fingerprint
+            and running_fingerprint
+            and running_fingerprint != current_fingerprint
+        ):
+            stale_reason = (
+                f"running source_fingerprint {running_fingerprint or 'unknown'} "
+                f"!= current {current_fingerprint}"
+            )
         elif isinstance(worker_status, dict) and worker_status.get("enabled") and not worker_status.get("alive"):
             stale_reason = "embedded background worker is not alive"
 
     return {
         "http_ok": http_ok,
+        "port_open": port_open,
+        "foreign_occupant": foreign_occupant,
         "pid": pid,
         "managed": managed,
         "running_commit": running_commit,
         "current_commit": current_commit,
+        "running_fingerprint": running_fingerprint,
+        "current_fingerprint": current_fingerprint,
         "stale": stale_reason is not None,
         "stale_reason": stale_reason,
         "worker_status": worker_status,
@@ -532,6 +583,11 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
     be_pid_file = run_dir / "backend.pid"
     be_meta_file = run_dir / "backend.meta.json"
     info = get_backend_runtime_info(repo_root)
+    if info.get("foreign_occupant"):
+        raise RuntimeError(
+            "Port 8000 is already in use by an unrelated or non-repo process; "
+            "refusing to terminate it."
+        )
     if info["http_ok"] and info["stale"]:
         print(f"[services] Restarting stale backend/worker ({info['stale_reason']}) ...")
         _stop_services_locked(repo_root, run_dir, with_db=False)
@@ -575,6 +631,7 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
                     "pid": proc.pid,
                     "repo_root": str(repo_root.resolve()),
                     "git_commit": _current_git_commit(repo_root),
+                    "source_fingerprint": _current_source_fingerprint(repo_root),
                     "log_path": str(be_log_path),
                 },
                 indent=2,

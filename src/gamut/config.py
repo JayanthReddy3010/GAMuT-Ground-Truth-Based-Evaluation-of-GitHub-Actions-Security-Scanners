@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,3 +84,30 @@ def resolve_storage_path(raw: str | Path) -> Path:
             if candidate.exists():
                 return candidate
     return p
+
+
+def get_cors_origins() -> list[str]:
+    """Return allowed CORS origins from GAMUT_CORS_ORIGINS or safe local defaults."""
+    raw = os.environ.get("GAMUT_CORS_ORIGINS", "").strip()
+    if not raw:
+        return ["http://127.0.0.1:5173", "http://localhost:5173"]
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+
+
+def compute_runtime_fingerprint(repo_root: Path | None = None) -> str:
+    """Compute a deterministic fingerprint of backend Python sources and scanners.lock."""
+    root = (repo_root or PROJECT_ROOT).resolve()
+    h = hashlib.sha256()
+    src_dir = root / "src" / "gamut"
+    if src_dir.is_dir():
+        for p in sorted(src_dir.rglob("*.py")):
+            rel = p.relative_to(root).as_posix()
+            h.update(rel.encode("utf-8"))
+            h.update(b"\x00")
+            h.update(p.read_bytes())
+            h.update(b"\x00")
+    lock_file = root / "scanners.lock"
+    if lock_file.is_file():
+        h.update(b"scanners.lock\x00")
+        h.update(lock_file.read_bytes())
+    return h.hexdigest()[:16]

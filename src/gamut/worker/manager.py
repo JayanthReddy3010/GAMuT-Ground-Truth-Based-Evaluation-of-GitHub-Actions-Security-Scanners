@@ -13,6 +13,8 @@ from typing import Any
 
 from sqlalchemy.engine import Engine
 
+from gamut.db.engine import make_session_factory
+from gamut.jobs.queue import recover_stale_jobs
 from gamut.worker.runner import WorkerConfig, process_one_job
 
 logger = logging.getLogger(__name__)
@@ -135,6 +137,28 @@ class WorkerManager:
             poll_interval_seconds=self._poll_interval,
             verify_digest=self._verify_digest,
         )
+        try:
+            with make_session_factory(self._engine).begin() as session:
+                recovered = recover_stale_jobs(
+                    session,
+                    stale_after_seconds=base_cfg.stale_job_seconds,
+                    max_attempts=base_cfg.max_attempts,
+                )
+                if recovered:
+                    logger.info(
+                        "Worker %s recovered %d stale job(s) on startup",
+                        self._worker_id,
+                        recovered,
+                    )
+        except Exception as exc:
+            logger.warning(
+                "Worker %s startup stale-job recovery skipped: %s",
+                self._worker_id,
+                type(exc).__name__,
+            )
+            with self._lock:
+                self._consecutive_errors += 1
+                self._last_error = f"startup_recovery:{type(exc).__name__}: {exc}"
         while not self._stop_event.is_set():
             prio_exp = self._next_priority_experiment()
             cfg = (

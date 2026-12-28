@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import select, text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from gamut.api.deps import get_db
@@ -21,6 +24,7 @@ from gamut.api.schemas import (
     ValidationCheckItem,
     ValidationReportSchema,
 )
+from gamut.config import PROJECT_ROOT
 from gamut.db.models.workflow import Variant, Workflow
 from gamut.mutate.engine import generate_mutation
 from gamut.mutate.registry import OPERATORS, WEAKNESS_CLASSES, discover_targets, get_operator
@@ -76,10 +80,44 @@ def _load_workflow_yaml(db: Session, workflow_id: int) -> tuple[Workflow, str]:
 
 
 @router.get("/health", response_model=HealthResponse)
-def health(db: Annotated[Session, Depends(get_db)]) -> HealthResponse:
-    """API and database liveness check endpoint."""
-    db.execute(text("SELECT 1"))
-    return HealthResponse(status="ok", database="ok")
+def health(
+    request: Request, db: Annotated[Session, Depends(get_db)]
+) -> HealthResponse | JSONResponse:
+    """API, database, and worker readiness check endpoint (never exposes secrets)."""
+    wm = getattr(request.app.state, "worker_manager", None)
+    worker_summary = None
+    if wm is not None:
+        ws = wm.status()
+        worker_summary = {
+            "enabled": ws.get("enabled"),
+            "alive": ws.get("alive"),
+            "running": ws.get("running"),
+            "processed_jobs": ws.get("processed_jobs"),
+            "consecutive_errors": ws.get("consecutive_errors"),
+        }
+    fp = getattr(request.app.state, "source_fingerprint", None)
+    try:
+        db.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        return JSONResponse(
+            status_code=503,
+            content=HealthResponse(
+                status="degraded",
+                database="unavailable",
+                pid=os.getpid(),
+                repo_root=str(PROJECT_ROOT),
+                source_fingerprint=fp,
+                worker=worker_summary,
+            ).model_dump(),
+        )
+    return HealthResponse(
+        status="ok",
+        database="ok",
+        pid=os.getpid(),
+        repo_root=str(PROJECT_ROOT),
+        source_fingerprint=fp,
+        worker=worker_summary,
+    )
 
 
 @router.post("/mutations/targets", response_model=TargetsResponse)

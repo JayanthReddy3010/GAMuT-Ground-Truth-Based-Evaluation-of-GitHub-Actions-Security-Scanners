@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
@@ -21,8 +22,11 @@ from gamut.api.lab import router as lab_router
 from gamut.api.mutations import router as mutations_router
 from gamut.api.part_a import router as part_a_router
 from gamut.api.uploads import router as uploads_router
+from gamut.config import compute_runtime_fingerprint, get_cors_origins
 from gamut.db.engine import create_app_engine
 from gamut.worker.manager import WorkerManager
+
+logger = logging.getLogger(__name__)
 
 
 def _error_payload(
@@ -55,9 +59,10 @@ async def _lifespan(application: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     """Create and configure the GAMuT FastAPI application."""
     application = FastAPI(title="GAMuT API", version="0.4.0", lifespan=_lifespan)
+    application.state.source_fingerprint = compute_runtime_fingerprint()
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+        allow_origins=get_cors_origins(),
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -96,6 +101,19 @@ def create_app() -> FastAPI:
                 "request_validation_error",
                 "Invalid request payload",
                 {"errors": exc.errors()},
+            ),
+        )
+
+    @application.exception_handler(Exception)
+    async def unhandled_exception_handler(
+        _request: Request, exc: Exception
+    ) -> JSONResponse:
+        logger.exception("Unhandled API exception: %s", type(exc).__name__)
+        return JSONResponse(
+            status_code=500,
+            content=_error_payload(
+                "internal_server_error",
+                "Internal server error",
             ),
         )
 
