@@ -1,0 +1,41 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_q0on9m2g:/work:ro",
+    "gamut-actionlint:phase1",
+    "-format",
+    "{{json .}}",
+    "/work/syn_issue_comment_labeler.yml"
+  ],
+  "config_hash": "d23079b260a6fab8e5b8f49e7b879df5b20aec721e1af842376dc83d4e665793",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 1,
+  "files_analysed": 1,
+  "image_digest": "sha256:fb55da7e1d92701a1343e1fae3ad030ec66c500d299e164eba15e8e7a77fd863",
+  "input_hash": "50509d17d8700ab42465e1a64711e3bcb673b5262a367f0135b55877e3c01076",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_q0on9m2g:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "d652d62fe2799733daa329ad44463f964d126b8d0b8ba512cb60f8a9fd3b6fdd",
+  "runtime_ms": 1217,
+  "scanner_name": "actionlint",
+  "scanner_version": "1.7.12",
+  "started_at": "2026-12-07T15:57:31.469363+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

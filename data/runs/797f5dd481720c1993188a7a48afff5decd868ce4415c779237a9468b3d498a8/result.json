@@ -1,0 +1,177 @@
+[
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 89,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 1425,
+              "end": 4523
+            }
+          },
+          "feature": "name: Require passing release checks on this commit\n      env:\n        GH_TOKEN: ${{ github.token }}\n        RC_GATE_CONTEXT: release/rc-gate\n      run: |-\n        set -euo pipefail\n        # Without this, a failed jobs lookup inside $( ) drops that run silently.\n        shopt -s inherit_errexit\n        blocked=0\n\n        # A cancelled run was superseded by a newer one, so it decides nothing.\n        # The jobs endpoint reports each job's latest attempt, so a re-run counts.\n        jobs=$(gh api \"repos/$GITHUB_REPOSITORY/actions/workflows/release-artifact-check.yml/runs?head_sha=$GITHUB_SHA&per_page=100\" \\\n            --jq '.workflow_runs[] | select(.conclusion != \"cancelled\") | \"\\(.id) \\(.status) \\(.html_url)\"' \\\n          | while read -r id status url; do\n              gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs\" \\\n                | jq -c --arg status \"$status\" --arg url \"$url\" \\\n                  'first(.jobs[] | select(.name == \"artifact-check\") | {status, conclusion, url: .html_url}) // {status: $status, conclusion: null, url: $url}'\n            done | jq -s '.')\n        failed=$(jq -r '.[] | select(.status == \"completed\" and .conclusion != \"success\") | .url' <<< \"$jobs\")\n        running=$(jq -r '.[] | select(.status != \"completed\") | .url' <<< \"$jobs\")\n        passed=$(jq '[.[] | select(.conclusion == \"success\")] | length' <<< \"$jobs\")\n        if [[ -n \"$failed\" ]]; then\n          echo \"::error::The artifact-check job failed on $GITHUB_SHA. Fix the candidate, or re-run the job if the failure was not caused by it: ${failed//$'\\n'/ }\"\n          blocked=1\n        elif [[ -n \"$running\" ]]; then\n          echo \"::error::The artifact-check job is still running on $GITHUB_SHA. Publish again once it passes: ${running//$'\\n'/ }\"\n          blocked=1\n        elif [[ \"$passed\" -eq 0 ]]; then\n          echo \"::error::Release: Artifact Check has not run on $GITHUB_SHA. Dispatch it on ${GITHUB_REF_NAME}, then publish again once it passes.\"\n          blocked=1\n        else\n          echo \"The artifact-check job passed on $GITHUB_SHA ($passed run(s)).\"\n        fi\n\n        gate=$(gh api \"repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status\" \\\n          | jq -r --arg context \"$RC_GATE_CONTEXT\" \\\n            'first(.statuses[] | select(.context == $context) | \"\\(.state)\\t\\(.description // \"\")\") // \"missing\\t\"')\n        state=${gate%%$'\\t'*}\n        description=${gate#*$'\\t'}\n        if [[ \"$state\" == \"success\" ]]; then\n          echo \"$RC_GATE_CONTEXT is success on $GITHUB_SHA: $description\"\n        elif [[ \"$state\" == \"missing\" ]]; then\n          echo \"::error::$GITHUB_SHA has no $RC_GATE_CONTEXT status. Once release testing clears this commit, the release owner sets it with: gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f context=$RC_GATE_CONTEXT -f state=success -f description='Release testing found no blockers'\"\n          blocked=1\n        else\n          echo \"::error::$RC_GATE_CONTEXT is $state on $GITHUB_SHA: $description\"\n          blocked=1\n        fi\n\n        exit \"$blocked\"\n        echo \"Input: ${{ github.event.inputs.target }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-publish.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 2557,
+              "fragment": {
+                "Raw": "github.event.inputs.target"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 25
+            },
+            "end_point": {
+              "row": 89,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 4493,
+              "end": 4519
+            }
+          },
+          "feature": "|-\n        set -euo pipefail\n        # Without this, a failed jobs lookup inside $( ) drops that run silently.\n        shopt -s inherit_errexit\n        blocked=0\n\n        # A cancelled run was superseded by a newer one, so it decides nothing.\n        # The jobs endpoint reports each job's latest attempt, so a re-run counts.\n        jobs=$(gh api \"repos/$GITHUB_REPOSITORY/actions/workflows/release-artifact-check.yml/runs?head_sha=$GITHUB_SHA&per_page=100\" \\\n            --jq '.workflow_runs[] | select(.conclusion != \"cancelled\") | \"\\(.id) \\(.status) \\(.html_url)\"' \\\n          | while read -r id status url; do\n              gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs\" \\\n                | jq -c --arg status \"$status\" --arg url \"$url\" \\\n                  'first(.jobs[] | select(.name == \"artifact-check\") | {status, conclusion, url: .html_url}) // {status: $status, conclusion: null, url: $url}'\n            done | jq -s '.')\n        failed=$(jq -r '.[] | select(.status == \"completed\" and .conclusion != \"success\") | .url' <<< \"$jobs\")\n        running=$(jq -r '.[] | select(.status != \"completed\") | .url' <<< \"$jobs\")\n        passed=$(jq '[.[] | select(.conclusion == \"success\")] | length' <<< \"$jobs\")\n        if [[ -n \"$failed\" ]]; then\n          echo \"::error::The artifact-check job failed on $GITHUB_SHA. Fix the candidate, or re-run the job if the failure was not caused by it: ${failed//$'\\n'/ }\"\n          blocked=1\n        elif [[ -n \"$running\" ]]; then\n          echo \"::error::The artifact-check job is still running on $GITHUB_SHA. Publish again once it passes: ${running//$'\\n'/ }\"\n          blocked=1\n        elif [[ \"$passed\" -eq 0 ]]; then\n          echo \"::error::Release: Artifact Check has not run on $GITHUB_SHA. Dispatch it on ${GITHUB_REF_NAME}, then publish again once it passes.\"\n          blocked=1\n        else\n          echo \"The artifact-check job passed on $GITHUB_SHA ($passed run(s)).\"\n        fi\n\n        gate=$(gh api \"repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status\" \\\n          | jq -r --arg context \"$RC_GATE_CONTEXT\" \\\n            'first(.statuses[] | select(.context == $context) | \"\\(.state)\\t\\(.description // \"\")\") // \"missing\\t\"')\n        state=${gate%%$'\\t'*}\n        description=${gate#*$'\\t'}\n        if [[ \"$state\" == \"success\" ]]; then\n          echo \"$RC_GATE_CONTEXT is success on $GITHUB_SHA: $description\"\n        elif [[ \"$state\" == \"missing\" ]]; then\n          echo \"::error::$GITHUB_SHA has no $RC_GATE_CONTEXT status. Once release testing clears this commit, the release owner sets it with: gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f context=$RC_GATE_CONTEXT -f state=success -f description='Release testing found no blockers'\"\n          blocked=1\n        else\n          echo \"::error::$RC_GATE_CONTEXT is $state on $GITHUB_SHA: $description\"\n          blocked=1\n        fi\n\n        exit \"$blocked\"\n        echo \"Input: ${{ github.event.inputs.target }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-publish.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1573,
+              "end": 1576
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/release-publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

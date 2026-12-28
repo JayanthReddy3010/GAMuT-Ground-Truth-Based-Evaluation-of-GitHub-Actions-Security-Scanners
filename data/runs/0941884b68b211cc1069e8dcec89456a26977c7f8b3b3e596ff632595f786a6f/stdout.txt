@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":".github/workflows/minimal-tests.yml","line":43,"column":41,"kind":"expression-injection","snippet":"    - name: Install uv","end_column":41}]

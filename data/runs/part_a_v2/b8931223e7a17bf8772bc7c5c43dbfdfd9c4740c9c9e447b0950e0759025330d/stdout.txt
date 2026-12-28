@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":".github/workflows/docs.yml","line":26,"column":106,"kind":"expression-injection","snippet":"        rustup toolchain install stable --profile minimal","end_column":106}]

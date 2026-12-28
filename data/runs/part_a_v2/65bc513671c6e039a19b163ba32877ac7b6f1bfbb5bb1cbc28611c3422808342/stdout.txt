@@ -1,0 +1,1 @@
+[{"message":"Write to \"$GITHUB_ENV\" in a bash script.","filepath":".github/workflows/syn_multi_job_artifacts.yml","line":20,"column":19,"kind":"dangerous-write","snippet":"  verify:","end_column":19}]

@@ -1,0 +1,1838 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "optional-lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 8
+            },
+            "end_point": {
+              "row": 44,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 1140,
+              "end": 1212
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_152.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-python-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 8
+            },
+            "end_point": {
+              "row": 79,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 2733,
+              "end": 2805
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_152.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-cpp"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 123,
+              "column": 8
+            },
+            "end_point": {
+              "row": 123,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 4695,
+              "end": 4767
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_152.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 147,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 6072
+            }
+          },
+          "feature": "name: Lint\n\non:\n  push:\n    branches:\n      - main\n      - rel-*\n  pull_request:\n  workflow_dispatch:\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}\n  cancel-in-progress: true\n\njobs:\n  lint-action-pins:\n    name: GitHub Actions pinning\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Check action SHA pins\n        uses: suzuki-shunsuke/pinact-action@896d595f299e71d65b9d28349d6956abe144390a # v3.0.0\n        with:\n          fix: \"false\"\n          no_api: \"true\"\n\n  optional-lint:\n    name: Optional Lint\n    # Outside a PR there is no diff to filter, so reviewdog reports every pre-existing finding in the repo,\n    # exceeds GitHub's annotation limit, and fails the job.\n    if: github.event_name == 'pull_request'\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n    permissions:\n      contents: read\n      pull-requests: read\n      checks: write\n    steps:\n\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - name: misspell # Check spellings as well\n        uses: reviewdog/action-misspell@840bfbe9f804da9afb0bd739dc4689012f3fdd2d # v1.30.4\n        with:\n          github_token: ${{ secrets.github_token }}\n          # No locale, so both US and UK spellings are accepted for now. With locale US, over 40% of findings on main\n          # were UK spellings (e.g. \"behaviour\", \"cancelled\") rather than typos, and some can't be changed: the public\n          # CANCELLED status code and GitHub's \"cancelled\" API value. Real misspellings are still flagged either way.\n          # Case-insensitive false positive: NTO = NodesToOptimize alias used in optimizer code.\n          # \"spectre\" is the MSVC /Qspectre mitigation and Spectre CRT library name, not a misspelling of \"specter\".\n          ignore: nto,spectre\n          exclude: |\n            ./.git/*\n            */package-lock.json\n          reporter: github-pr-check\n          level: info\n          filter_mode: added\n          fail_level: any\n      - name: shellcheck # Static check shell scripts\n        uses: reviewdog/action-shellcheck@d0b8d5fd7fad6afdb6e1b6ce1778892be4d1f427 # v1.34.1\n        with:\n          github_token: ${{ secrets.github_token }}\n          reporter: github-pr-check\n          level: info\n          filter_mode: file\n\n  lint-python-format:\n    # Required workflow\n    name: Python format\n    runs-on: [ort-github-linux-16-amd-wcus-ss]\n    timeout-minutes: 120\n    permissions:\n      contents: read\n      security-events: write\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - name: Setup Python\n        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0\n        with:\n          # Use a version pre-installed in the runner pool's read-only tool cache; requesting an\n          # uncached version makes setup-python fail trying to write to /opt/hostedtoolcache.\n          # This is only the interpreter lintrunner runs on. The Python syntax the linters target\n          # is set by target-version under [tool.ruff] in pyproject.toml, independently of this.\n          python-version: \"3.12\"\n      - name: Update PATH\n        run: |\n          echo \"$HOME/.local/bin\" >> \"$GITHUB_PATH\"\n      - name: Install dependencies\n        run: |\n          set -e -x\n          python -m pip install --user -r requirements-dev.txt\n          lintrunner init\n      - name: Run lintrunner on all files\n        run: |\n          set +e\n          if ! lintrunner --force-color --all-files --tee-json=lint.json -v; then\n              echo \"\"\n              echo -e \"\\e[1m\\e[36mYou can reproduce these results locally by using \\`lintrunner\\`. To set up lintrunner locally, see https://github.com/microsoft/onnxruntime/blob/main/docs/Coding_Conventions_and_Standards.md#linting .\\e[0m\"\n              exit 1\n          fi\n      - name: Produce SARIF\n        if: always()\n        run: |\n          python -m lintrunner_adapters to-sarif lint.json lintrunner.sarif\n      - name: Upload SARIF file\n        if: always()\n        continue-on-error: true\n        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3\n        with:\n          # Path to SARIF file relative to the root of the repository\n          sarif_file: lintrunner.sarif\n          category: lintrunner\n          checkout_path: ${{ github.workspace }}\n\n  lint-cpp:\n    name: Optional Lint C++\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - name: Update PATH\n        run: |\n          echo \"$HOME/.local/bin\" >> \"$GITHUB_PATH\"\n\n      - name: Install ninja\n        run: python -m pip install --user --upgrade ninja\n      - name: Generate compile_commands.json\n        run: |\n          python tools/ci_build/build.py \\\n            --cmake_generator \"Ninja\" \\\n            --build_dir build \\\n            --update \\\n            --cmake_extra_defines CMAKE_EXPORT_COMPILE_COMMANDS=ON\n      - name: Generate ONNX protobuf files\n        run: cmake --build build/Debug --config Debug --target onnx_proto\n      - uses: reviewdog/action-cpplint@85949cd74d65e9f24a0410483991e50b7aefeb61 # v1.13.0\n        continue-on-error: true\n        with:\n          github_token: ${{ secrets.github_token }}\n          reporter: github-pr-check\n          level: info\n          flags: --linelength=120 --exclude=java/src/main/native/*.c --exclude=onnxruntime/core/mlas/inc/* --exclude=onnxruntime/core/mlas/lib/* --exclude=onnxruntime/contrib_ops/cuda/bert/flash_attention/* --exclude=build/Debug/* --exclude=cmake/* --exclude=csharp/test/* --exclude=onnxruntime/core/providers/dml/DmlExecutionProvider/src/Operators/GeneratedShaders/* --exclude=orttraining/orttraining/test/* --exclude=onnxruntime/test/* --exclude=winml/*\n          filter: \"-runtime/references\"\n",
+          "comments": [
+            "# v7.0.1",
+            "# v3.0.0",
+            "# Outside a PR there is no diff to filter, so reviewdog reports every pre-existing finding in the repo,",
+            "# exceeds GitHub's annotation limit, and fails the job.",
+            "# v7.0.1",
+            "# Check spellings as well",
+            "# v1.30.4",
+            "# No locale, so both US and UK spellings are accepted for now. With locale US, over 40% of findings on main",
+            "# were UK spellings (e.g. \"behaviour\", \"cancelled\") rather than typos, and some can't be changed: the public",
+            "# CANCELLED status code and GitHub's \"cancelled\" API value. Real misspellings are still flagged either way.",
+            "# Case-insensitive false positive: NTO = NodesToOptimize alias used in optimizer code.",
+            "# \"spectre\" is the MSVC /Qspectre mitigation and Spectre CRT library name, not a misspelling of \"specter\".",
+            "# Static check shell scripts",
+            "# v1.34.1",
+            "# Required workflow",
+            "# v7.0.1",
+            "# v7.1.0",
+            "# Use a version pre-installed in the runner pool's read-only tool cache; requesting an",
+            "# uncached version makes setup-python fail trying to write to /opt/hostedtoolcache.",
+            "# This is only the interpreter lintrunner runs on. The Python syntax the linters target",
+            "# is set by target-version under [tool.ruff] in pyproject.toml, independently of this.",
+            "# v4.39.3",
+            "# Path to SARIF file relative to the root of the repository",
+            "# v7.0.1",
+            "# v1.13.0"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-cpp"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 118,
+              "column": 2
+            },
+            "end_point": {
+              "row": 147,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 4586,
+              "end": 6072
+            }
+          },
+          "feature": "  lint-cpp:\n    name: Optional Lint C++\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - name: Update PATH\n        run: |\n          echo \"$HOME/.local/bin\" >> \"$GITHUB_PATH\"\n\n      - name: Install ninja\n        run: python -m pip install --user --upgrade ninja\n      - name: Generate compile_commands.json\n        run: |\n          python tools/ci_build/build.py \\\n            --cmake_generator \"Ninja\" \\\n            --build_dir build \\\n            --update \\\n            --cmake_extra_defines CMAKE_EXPORT_COMPILE_COMMANDS=ON\n      - name: Generate ONNX protobuf files\n        run: cmake --build build/Debug --config Debug --target onnx_proto\n      - uses: reviewdog/action-cpplint@85949cd74d65e9f24a0410483991e50b7aefeb61 # v1.13.0\n        continue-on-error: true\n        with:\n          github_token: ${{ secrets.github_token }}\n          reporter: github-pr-check\n          level: info\n          flags: --linelength=120 --exclude=java/src/main/native/*.c --exclude=onnxruntime/core/mlas/inc/* --exclude=onnxruntime/core/mlas/lib/* --exclude=onnxruntime/contrib_ops/cuda/bert/flash_attention/* --exclude=build/Debug/* --exclude=cmake/* --exclude=csharp/test/* --exclude=onnxruntime/core/providers/dml/DmlExecutionProvider/src/Operators/GeneratedShaders/* --exclude=orttraining/orttraining/test/* --exclude=onnxruntime/test/* --exclude=winml/*\n          filter: \"-runtime/references\"\n",
+          "comments": [
+            "# v7.0.1",
+            "# v1.13.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_152.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-cpp"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 118,
+              "column": 2
+            },
+            "end_point": {
+              "row": 147,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 4586,
+              "end": 6072
+            }
+          },
+          "feature": "  lint-cpp:\n    name: Optional Lint C++\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - name: Update PATH\n        run: |\n          echo \"$HOME/.local/bin\" >> \"$GITHUB_PATH\"\n\n      - name: Install ninja\n        run: python -m pip install --user --upgrade ninja\n      - name: Generate compile_commands.json\n        run: |\n          python tools/ci_build/build.py \\\n            --cmake_generator \"Ninja\" \\\n            --build_dir build \\\n            --update \\\n            --cmake_extra_defines CMAKE_EXPORT_COMPILE_COMMANDS=ON\n      - name: Generate ONNX protobuf files\n        run: cmake --build build/Debug --config Debug --target onnx_proto\n      - uses: reviewdog/action-cpplint@85949cd74d65e9f24a0410483991e50b7aefeb61 # v1.13.0\n        continue-on-error: true\n        with:\n          github_token: ${{ secrets.github_token }}\n          reporter: github-pr-check\n          level: info\n          flags: --linelength=120 --exclude=java/src/main/native/*.c --exclude=onnxruntime/core/mlas/inc/* --exclude=onnxruntime/core/mlas/lib/* --exclude=onnxruntime/contrib_ops/cuda/bert/flash_attention/* --exclude=build/Debug/* --exclude=cmake/* --exclude=csharp/test/* --exclude=onnxruntime/core/providers/dml/DmlExecutionProvider/src/Operators/GeneratedShaders/* --exclude=orttraining/orttraining/test/* --exclude=onnxruntime/test/* --exclude=winml/*\n          filter: \"-runtime/references\"\n",
+          "comments": [
+            "# v7.0.1",
+            "# v1.13.0"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-debug"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 4
+            },
+            "end_point": {
+              "row": 39,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1752,
+              "end": 1786
+            }
+          },
+          "feature": "    name: Build Linux x64 Debug (ASan)",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-debug"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 10
+            },
+            "end_point": {
+              "row": 40,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 1797,
+              "end": 1841
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-release"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 4
+            },
+            "end_point": {
+              "row": 54,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2368,
+              "end": 2397
+            }
+          },
+          "feature": "    name: Build Linux x64 Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-release"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 10
+            },
+            "end_point": {
+              "row": 55,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 2408,
+              "end": 2452
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-release-py314"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 70,
+              "column": 4
+            },
+            "end_point": {
+              "row": 70,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 3185,
+              "end": 3228
+            }
+          },
+          "feature": "    name: Build Linux x64 Release (Python 3.14)",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-release-py314"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 71,
+              "column": 10
+            },
+            "end_point": {
+              "row": 71,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 3239,
+              "end": 3283
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-no-exceptions"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 4
+            },
+            "end_point": {
+              "row": 89,
+              "column": 58
+            },
+            "offset_span": {
+              "start": 4389,
+              "end": 4443
+            }
+          },
+          "feature": "    name: Build Linux x64 MinSizeRel (Exceptions Disabled)",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-x64-no-exceptions"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 90,
+              "column": 10
+            },
+            "end_point": {
+              "row": 90,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 4454,
+              "end": 4498
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-arm64-debug"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 106,
+              "column": 4
+            },
+            "end_point": {
+              "row": 106,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 5238,
+              "end": 5267
+            }
+          },
+          "feature": "    name: Build Linux arm64 Debug",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-arm64-debug"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 10
+            },
+            "end_point": {
+              "row": 107,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 5278,
+              "end": 5322
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-arm64-release"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 121,
+              "column": 4
+            },
+            "end_point": {
+              "row": 121,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 5930,
+              "end": 5961
+            }
+          },
+          "feature": "    name: Build Linux arm64 Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_154.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-arm64-release"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 10
+            },
+            "end_point": {
+              "row": 122,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 5972,
+              "end": 6016
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_154.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 8
+            },
+            "end_point": {
+              "row": 62,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 2131,
+              "end": 2231
+            }
+          },
+          "feature": "name: Checkout code\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_155.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 103,
+              "column": 8
+            },
+            "end_point": {
+              "row": 111,
+              "column": 97
+            },
+            "offset_span": {
+              "start": 4091,
+              "end": 4528
+            }
+          },
+          "feature": "name: Verify GPU access in Docker\n        run: |\n          docker run --rm --gpus all \\\n            \"${{ steps.build_docker_image_step.outputs.full-image-name }}\" \\\n            nvidia-smi\n\n      # --- Run Tests using the downloaded build ---\n      # The run-build-script-in-docker action mounts ${{ runner.temp }} to /onnxruntime_src/build\n      # So build.py --build_dir build/Release inside the container correctly finds the artifacts.",
+          "comments": [
+            "# --- Run Tests using the downloaded build ---",
+            "# The run-build-script-in-docker action mounts ${{ runner.temp }} to /onnxruntime_src/build",
+            "# So build.py --build_dir build/Release inside the container correctly finds the artifacts."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 33,
+              "fragment": {
+                "Raw": "steps.build_docker_image_step.outputs.full-image-name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 106,
+              "column": 17
+            },
+            "end_point": {
+              "row": 106,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 4196,
+              "end": 4249
+            }
+          },
+          "feature": "|\n          docker run --rm --gpus all \\\n            \"${{ steps.build_docker_image_step.outputs.full-image-name }}\" \\\n            nvidia-smi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 104,
+              "column": 8
+            },
+            "end_point": {
+              "row": 104,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 4133,
+              "end": 4136
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-cuda-x64-release"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 4
+            },
+            "end_point": {
+              "row": 19,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 365,
+              "end": 399
+            }
+          },
+          "feature": "    name: Build Linux CUDA x64 Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-linux-cuda-x64-release"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/reusable_linux_build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 10
+            },
+            "end_point": {
+              "row": 21,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 478,
+              "end": 522
+            }
+          },
+          "feature": "./.github/workflows/reusable_linux_build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_155.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "id"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 8
+            },
+            "end_point": {
+              "row": 65,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 2292,
+              "end": 2319
+            }
+          },
+          "feature": "        id: build_docker_image_step",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/actions/build-docker-image"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 64,
+              "column": 14
+            },
+            "end_point": {
+              "row": 64,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 2247,
+              "end": 2283
+            }
+          },
+          "feature": "./.github/actions/build-docker-image",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_155.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 112,
+              "column": 8
+            },
+            "end_point": {
+              "row": 112,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4537,
+              "end": 4560
+            }
+          },
+          "feature": "name: Test ONNX Runtime",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/actions/run-build-script-in-docker"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 114,
+              "column": 14
+            },
+            "end_point": {
+              "row": 114,
+              "column": 58
+            },
+            "offset_span": {
+              "start": 4597,
+              "end": 4641
+            }
+          },
+          "feature": "./.github/actions/run-build-script-in-docker",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_155.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 134,
+              "column": 8
+            },
+            "end_point": {
+              "row": 134,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 5588,
+              "end": 5616
+            }
+          },
+          "feature": "name: Summarize test results",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_155.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-linux-cuda-x64-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/actions/summarize-test-results"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 14
+            },
+            "end_point": {
+              "row": 136,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 5745,
+              "end": 5785
+            }
+          },
+          "feature": "./.github/actions/summarize-test-results",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_155.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

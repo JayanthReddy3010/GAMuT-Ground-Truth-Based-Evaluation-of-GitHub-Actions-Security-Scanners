@@ -1,0 +1,549 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 261
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 268,
+              "end": 349
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        ref: main\n        path: main-branch",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 6
+            },
+            "end_point": {
+              "row": 61,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 893,
+              "end": 2047
+            }
+          },
+          "feature": "name: Check for tools changes in smithy-rs\n      run: |-\n        CURRENT_SMITHY_RS_VERSION=$(jq -r \".dependencies.smithyRsVersion\" config.json)\n        echo \"Current branch smithyRsVersion: $CURRENT_SMITHY_RS_VERSION\"\n\n        MAIN_SMITHY_RS_VERSION=$(jq -r \".dependencies.smithyRsVersion\" main-branch/config.json)\n        echo \"Main branch smithyRsVersion: $MAIN_SMITHY_RS_VERSION\"\n\n        cd smithy-rs\n        git fetch origin --tags -q\n\n        # Check for tools changes between main branch version and current version\n        CHANGED_FILES=$(git diff --name-only $MAIN_SMITHY_RS_VERSION..$CURRENT_SMITHY_RS_VERSION)\n\n        if echo \"$CHANGED_FILES\" | grep -q \"^tools/\"; then\n          echo \"::error::Tools changes detected between $MAIN_SMITHY_RS_VERSION and $CURRENT_SMITHY_RS_VERSION\"\n          echo \"$CHANGED_FILES\" | grep \"^tools/\"\n          echo \"::error::Complete an internal release before updating config.json. After completion, use the bot user to force-merge this PR to main.\"\n          exit 1\n        else\n          echo \"No tools changes detected - check passed\"\n        fi\n        echo \"Input: ${{ github.event.pull_request.title }}\"\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 921,
+              "fragment": {
+                "Raw": "github.event.pull_request.title"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 25
+            },
+            "end_point": {
+              "row": 59,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 2010,
+              "end": 2041
+            }
+          },
+          "feature": "|-\n        CURRENT_SMITHY_RS_VERSION=$(jq -r \".dependencies.smithyRsVersion\" config.json)\n        echo \"Current branch smithyRsVersion: $CURRENT_SMITHY_RS_VERSION\"\n\n        MAIN_SMITHY_RS_VERSION=$(jq -r \".dependencies.smithyRsVersion\" main-branch/config.json)\n        echo \"Main branch smithyRsVersion: $MAIN_SMITHY_RS_VERSION\"\n\n        cd smithy-rs\n        git fetch origin --tags -q\n\n        # Check for tools changes between main branch version and current version\n        CHANGED_FILES=$(git diff --name-only $MAIN_SMITHY_RS_VERSION..$CURRENT_SMITHY_RS_VERSION)\n\n        if echo \"$CHANGED_FILES\" | grep -q \"^tools/\"; then\n          echo \"::error::Tools changes detected between $MAIN_SMITHY_RS_VERSION and $CURRENT_SMITHY_RS_VERSION\"\n          echo \"$CHANGED_FILES\" | grep \"^tools/\"\n          echo \"::error::Complete an internal release before updating config.json. After completion, use the bot user to force-merge this PR to main.\"\n          exit 1\n        else\n          echo \"No tools changes detected - check passed\"\n        fi\n        echo \"Input: ${{ github.event.pull_request.title }}\"\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 942,
+              "end": 945
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 261
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 12
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 242,
+              "end": 261
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 268,
+              "end": 349
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        ref: main\n        path: main-branch",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/release-checks.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-config"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 12
+            },
+            "end_point": {
+              "row": 17,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 274,
+              "end": 293
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/codeql-analysis.yml",
+      "reference": {
+        "file": "/work/.github/workflows/codeql-analysis.yml",
+        "line": 29,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "main",
+        "original": "actions/checkout@main",
+        "source_text": "actions/checkout@main",
+        "start_offset": 606,
+        "end_offset": 627,
+        "scalar_end_offset": 627,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

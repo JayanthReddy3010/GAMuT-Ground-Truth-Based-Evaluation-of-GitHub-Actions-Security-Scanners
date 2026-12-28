@@ -1,0 +1,43 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_zae21iho:/work:ro",
+    "gamut-poutine:phase1",
+    "analyze_local",
+    "--format",
+    "json",
+    "--disable-version-check",
+    "/work"
+  ],
+  "config_hash": "bdeab02d18d7c7e99c2df5058571b753a7679efd34aca75036dfb5ea5a2a3218",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:2bb41205e4cf73e464666ce2c077fc1ec39d8c8db93aae219c02379c5bb4da47",
+  "input_hash": "3f7e2d2711d5cda9609eed69a56b6be8eb1ac1817dbacf5b680dc72bb8b0c3c9",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_zae21iho:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "da1851d14e5f59fe7d03ada1b6160f853131116f7acc81a99d935b756e477a67",
+  "runtime_ms": 1225,
+  "scanner_name": "poutine",
+  "scanner_version": "1.1.6",
+  "started_at": "2026-12-07T16:01:48.565755+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

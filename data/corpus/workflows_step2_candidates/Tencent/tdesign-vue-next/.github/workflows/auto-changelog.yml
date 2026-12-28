@@ -1,0 +1,57 @@
+name: auto-changelog
+
+on:
+  pull_request:
+    types: [opened]
+
+  pull_request_review:
+    types: [submitted]
+
+  issue_comment:
+    types: [created, edited]
+
+jobs:
+  changelog:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ${{ github.event.pull_request.number }} > pr-id.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-id
+          path: pr-id.txt
+          retention-days: 5
+
+  comment-release-changelog:
+    if: github.event.pull_request && startsWith(github.head_ref, 'release/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: auto-changelog
+        uses: TDesignOteam/tdesign-changelog-action@next
+        with:
+          token: ${{ secrets.TDESIGN_BOT_TOKEN }}
+          mode: monorepo
+          packages: |
+            tdesign-vue-next
+            tdesign-mobile-vue
+            @tdesign-vue-next/chat
+            @tdesign-vue-next/nuxt
+            @tdesign-vue-next/auto-import-resolver
+          translate-api-key: ${{ secrets.TRANSLATE_API_KEY }}
+
+  commit-changelog:
+    if: github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - name: auto-changelog
+        uses: TDesignOteam/tdesign-changelog-action@next
+        with:
+          token: ${{ secrets.TDESIGN_BOT_TOKEN }}
+          mode: monorepo
+          packages: |
+            tdesign-vue-next
+            tdesign-mobile-vue
+            @tdesign-vue-next/chat
+            @tdesign-vue-next/nuxt
+            @tdesign-vue-next/auto-import-resolver

@@ -1,0 +1,1778 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_696.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_696.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 927,
+        "end_offset": 946,
+        "scalar_end_offset": 946,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_696.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_696.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 1004,
+        "end_offset": 1027,
+        "scalar_end_offset": 1027,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_696.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_696.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2773,
+        "end_offset": 2805,
+        "scalar_end_offset": 2805,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_696.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_696.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2903,
+        "end_offset": 2917,
+        "scalar_end_offset": 2917,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_696.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_696.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5277,
+        "end_offset": 5303,
+        "scalar_end_offset": 5303,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_697.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_697.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 968,
+        "end_offset": 987,
+        "scalar_end_offset": 987,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_697.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_697.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 1045,
+        "end_offset": 1068,
+        "scalar_end_offset": 1068,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_697.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_697.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2828,
+        "end_offset": 2860,
+        "scalar_end_offset": 2860,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_697.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_697.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2958,
+        "end_offset": 2972,
+        "scalar_end_offset": 2972,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_697.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_697.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5381,
+        "end_offset": 5407,
+        "scalar_end_offset": 5407,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_698.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_698.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 991,
+        "end_offset": 1010,
+        "scalar_end_offset": 1010,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_698.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_698.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 1068,
+        "end_offset": 1091,
+        "scalar_end_offset": 1091,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_698.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_698.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2869,
+        "end_offset": 2901,
+        "scalar_end_offset": 2901,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_698.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_698.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2999,
+        "end_offset": 3013,
+        "scalar_end_offset": 3013,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_698.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_698.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5485,
+        "end_offset": 5511,
+        "scalar_end_offset": 5511,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_699.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_699.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 883,
+        "end_offset": 902,
+        "scalar_end_offset": 902,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_699.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_699.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 960,
+        "end_offset": 983,
+        "scalar_end_offset": 983,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_699.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_699.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2707,
+        "end_offset": 2739,
+        "scalar_end_offset": 2739,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_699.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_699.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2837,
+        "end_offset": 2851,
+        "scalar_end_offset": 2851,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_699.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_699.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5134,
+        "end_offset": 5160,
+        "scalar_end_offset": 5160,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_700.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_700.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 899,
+        "end_offset": 918,
+        "scalar_end_offset": 918,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_700.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_700.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 976,
+        "end_offset": 999,
+        "scalar_end_offset": 999,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_700.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_700.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2731,
+        "end_offset": 2763,
+        "scalar_end_offset": 2763,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_700.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_700.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2861,
+        "end_offset": 2875,
+        "scalar_end_offset": 2875,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_700.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_700.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5186,
+        "end_offset": 5212,
+        "scalar_end_offset": 5212,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_701.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_701.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1087,
+        "end_offset": 1106,
+        "scalar_end_offset": 1106,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_701.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_701.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 1164,
+        "end_offset": 1187,
+        "scalar_end_offset": 1187,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_701.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_701.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2929,
+        "end_offset": 2961,
+        "scalar_end_offset": 2961,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_701.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_701.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 3059,
+        "end_offset": 3073,
+        "scalar_end_offset": 3073,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_701.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_701.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 5467,
+        "end_offset": 5493,
+        "scalar_end_offset": 5493,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_702.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_702.yml",
+        "line": 29,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 824,
+        "end_offset": 843,
+        "scalar_end_offset": 843,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_702.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_702.yml",
+        "line": 31,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 901,
+        "end_offset": 924,
+        "scalar_end_offset": 924,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_702.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_702.yml",
+        "line": 71,
+        "column": 15,
+        "repository": "AliSajid/random-wait-action",
+        "ref": "main",
+        "original": "AliSajid/random-wait-action@main",
+        "source_text": "AliSajid/random-wait-action@main",
+        "start_offset": 2626,
+        "end_offset": 2658,
+        "scalar_end_offset": 2658,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `AliSajid/random-wait-action@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list AliSajid/random-wait-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference AliSajid/random-wait-action@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin AliSajid/random-wait-action@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_702.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_702.yml",
+        "line": 76,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2756,
+        "end_offset": 2770,
+        "scalar_end_offset": 2770,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_702.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_702.yml",
+        "line": 120,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v4",
+        "original": "actions/upload-artifact@v4",
+        "source_text": "actions/upload-artifact@v4",
+        "start_offset": 4976,
+        "end_offset": 5002,
+        "scalar_end_offset": 5002,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_703.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_703.yml",
+        "line": 57,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1885,
+        "end_offset": 1904,
+        "scalar_end_offset": 1904,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_703.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_703.yml",
+        "line": 62,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v5",
+        "original": "actions/setup-python@v5",
+        "source_text": "actions/setup-python@v5",
+        "start_offset": 2015,
+        "end_offset": 2038,
+        "scalar_end_offset": 2038,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v5`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v5' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v5 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v5 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_703.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_703.yml",
+        "line": 65,
+        "column": 15,
+        "repository": "snok/install-poetry",
+        "ref": "v1",
+        "original": "snok/install-poetry@v1",
+        "source_text": "snok/install-poetry@v1",
+        "start_offset": 2121,
+        "end_offset": 2143,
+        "scalar_end_offset": 2143,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `snok/install-poetry@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list snok/install-poetry' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference snok/install-poetry@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin snok/install-poetry@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_703.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_703.yml",
+        "line": 67,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 2184,
+        "end_offset": 2198,
+        "scalar_end_offset": 2198,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_703.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_703.yml",
+        "line": 96,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v3",
+        "original": "actions/upload-artifact@v3",
+        "source_text": "actions/upload-artifact@v3",
+        "start_offset": 3237,
+        "end_offset": 3263,
+        "scalar_end_offset": 3263,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_704.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_704.yml",
+        "line": 44,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1348,
+        "end_offset": 1367,
+        "scalar_end_offset": 1367,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_704.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_704.yml",
+        "line": 49,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v5",
+        "original": "actions/setup-python@v5",
+        "source_text": "actions/setup-python@v5",
+        "start_offset": 1478,
+        "end_offset": 1501,
+        "scalar_end_offset": 1501,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v5`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v5' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v5 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v5 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_704.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_704.yml",
+        "line": 52,
+        "column": 15,
+        "repository": "snok/install-poetry",
+        "ref": "v1",
+        "original": "snok/install-poetry@v1",
+        "source_text": "snok/install-poetry@v1",
+        "start_offset": 1584,
+        "end_offset": 1606,
+        "scalar_end_offset": 1606,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `snok/install-poetry@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list snok/install-poetry' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference snok/install-poetry@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin snok/install-poetry@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_704.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_704.yml",
+        "line": 79,
+        "column": 15,
+        "repository": "actions/upload-artifact",
+        "ref": "v3",
+        "original": "actions/upload-artifact@v3",
+        "source_text": "actions/upload-artifact@v3",
+        "start_offset": 2712,
+        "end_offset": 2738,
+        "scalar_end_offset": 2738,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-artifact@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/upload-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-artifact@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-artifact@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_704.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_704.yml",
+        "line": 99,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 3231,
+        "end_offset": 3250,
+        "scalar_end_offset": 3250,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_705.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_705.yml",
+        "line": 46,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 1267,
+        "end_offset": 1286,
+        "scalar_end_offset": 1286,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_705.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_705.yml",
+        "line": 60,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v5",
+        "original": "actions/setup-python@v5",
+        "source_text": "actions/setup-python@v5",
+        "start_offset": 1683,
+        "end_offset": 1706,
+        "scalar_end_offset": 1706,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v5`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v5' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v5 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v5 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_705.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_705.yml",
+        "line": 63,
+        "column": 15,
+        "repository": "snok/install-poetry",
+        "ref": "v1",
+        "original": "snok/install-poetry@v1",
+        "source_text": "snok/install-poetry@v1",
+        "start_offset": 1804,
+        "end_offset": 1826,
+        "scalar_end_offset": 1826,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `snok/install-poetry@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list snok/install-poetry' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference snok/install-poetry@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin snok/install-poetry@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_706.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_706.yml",
+        "line": 17,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 207,
+        "end_offset": 226,
+        "scalar_end_offset": 226,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_706.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_706.yml",
+        "line": 20,
+        "column": 15,
+        "repository": "actions/setup-node",
+        "ref": "v3",
+        "original": "actions/setup-node@v3",
+        "source_text": "actions/setup-node@v3",
+        "start_offset": 273,
+        "end_offset": 294,
+        "scalar_end_offset": 294,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_707.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_707.yml",
+        "line": 14,
+        "column": 15,
+        "repository": "actions/stale",
+        "ref": "v8",
+        "original": "actions/stale@v8",
+        "source_text": "actions/stale@v8",
+        "start_offset": 269,
+        "end_offset": 285,
+        "scalar_end_offset": 285,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/stale@v8`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v8' is not found on GitHub. Try 'scharf list actions/stale' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/stale@v8 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/stale@v8 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_709.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_709.yml",
+        "line": 28,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 587,
+        "end_offset": 606,
+        "scalar_end_offset": 606,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_709.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_709.yml",
+        "line": 52,
+        "column": 15,
+        "repository": "actions/create-release",
+        "ref": "v1",
+        "original": "actions/create-release@v1",
+        "source_text": "actions/create-release@v1",
+        "start_offset": 1570,
+        "end_offset": 1595,
+        "scalar_end_offset": 1595,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/create-release@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list actions/create-release' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/create-release@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/create-release@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_709.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_709.yml",
+        "line": 64,
+        "column": 15,
+        "repository": "actions/upload-release-asset",
+        "ref": "v1",
+        "original": "actions/upload-release-asset@v1",
+        "source_text": "actions/upload-release-asset@v1",
+        "start_offset": 1980,
+        "end_offset": 2011,
+        "scalar_end_offset": 2011,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-release-asset@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list actions/upload-release-asset' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-release-asset@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-release-asset@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_710.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_710.yml",
+        "line": 17,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 242,
+        "end_offset": 261,
+        "scalar_end_offset": 261,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_710.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_710.yml",
+        "line": 20,
+        "column": 15,
+        "repository": "actions/setup-python",
+        "ref": "v4",
+        "original": "actions/setup-python@v4",
+        "source_text": "actions/setup-python@v4",
+        "start_offset": 320,
+        "end_offset": 343,
+        "scalar_end_offset": 343,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-python@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-python' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-python@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-python@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_710.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_710.yml",
+        "line": 25,
+        "column": 15,
+        "repository": "azure/login",
+        "ref": "v1",
+        "original": "azure/login@v1",
+        "source_text": "azure/login@v1",
+        "start_offset": 431,
+        "end_offset": 445,
+        "scalar_end_offset": 445,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `azure/login@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list azure/login' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference azure/login@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin azure/login@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_711.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_711.yml",
+        "line": 46,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 1382,
+        "end_offset": 1401,
+        "scalar_end_offset": 1401,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_711.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_711.yml",
+        "line": 60,
+        "column": 15,
+        "repository": "conda-incubator/setup-miniconda",
+        "ref": "v2",
+        "original": "conda-incubator/setup-miniconda@v2",
+        "source_text": "conda-incubator/setup-miniconda@v2",
+        "start_offset": 2055,
+        "end_offset": 2089,
+        "scalar_end_offset": 2089,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `conda-incubator/setup-miniconda@v2`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v2' is not found on GitHub. Try 'scharf list conda-incubator/setup-miniconda' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference conda-incubator/setup-miniconda@v2 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin conda-incubator/setup-miniconda@v2 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 59
+}

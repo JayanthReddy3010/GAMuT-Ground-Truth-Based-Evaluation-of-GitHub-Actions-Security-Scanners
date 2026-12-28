@@ -1,0 +1,42 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_5wr2rorm:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "config_hash": "e02b41f7c7fa8ce272d845565a73373b8c75781418b629e5267edb8742c5d156",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:b6c2b98c37044df7db5e023e2302247a60a487565f77c20b6fe6821decb95c0a",
+  "input_hash": "7a667f02469830c56eaa39ed8db8ac36a13251cc2ea1a9ce4630c9ef3a1ef004",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_5wr2rorm:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "4ec9b607995091722eb30023c997b51480562878fbf21c60cc4f540f5a465692",
+  "runtime_ms": 1219,
+  "scanner_name": "scharf",
+  "scanner_version": "1.4.2",
+  "started_at": "2026-12-07T16:05:09.923620+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

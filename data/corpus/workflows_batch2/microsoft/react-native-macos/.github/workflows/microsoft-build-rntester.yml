@@ -1,0 +1,86 @@
+name: Build RNTester
+
+on:
+  workflow_call:
+
+jobs:
+  build-rntester:
+    name: "${{ matrix.platform }}, ${{ matrix.linkage }}"
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos, ios, visionos]
+        # React Native 0.83 removed the legacy architecture; the New Architecture
+        # is the only supported runtime path, so we only build/test new arch.
+        linkage: [static, dynamic]
+        include:
+          # Platform-specific properties
+          - platform: macos
+            sdk: macosx
+            scheme: RNTester-macOS
+            packager_platform: macos
+          - platform: ios
+            sdk: iphonesimulator
+            scheme: RNTester
+            packager_platform: ios
+          - platform: visionos
+            sdk: xrsimulator
+            scheme: RNTester-visionOS
+            packager_platform: ios
+          # Linkage-specific properties
+          - linkage: static
+            use_frameworks: ''
+          - linkage: dynamic
+            use_frameworks: 'dynamic'
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 0
+
+      - name: Setup toolchain
+        uses: ./.github/actions/microsoft-setup-toolchain
+        with:
+          node-version: '22'
+          platform: ${{ matrix.platform }}
+          project-root: 'packages/rn-tester'
+
+      - name: Install npm dependencies
+        run: yarn install
+
+      - name: Install Pods
+        working-directory: packages/rn-tester
+        # Dynamic frameworks are still a work in progress on this fork (see RCT-Folly /
+        # header plumbing). Run those jobs for coverage but don't let pod install / build
+        # failures fail the check; the real result is still visible in the step logs.
+        # Static builds stay strict/required.
+        continue-on-error: ${{ matrix.linkage == 'dynamic' }}
+        env:
+          RCT_NEW_ARCH_ENABLED: '1'
+          # Maven's upstream binaries only contain iOS slices. Build this fork's
+          # core and dependencies for each destination in the RNTester matrix.
+          RCT_USE_PREBUILT_RNCORE: '0'
+          RCT_USE_RN_DEP: '0'
+          USE_FRAMEWORKS: ${{ matrix.use_frameworks }}
+        run: |
+          set -eox pipefail
+          # USE_FRAMEWORKS is empty for static-library builds; unset it so the
+          # Podfile keeps its default (static libraries) instead of coercing an
+          # empty linkage value.
+          if [[ -z "$USE_FRAMEWORKS" ]]; then
+            unset USE_FRAMEWORKS
+          fi
+          bundle install
+          bundle exec pod install --verbose
+
+      - name: Build ${{ matrix.scheme }}
+        continue-on-error: ${{ matrix.linkage == 'dynamic' }} # [macOS] Dynamic frameworks WIP; keep the check green while building for coverage
+        env:
+          USE_CCACHE: 0
+        run: |
+          set -eox pipefail
+          .ado/scripts/xcodebuild.sh packages/rn-tester/RNTesterPods.xcworkspace ${{ matrix.sdk }} Debug ${{ matrix.scheme }} build

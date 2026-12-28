@@ -1,0 +1,128 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website.yml",
+        "line": 21,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v6",
+        "original": "actions/checkout@v6",
+        "source_text": "actions/checkout@v6",
+        "start_offset": 411,
+        "end_offset": 430,
+        "scalar_end_offset": 430,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website.yml",
+        "line": 24,
+        "column": 13,
+        "repository": "actions/setup-node",
+        "ref": "v6",
+        "original": "actions/setup-node@v6",
+        "source_text": "actions/setup-node@v6",
+        "start_offset": 478,
+        "end_offset": 499,
+        "scalar_end_offset": 499,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website.yml",
+        "line": 33,
+        "column": 13,
+        "repository": "actions/upload-pages-artifact",
+        "ref": "v4",
+        "original": "actions/upload-pages-artifact@v4",
+        "source_text": "actions/upload-pages-artifact@v4",
+        "start_offset": 715,
+        "end_offset": 747,
+        "scalar_end_offset": 747,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/upload-pages-artifact@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/upload-pages-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/upload-pages-artifact@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/upload-pages-artifact@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/website.yml",
+      "reference": {
+        "file": "/work/.github/workflows/website.yml",
+        "line": 47,
+        "column": 13,
+        "repository": "actions/deploy-pages",
+        "ref": "v4",
+        "original": "actions/deploy-pages@v4",
+        "source_text": "actions/deploy-pages@v4",
+        "start_offset": 1072,
+        "end_offset": 1095,
+        "scalar_end_offset": 1095,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/deploy-pages@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/deploy-pages' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/deploy-pages@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/deploy-pages@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 4
+}

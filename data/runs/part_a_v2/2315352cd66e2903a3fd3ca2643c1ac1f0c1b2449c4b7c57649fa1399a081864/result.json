@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.comment.body\" is potentially untrusted.","filepath":".github/workflows/syn_issue_comment_bench.yml","line":14,"column":64,"kind":"expression-injection","end_column":64}]

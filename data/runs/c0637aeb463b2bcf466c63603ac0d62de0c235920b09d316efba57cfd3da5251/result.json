@@ -1,0 +1,218 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/syn_release_publish_tag.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 6
+            },
+            "end_point": {
+              "row": 9,
+              "column": 69
+            },
+            "offset_span": {
+              "start": 145,
+              "end": 208
+            }
+          },
+          "feature": "uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/syn_release_publish_tag.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/syn_release_publish_tag.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 3,
+              "column": 16
+            },
+            "offset_span": {
+              "start": 32,
+              "end": 60
+            }
+          },
+          "feature": "on:\n  push:\n    tags: [\"v*\"]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/syn_release_publish_tag.yml"
+            }
+          },
+          "annotation": "omitting `package-manager-cache` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 6
+            },
+            "end_point": {
+              "row": 10,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 215,
+              "end": 280
+            }
+          },
+          "feature": "uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/syn_release_publish_tag.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 6
+            },
+            "end_point": {
+              "row": 12,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 215,
+              "end": 319
+            }
+          },
+          "feature": "uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8\n      with:\n        node-version: \"20\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

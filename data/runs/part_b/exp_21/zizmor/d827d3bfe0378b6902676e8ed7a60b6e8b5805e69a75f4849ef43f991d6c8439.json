@@ -1,0 +1,5943 @@
+[
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_503.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 0
+            },
+            "end_point": {
+              "row": 13,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 552,
+              "end": 593
+            }
+          },
+          "feature": "on:\n  issue_comment:\n    types: [created]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_503.yml"
+            }
+          },
+          "annotation": "issue_comment is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "issue_comment"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 12,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 558,
+              "end": 571
+            }
+          },
+          "feature": "issue_comment",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish-bicep-cli"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 377,
+              "end": 596
+            }
+          },
+          "feature": "name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n          submodules: true",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_504.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 109,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 3181
+            }
+          },
+          "feature": "name: Test Azure CLI Integration\n\non:\n  push:\n    branches:\n      - main\n    paths:\n      - .github/workflows/test-azure-cli-integration.yml\n      - src/Bicep.Cli/**\n      - src/Bicep.Core/**\n      - src/Bicep.Decompiler/**\n      - src/Bicep.IO/**\n      - src/Bicep.Local.Deploy/**\n  workflow_dispatch:\n\njobs:\n  publish-bicep-cli:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n          submodules: true\n\n      - name: Setup .NET Core\n        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n\n      - name: Publish Bicep CLI\n        run: dotnet publish --configuration release --self-contained true -r linux-x64 ./src/Bicep.Cli/Bicep.Cli.csproj\n\n      - name: Upload Bicep\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7\n        with:\n          name: bicep-release-linux-x64\n          path: ./src/Bicep.Cli/bin/release/net10.0/linux-x64/publish/*\n          if-no-files-found: error\n\n\n  test-azure-cli-integration:\n    runs-on: ubuntu-latest\n    needs: publish-bicep-cli\n    steps:\n      - name: Install Azure CLI Edge Build\n        run: |\n          set -e\n\n          echo \"Downloading Azure CLI Edge build...\"\n          curl --location --silent --output azure-cli_jammy.deb https://aka.ms/InstallAzureCliJammyEdge\n\n          echo \"Installing Azure CLI Edge build...\"\n          sudo dpkg -i azure-cli_jammy.deb\n\n          echo \"Verifying Azure CLI Edge build version...\"\n          az version\n\n      - name: Test Azure CLI Edge Build with Pre-installed Bicep CLI\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=true\n          az config get bicep.use_binary_from_path\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Test Azure CLI Edge Build with the Latest Published Bicep CLI Version\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep install\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Uninstall Bicep CLI\n        run: |\n          az bicep uninstall\n\n\n      - name: Download Current Bicep CLI Build\n        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8\n        with:\n          name: bicep-release-linux-x64\n          path: ~/.azure/bin\n\n      - name: Set Bicep CLI executable permissions\n        run: chmod +x ~/.azure/bin/bicep\n\n      - name: Test Azure CLI Edge Build with the Current Bicep CLI Build\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n\n\n\n",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v7",
+            "# v8"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish-bicep-cli"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 36,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 312,
+              "end": 1138
+            }
+          },
+          "feature": "  publish-bicep-cli:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n          submodules: true\n\n      - name: Setup .NET Core\n        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n\n      - name: Publish Bicep CLI\n        run: dotnet publish --configuration release --self-contained true -r linux-x64 ./src/Bicep.Cli/Bicep.Cli.csproj\n\n      - name: Upload Bicep\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7\n        with:\n          name: bicep-release-linux-x64\n          path: ./src/Bicep.Cli/bin/release/net10.0/linux-x64/publish/*\n          if-no-files-found: error",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v7"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish-bicep-cli"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 36,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 312,
+              "end": 1138
+            }
+          },
+          "feature": "  publish-bicep-cli:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n          submodules: true\n\n      - name: Setup .NET Core\n        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n\n      - name: Publish Bicep CLI\n        run: dotnet publish --configuration release --self-contained true -r linux-x64 ./src/Bicep.Cli/Bicep.Cli.csproj\n\n      - name: Upload Bicep\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7\n        with:\n          name: bicep-release-linux-x64\n          path: ./src/Bicep.Cli/bin/release/net10.0/linux-x64/publish/*\n          if-no-files-found: error",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-azure-cli-integration"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 2
+            },
+            "end_point": {
+              "row": 109,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1143,
+              "end": 3181
+            }
+          },
+          "feature": "  test-azure-cli-integration:\n    runs-on: ubuntu-latest\n    needs: publish-bicep-cli\n    steps:\n      - name: Install Azure CLI Edge Build\n        run: |\n          set -e\n\n          echo \"Downloading Azure CLI Edge build...\"\n          curl --location --silent --output azure-cli_jammy.deb https://aka.ms/InstallAzureCliJammyEdge\n\n          echo \"Installing Azure CLI Edge build...\"\n          sudo dpkg -i azure-cli_jammy.deb\n\n          echo \"Verifying Azure CLI Edge build version...\"\n          az version\n\n      - name: Test Azure CLI Edge Build with Pre-installed Bicep CLI\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=true\n          az config get bicep.use_binary_from_path\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Test Azure CLI Edge Build with the Latest Published Bicep CLI Version\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep install\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Uninstall Bicep CLI\n        run: |\n          az bicep uninstall\n\n\n      - name: Download Current Bicep CLI Build\n        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8\n        with:\n          name: bicep-release-linux-x64\n          path: ~/.azure/bin\n\n      - name: Set Bicep CLI executable permissions\n        run: chmod +x ~/.azure/bin/bicep\n\n      - name: Test Azure CLI Edge Build with the Current Bicep CLI Build\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n\n\n\n",
+          "comments": [
+            "# v8"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_504.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test-azure-cli-integration"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 2
+            },
+            "end_point": {
+              "row": 109,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1143,
+              "end": 3181
+            }
+          },
+          "feature": "  test-azure-cli-integration:\n    runs-on: ubuntu-latest\n    needs: publish-bicep-cli\n    steps:\n      - name: Install Azure CLI Edge Build\n        run: |\n          set -e\n\n          echo \"Downloading Azure CLI Edge build...\"\n          curl --location --silent --output azure-cli_jammy.deb https://aka.ms/InstallAzureCliJammyEdge\n\n          echo \"Installing Azure CLI Edge build...\"\n          sudo dpkg -i azure-cli_jammy.deb\n\n          echo \"Verifying Azure CLI Edge build version...\"\n          az version\n\n      - name: Test Azure CLI Edge Build with Pre-installed Bicep CLI\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=true\n          az config get bicep.use_binary_from_path\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Test Azure CLI Edge Build with the Latest Published Bicep CLI Version\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep install\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n      - name: Uninstall Bicep CLI\n        run: |\n          az bicep uninstall\n\n\n      - name: Download Current Bicep CLI Build\n        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8\n        with:\n          name: bicep-release-linux-x64\n          path: ~/.azure/bin\n\n      - name: Set Bicep CLI executable permissions\n        run: chmod +x ~/.azure/bin/bicep\n\n      - name: Test Azure CLI Edge Build with the Current Bicep CLI Build\n        run: |\n          set -e\n\n          az config set bicep.use_binary_from_path=false\n          az config get bicep.use_binary_from_path\n\n          az bicep version\n\n          echo \"var message = 'Hello, world!'\" > hello-world.bicep\n          az bicep build --file hello-world.bicep --debug\n\n\n\n\n",
+          "comments": [
+            "# v8"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_505.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 8
+            },
+            "end_point": {
+              "row": 24,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 495,
+              "end": 653
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_505.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 19,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 373,
+              "end": 531
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_506.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 214,
+              "end": 1610
+            }
+          },
+          "feature": "  main:\n    name: Update Dependencies\n    runs-on: ubuntu-latest\n\n    env:\n      DOTNET_NOLOGO: true\n      DOTNET_CLI_TELEMETRY_OPTOUT: true\n\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n\n      - name: Setup .NET Core\n        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n\n      - name: Setup Node.js\n        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6\n        with:\n          node-version: 24\n\n      - name: Install Tools\n        run: |\n          npm install -g npm-check-updates\n          dotnet tool install -g dotnet-outdated-tool\n\n      - name: Update Dependencies\n        continue-on-error: true\n        run: ./scripts/update_dependencies.sh\n\n      - name: Create Pull Request\n        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8\n        with:\n          committer: GitHub <noreply@github.com>\n          author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>\n          signoff: false\n          branch: update-dependencies\n          delete-branch: true\n          title: |\n            Update NPM & Dotnet Dependencies\n          commit-message: |\n            Update NPM & Dotnet Dependencies\n          labels: dependencies\n          draft: false\n",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v6",
+            "# v8"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 214,
+              "end": 1610
+            }
+          },
+          "feature": "  main:\n    name: Update Dependencies\n    runs-on: ubuntu-latest\n\n    env:\n      DOTNET_NOLOGO: true\n      DOTNET_CLI_TELEMETRY_OPTOUT: true\n\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.\n\n      - name: Setup .NET Core\n        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n\n      - name: Setup Node.js\n        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6\n        with:\n          node-version: 24\n\n      - name: Install Tools\n        run: |\n          npm install -g npm-check-updates\n          dotnet tool install -g dotnet-outdated-tool\n\n      - name: Update Dependencies\n        continue-on-error: true\n        run: ./scripts/update_dependencies.sh\n\n      - name: Create Pull Request\n        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8\n        with:\n          committer: GitHub <noreply@github.com>\n          author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>\n          signoff: false\n          branch: update-dependencies\n          delete-branch: true\n          title: |\n            Update NPM & Dotnet Dependencies\n          commit-message: |\n            Update NPM & Dotnet Dependencies\n          labels: dependencies\n          draft: false\n",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v6",
+            "# v8"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "adhoc-packages",
+    "desc": "ad-hoc installation of packages",
+    "url": "https://docs.zizmor.sh/audits/#adhoc-packages",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 8
+            },
+            "end_point": {
+              "row": 32,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 806,
+              "end": 937
+            }
+          },
+          "feature": "name: Install Tools\n        run: |\n          npm install -g npm-check-updates\n          dotnet tool install -g dotnet-outdated-tool",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 8
+            },
+            "end_point": {
+              "row": 30,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 834,
+              "end": 837
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_506.yml"
+            }
+          },
+          "annotation": "installs a package outside of a lockfile",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Regex": "npm\\s+install\\s+\\-g\\s+npm\\-check\\-updates"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 10
+            },
+            "end_point": {
+              "row": 31,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 851,
+              "end": 883
+            }
+          },
+          "feature": "|\n          npm install -g npm-check-updates\n          dotnet tool install -g dotnet-outdated-tool",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_507.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 28,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 604,
+              "end": 762
+            }
+          },
+          "feature": "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0 # avoid shallow clone so nbgv can do its work.",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_507.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 82,
+              "column": 8
+            },
+            "end_point": {
+              "row": 141,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 2687,
+              "end": 5079
+            }
+          },
+          "feature": "name: Check changed Docker build inputs\n        id: changed\n        shell: bash\n        run: |\n          set -euo pipefail\n\n          if [[ \"${{ github.event_name }}\" != \"merge_group\" ]]; then\n            echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n            echo \"Non-merge-group event; using workflow path filters.\"\n            exit 0\n          fi\n\n          git fetch --no-tags --prune --depth=1 origin \"${{ github.event.repository.default_branch }}\"\n          base=\"$(git merge-base HEAD \"origin/${{ github.event.repository.default_branch }}\")\"\n          changed_paths=\"$(git diff --name-only \"${base}\" HEAD)\"\n\n          is_docker_build_input() {\n            local path=\"$1\"\n\n            case \"${path}\" in\n              .dockerignore|Containerfile|pyproject.toml|uv.lock|.github/workflows/docker-multiplatform.yml)\n                return 0\n                ;;\n              infra/wheels/*|mcpgateway/*|plugins/*)\n                return 0\n                ;;\n              *)\n                return 1\n                ;;\n            esac\n          }\n\n          docker_input_changes=()\n\n          while IFS= read -r path; do\n            [[ -z \"${path}\" ]] && continue\n            if is_docker_build_input \"${path}\"; then\n              docker_input_changes+=(\"${path}\")\n            fi\n          done <<< \"${changed_paths}\"\n\n          if ((${#docker_input_changes[@]} == 0)); then\n            echo \"changed=false\" >> \"${GITHUB_OUTPUT}\"\n            echo \"No Docker build inputs changed in this merge group.\"\n            exit 0\n          fi\n\n          echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n          printf 'Docker build input changed: %s\\n' \"${docker_input_changes[@]}\"\n\n  # ---------------------------------------------------------------\n  # Build the full dependency-closure wheel image for s390x and ppc64le only.\n  # amd64/arm64 have full PyPI manylinux coverage and do not need a wheel\n  # closure — Containerfile always resolves via PyPI for those arches.\n  # s390x/ppc64le wheels are content-addressed by sha256(uv.lock) and the\n  # build is idempotent (skipped when the lock-hash tag already exists).\n  # Rides the same non-PR, non-merge-group events as the platform builds below\n  # (push/workflow_dispatch). Excluded from merge_group to avoid acquiring\n  # s390x/ppc64le runners in the merge queue critical path.\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Build the full dependency-closure wheel image for s390x and ppc64le only.",
+            "# amd64/arm64 have full PyPI manylinux coverage and do not need a wheel",
+            "# closure — Containerfile always resolves via PyPI for those arches.",
+            "# s390x/ppc64le wheels are content-addressed by sha256(uv.lock) and the",
+            "# build is idempotent (skipped when the lock-hash tag already exists).",
+            "# Rides the same non-PR, non-merge-group events as the platform builds below",
+            "# (push/workflow_dispatch). Excluded from merge_group to avoid acquiring",
+            "# s390x/ppc64le runners in the merge queue critical path.",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 243,
+              "fragment": {
+                "Raw": "github.event.repository.default_branch"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 94,
+              "column": 60
+            },
+            "end_point": {
+              "row": 94,
+              "column": 98
+            },
+            "offset_span": {
+              "start": 3098,
+              "end": 3136
+            }
+          },
+          "feature": "|\n          set -euo pipefail\n\n          if [[ \"${{ github.event_name }}\" != \"merge_group\" ]]; then\n            echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n            echo \"Non-merge-group event; using workflow path filters.\"\n            exit 0\n          fi\n\n          git fetch --no-tags --prune --depth=1 origin \"${{ github.event.repository.default_branch }}\"\n          base=\"$(git merge-base HEAD \"origin/${{ github.event.repository.default_branch }}\")\"\n          changed_paths=\"$(git diff --name-only \"${base}\" HEAD)\"\n\n          is_docker_build_input() {\n            local path=\"$1\"\n\n            case \"${path}\" in\n              .dockerignore|Containerfile|pyproject.toml|uv.lock|.github/workflows/docker-multiplatform.yml)\n                return 0\n                ;;\n              infra/wheels/*|mcpgateway/*|plugins/*)\n                return 0\n                ;;\n              *)\n                return 1\n                ;;\n            esac\n          }\n\n          docker_input_changes=()\n\n          while IFS= read -r path; do\n            [[ -z \"${path}\" ]] && continue\n            if is_docker_build_input \"${path}\"; then\n              docker_input_changes+=(\"${path}\")\n            fi\n          done <<< \"${changed_paths}\"\n\n          if ((${#docker_input_changes[@]} == 0)); then\n            echo \"changed=false\" >> \"${GITHUB_OUTPUT}\"\n            echo \"No Docker build inputs changed in this merge group.\"\n            exit 0\n          fi\n\n          echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n          printf 'Docker build input changed: %s\\n' \"${docker_input_changes[@]}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 2775,
+              "end": 2778
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 82,
+              "column": 8
+            },
+            "end_point": {
+              "row": 141,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 2687,
+              "end": 5079
+            }
+          },
+          "feature": "name: Check changed Docker build inputs\n        id: changed\n        shell: bash\n        run: |\n          set -euo pipefail\n\n          if [[ \"${{ github.event_name }}\" != \"merge_group\" ]]; then\n            echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n            echo \"Non-merge-group event; using workflow path filters.\"\n            exit 0\n          fi\n\n          git fetch --no-tags --prune --depth=1 origin \"${{ github.event.repository.default_branch }}\"\n          base=\"$(git merge-base HEAD \"origin/${{ github.event.repository.default_branch }}\")\"\n          changed_paths=\"$(git diff --name-only \"${base}\" HEAD)\"\n\n          is_docker_build_input() {\n            local path=\"$1\"\n\n            case \"${path}\" in\n              .dockerignore|Containerfile|pyproject.toml|uv.lock|.github/workflows/docker-multiplatform.yml)\n                return 0\n                ;;\n              infra/wheels/*|mcpgateway/*|plugins/*)\n                return 0\n                ;;\n              *)\n                return 1\n                ;;\n            esac\n          }\n\n          docker_input_changes=()\n\n          while IFS= read -r path; do\n            [[ -z \"${path}\" ]] && continue\n            if is_docker_build_input \"${path}\"; then\n              docker_input_changes+=(\"${path}\")\n            fi\n          done <<< \"${changed_paths}\"\n\n          if ((${#docker_input_changes[@]} == 0)); then\n            echo \"changed=false\" >> \"${GITHUB_OUTPUT}\"\n            echo \"No Docker build inputs changed in this merge group.\"\n            exit 0\n          fi\n\n          echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n          printf 'Docker build input changed: %s\\n' \"${docker_input_changes[@]}\"\n\n  # ---------------------------------------------------------------\n  # Build the full dependency-closure wheel image for s390x and ppc64le only.\n  # amd64/arm64 have full PyPI manylinux coverage and do not need a wheel\n  # closure — Containerfile always resolves via PyPI for those arches.\n  # s390x/ppc64le wheels are content-addressed by sha256(uv.lock) and the\n  # build is idempotent (skipped when the lock-hash tag already exists).\n  # Rides the same non-PR, non-merge-group events as the platform builds below\n  # (push/workflow_dispatch). Excluded from merge_group to avoid acquiring\n  # s390x/ppc64le runners in the merge queue critical path.\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Build the full dependency-closure wheel image for s390x and ppc64le only.",
+            "# amd64/arm64 have full PyPI manylinux coverage and do not need a wheel",
+            "# closure — Containerfile always resolves via PyPI for those arches.",
+            "# s390x/ppc64le wheels are content-addressed by sha256(uv.lock) and the",
+            "# build is idempotent (skipped when the lock-hash tag already exists).",
+            "# Rides the same non-PR, non-merge-group events as the platform builds below",
+            "# (push/workflow_dispatch). Excluded from merge_group to avoid acquiring",
+            "# s390x/ppc64le runners in the merge queue critical path.",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 326,
+              "fragment": {
+                "Raw": "github.event.repository.default_branch"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 95,
+              "column": 50
+            },
+            "end_point": {
+              "row": 95,
+              "column": 88
+            },
+            "offset_span": {
+              "start": 3191,
+              "end": 3229
+            }
+          },
+          "feature": "|\n          set -euo pipefail\n\n          if [[ \"${{ github.event_name }}\" != \"merge_group\" ]]; then\n            echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n            echo \"Non-merge-group event; using workflow path filters.\"\n            exit 0\n          fi\n\n          git fetch --no-tags --prune --depth=1 origin \"${{ github.event.repository.default_branch }}\"\n          base=\"$(git merge-base HEAD \"origin/${{ github.event.repository.default_branch }}\")\"\n          changed_paths=\"$(git diff --name-only \"${base}\" HEAD)\"\n\n          is_docker_build_input() {\n            local path=\"$1\"\n\n            case \"${path}\" in\n              .dockerignore|Containerfile|pyproject.toml|uv.lock|.github/workflows/docker-multiplatform.yml)\n                return 0\n                ;;\n              infra/wheels/*|mcpgateway/*|plugins/*)\n                return 0\n                ;;\n              *)\n                return 1\n                ;;\n            esac\n          }\n\n          docker_input_changes=()\n\n          while IFS= read -r path; do\n            [[ -z \"${path}\" ]] && continue\n            if is_docker_build_input \"${path}\"; then\n              docker_input_changes+=(\"${path}\")\n            fi\n          done <<< \"${changed_paths}\"\n\n          if ((${#docker_input_changes[@]} == 0)); then\n            echo \"changed=false\" >> \"${GITHUB_OUTPUT}\"\n            echo \"No Docker build inputs changed in this merge group.\"\n            exit 0\n          fi\n\n          echo \"changed=true\" >> \"${GITHUB_OUTPUT}\"\n          printf 'Docker build input changed: %s\\n' \"${docker_input_changes[@]}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docker-inputs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 2775,
+              "end": 2778
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 190,
+              "column": 8
+            },
+            "end_point": {
+              "row": 197,
+              "column": 112
+            },
+            "offset_span": {
+              "start": 6959,
+              "end": 7439
+            }
+          },
+          "feature": "name: Compute image ref\n        if: steps.gate.outputs.build == 'true'\n        id: ref\n        run: |\n          WHEELS_IMAGE_LC=$(echo \"${{ env.IMAGE_NAME }}-wheels\" | tr '[:upper:]' '[:lower:]')\n          LOCK_HASH=$(sha256sum uv.lock | cut -c1-16)\n          echo \"image=${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-${LOCK_HASH}\" >> \"${GITHUB_OUTPUT}\"\n          echo \"latest=${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-latest\" >> \"${GITHUB_OUTPUT}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 25,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 194,
+              "column": 38
+            },
+            "end_point": {
+              "row": 194,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 7099,
+              "end": 7113
+            }
+          },
+          "feature": "|\n          WHEELS_IMAGE_LC=$(echo \"${{ env.IMAGE_NAME }}-wheels\" | tr '[:upper:]' '[:lower:]')\n          LOCK_HASH=$(sha256sum uv.lock | cut -c1-16)\n          echo \"image=${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-${LOCK_HASH}\" >> \"${GITHUB_OUTPUT}\"\n          echo \"latest=${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-latest\" >> \"${GITHUB_OUTPUT}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 193,
+              "column": 8
+            },
+            "end_point": {
+              "row": 193,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 7054,
+              "end": 7057
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 213,
+              "column": 8
+            },
+            "end_point": {
+              "row": 226,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 7958,
+              "end": 8602
+            }
+          },
+          "feature": "name: Check for existing wheel image\n        if: steps.gate.outputs.build == 'true'\n        id: check\n        run: |\n          if docker manifest inspect \"${{ steps.ref.outputs.image }}\" >/dev/null 2>&1; then\n            echo \"Wheel image ${{ steps.ref.outputs.image }} already exists, skipping build\"\n            echo \"exists=true\" >> \"${GITHUB_OUTPUT}\"\n          else\n            echo \"exists=false\" >> \"${GITHUB_OUTPUT}\"\n          fi\n\n      # Push both the lock-hash tag (exact reproducible reference) and a\n      # `latest` tag per arch (fallback for local builds and for `build`\n      # below when the lock-hash image isn't published yet).",
+          "comments": [
+            "# Push both the lock-hash tag (exact reproducible reference) and a",
+            "# `latest` tag per arch (fallback for local builds and for `build`",
+            "# below when the lock-hash image isn't published yet)."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 29,
+              "fragment": {
+                "Raw": "steps.ref.outputs.image"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 217,
+              "column": 42
+            },
+            "end_point": {
+              "row": 217,
+              "column": 65
+            },
+            "offset_span": {
+              "start": 8117,
+              "end": 8140
+            }
+          },
+          "feature": "|\n          if docker manifest inspect \"${{ steps.ref.outputs.image }}\" >/dev/null 2>&1; then\n            echo \"Wheel image ${{ steps.ref.outputs.image }} already exists, skipping build\"\n            echo \"exists=true\" >> \"${GITHUB_OUTPUT}\"\n          else\n            echo \"exists=false\" >> \"${GITHUB_OUTPUT}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 216,
+              "column": 8
+            },
+            "end_point": {
+              "row": 216,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 8068,
+              "end": 8071
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 213,
+              "column": 8
+            },
+            "end_point": {
+              "row": 226,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 7958,
+              "end": 8602
+            }
+          },
+          "feature": "name: Check for existing wheel image\n        if: steps.gate.outputs.build == 'true'\n        id: check\n        run: |\n          if docker manifest inspect \"${{ steps.ref.outputs.image }}\" >/dev/null 2>&1; then\n            echo \"Wheel image ${{ steps.ref.outputs.image }} already exists, skipping build\"\n            echo \"exists=true\" >> \"${GITHUB_OUTPUT}\"\n          else\n            echo \"exists=false\" >> \"${GITHUB_OUTPUT}\"\n          fi\n\n      # Push both the lock-hash tag (exact reproducible reference) and a\n      # `latest` tag per arch (fallback for local builds and for `build`\n      # below when the lock-hash image isn't published yet).",
+          "comments": [
+            "# Push both the lock-hash tag (exact reproducible reference) and a",
+            "# `latest` tag per arch (fallback for local builds and for `build`",
+            "# below when the lock-hash image isn't published yet)."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 103,
+              "fragment": {
+                "Raw": "steps.ref.outputs.image"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 218,
+              "column": 34
+            },
+            "end_point": {
+              "row": 218,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 8201,
+              "end": 8224
+            }
+          },
+          "feature": "|\n          if docker manifest inspect \"${{ steps.ref.outputs.image }}\" >/dev/null 2>&1; then\n            echo \"Wheel image ${{ steps.ref.outputs.image }} already exists, skipping build\"\n            echo \"exists=true\" >> \"${GITHUB_OUTPUT}\"\n          else\n            echo \"exists=false\" >> \"${GITHUB_OUTPUT}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 216,
+              "column": 8
+            },
+            "end_point": {
+              "row": 216,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 8068,
+              "end": 8071
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 339,
+              "column": 8
+            },
+            "end_point": {
+              "row": 343,
+              "column": 66
+            },
+            "offset_span": {
+              "start": 13848,
+              "end": 14092
+            }
+          },
+          "feature": "name: Set image name lowercase\n        if: steps.gate.outputs.build == 'true'\n        run: |\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 23,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 342,
+              "column": 36
+            },
+            "end_point": {
+              "row": 342,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 13977,
+              "end": 13991
+            }
+          },
+          "feature": "|\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 341,
+              "column": 8
+            },
+            "end_point": {
+              "row": 341,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 13934,
+              "end": 13937
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 368,
+              "column": 8
+            },
+            "end_point": {
+              "row": 390,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 15238,
+              "end": 16734
+            }
+          },
+          "feature": "name: Compute wheel image ref\n        if: steps.gate.outputs.build == 'true'\n        run: |\n          UBI_MINIMAL_DEFAULT=$(grep -m1 '^ARG UBI_MINIMAL=' Containerfile | cut -d= -f2-)\n          if [[ \"${{ matrix.suffix }}\" == \"s390x\" || \"${{ matrix.suffix }}\" == \"ppc64le\" ]]; then\n            WHEELS_IMAGE_LC=$(echo \"${{ env.IMAGE_NAME }}-wheels\" | tr '[:upper:]' '[:lower:]')\n            LOCK_HASH=$(sha256sum uv.lock | cut -c1-16)\n            LOCK_TAG=\"${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-${LOCK_HASH}\"\n            LATEST_TAG=\"${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-latest\"\n            if docker manifest inspect \"${LOCK_TAG}\" >/dev/null 2>&1; then\n              echo \"Using lock-matched wheel image: ${LOCK_TAG}\"\n              echo \"WHEELS_REF=${LOCK_TAG}\" >> \"${GITHUB_ENV}\"\n            elif docker manifest inspect \"${LATEST_TAG}\" >/dev/null 2>&1; then\n              echo \"Lock-matched wheel image not published yet; falling back to ${LATEST_TAG}\"\n              echo \"WHEELS_REF=${LATEST_TAG}\" >> \"${GITHUB_ENV}\"\n            else\n              echo \"No wheel image available yet for ${{ matrix.suffix }}; falling back to ${UBI_MINIMAL_DEFAULT}\"\n              echo \"WHEELS_REF=${UBI_MINIMAL_DEFAULT}\" >> \"${GITHUB_ENV}\"\n            fi\n          else\n            echo \"${{ matrix.suffix }}: using UBI_MINIMAL as WHEELS_REF (PyPI install, no wheel closure needed)\"\n            echo \"WHEELS_REF=${UBI_MINIMAL_DEFAULT}\" >> \"${GITHUB_ENV}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 196,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 373,
+              "column": 40
+            },
+            "end_point": {
+              "row": 373,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 15559,
+              "end": 15573
+            }
+          },
+          "feature": "|\n          UBI_MINIMAL_DEFAULT=$(grep -m1 '^ARG UBI_MINIMAL=' Containerfile | cut -d= -f2-)\n          if [[ \"${{ matrix.suffix }}\" == \"s390x\" || \"${{ matrix.suffix }}\" == \"ppc64le\" ]]; then\n            WHEELS_IMAGE_LC=$(echo \"${{ env.IMAGE_NAME }}-wheels\" | tr '[:upper:]' '[:lower:]')\n            LOCK_HASH=$(sha256sum uv.lock | cut -c1-16)\n            LOCK_TAG=\"${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-${LOCK_HASH}\"\n            LATEST_TAG=\"${{ env.REGISTRY }}/${WHEELS_IMAGE_LC}:${{ matrix.suffix }}-latest\"\n            if docker manifest inspect \"${LOCK_TAG}\" >/dev/null 2>&1; then\n              echo \"Using lock-matched wheel image: ${LOCK_TAG}\"\n              echo \"WHEELS_REF=${LOCK_TAG}\" >> \"${GITHUB_ENV}\"\n            elif docker manifest inspect \"${LATEST_TAG}\" >/dev/null 2>&1; then\n              echo \"Lock-matched wheel image not published yet; falling back to ${LATEST_TAG}\"\n              echo \"WHEELS_REF=${LATEST_TAG}\" >> \"${GITHUB_ENV}\"\n            else\n              echo \"No wheel image available yet for ${{ matrix.suffix }}; falling back to ${UBI_MINIMAL_DEFAULT}\"\n              echo \"WHEELS_REF=${UBI_MINIMAL_DEFAULT}\" >> \"${GITHUB_ENV}\"\n            fi\n          else\n            echo \"${{ matrix.suffix }}: using UBI_MINIMAL as WHEELS_REF (PyPI install, no wheel closure needed)\"\n            echo \"WHEELS_REF=${UBI_MINIMAL_DEFAULT}\" >> \"${GITHUB_ENV}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 370,
+              "column": 8
+            },
+            "end_point": {
+              "row": 370,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 15323,
+              "end": 15326
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 429,
+              "column": 8
+            },
+            "end_point": {
+              "row": 435,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 18601,
+              "end": 18951
+            }
+          },
+          "feature": "name: Export digest\n        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.gate.outputs.build == 'true'\n        run: |\n          mkdir -p /tmp/digests\n          digest=\"${{ steps.build.outputs.digest }}\"\n          touch \"/tmp/digests/${digest#sha256:}\"\n          echo \"Digest for ${{ matrix.suffix }}: $digest\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 31,
+              "fragment": {
+                "Raw": "steps.build.outputs.digest"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 433,
+              "column": 22
+            },
+            "end_point": {
+              "row": 433,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 18814,
+              "end": 18840
+            }
+          },
+          "feature": "|\n          mkdir -p /tmp/digests\n          digest=\"${{ steps.build.outputs.digest }}\"\n          touch \"/tmp/digests/${digest#sha256:}\"\n          echo \"Digest for ${{ matrix.suffix }}: $digest\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 431,
+              "column": 8
+            },
+            "end_point": {
+              "row": 431,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 18753,
+              "end": 18756
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 460,
+              "column": 8
+            },
+            "end_point": {
+              "row": 463,
+              "column": 66
+            },
+            "offset_span": {
+              "start": 19777,
+              "end": 19974
+            }
+          },
+          "feature": "name: Set image name lowercase\n        run: |\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 23,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 462,
+              "column": 36
+            },
+            "end_point": {
+              "row": 462,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 19859,
+              "end": 19873
+            }
+          },
+          "feature": "|\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 461,
+              "column": 8
+            },
+            "end_point": {
+              "row": 461,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 19816,
+              "end": 19819
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 477,
+              "column": 8
+            },
+            "end_point": {
+              "row": 508,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 20399,
+              "end": 21557
+            }
+          },
+          "feature": "name: Create and push manifest\n        run: |\n          SHA=${{ github.sha }}\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n\n          echo \"Creating multiplatform manifest...\"\n\n          # s390x and ppc64le are included in the manifest only on workflow_dispatch\n          # (manual \"build all arches\" trigger). On normal push both are skipped\n          # due to runner capacity constraints.\n          IMAGES=(\n            \"${IMAGE}:amd64-${SHA}\"\n            \"${IMAGE}:arm64-${SHA}\"\n          )\n          if [[ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]]; then\n            IMAGES+=(\"${IMAGE}:s390x-${SHA}\" \"${IMAGE}:ppc64le-${SHA}\")\n          fi\n\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              --tag \"${IMAGE}:${REF_NAME}\" \\\n              --tag \"${IMAGE}:latest\" \\\n              \"${IMAGES[@]}\"\n          else\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              \"${IMAGES[@]}\"\n          fi\n\n          echo \"Manifest created successfully\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 32,
+              "fragment": {
+                "Raw": "github.ref_name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 480,
+              "column": 23
+            },
+            "end_point": {
+              "row": 480,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 20500,
+              "end": 20515
+            }
+          },
+          "feature": "|\n          SHA=${{ github.sha }}\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n\n          echo \"Creating multiplatform manifest...\"\n\n          # s390x and ppc64le are included in the manifest only on workflow_dispatch\n          # (manual \"build all arches\" trigger). On normal push both are skipped\n          # due to runner capacity constraints.\n          IMAGES=(\n            \"${IMAGE}:amd64-${SHA}\"\n            \"${IMAGE}:arm64-${SHA}\"\n          )\n          if [[ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]]; then\n            IMAGES+=(\"${IMAGE}:s390x-${SHA}\" \"${IMAGE}:ppc64le-${SHA}\")\n          fi\n\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              --tag \"${IMAGE}:${REF_NAME}\" \\\n              --tag \"${IMAGE}:latest\" \\\n              \"${IMAGES[@]}\"\n          else\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              \"${IMAGES[@]}\"\n          fi\n\n          echo \"Manifest created successfully\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 478,
+              "column": 8
+            },
+            "end_point": {
+              "row": 478,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 20438,
+              "end": 20441
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 477,
+              "column": 8
+            },
+            "end_point": {
+              "row": 508,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 20399,
+              "end": 21557
+            }
+          },
+          "feature": "name: Create and push manifest\n        run: |\n          SHA=${{ github.sha }}\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n\n          echo \"Creating multiplatform manifest...\"\n\n          # s390x and ppc64le are included in the manifest only on workflow_dispatch\n          # (manual \"build all arches\" trigger). On normal push both are skipped\n          # due to runner capacity constraints.\n          IMAGES=(\n            \"${IMAGE}:amd64-${SHA}\"\n            \"${IMAGE}:arm64-${SHA}\"\n          )\n          if [[ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]]; then\n            IMAGES+=(\"${IMAGE}:s390x-${SHA}\" \"${IMAGE}:ppc64le-${SHA}\")\n          fi\n\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              --tag \"${IMAGE}:${REF_NAME}\" \\\n              --tag \"${IMAGE}:latest\" \\\n              \"${IMAGES[@]}\"\n          else\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              \"${IMAGES[@]}\"\n          fi\n\n          echo \"Manifest created successfully\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 81,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME_LC"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 481,
+              "column": 40
+            },
+            "end_point": {
+              "row": 481,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 20559,
+              "end": 20576
+            }
+          },
+          "feature": "|\n          SHA=${{ github.sha }}\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n\n          echo \"Creating multiplatform manifest...\"\n\n          # s390x and ppc64le are included in the manifest only on workflow_dispatch\n          # (manual \"build all arches\" trigger). On normal push both are skipped\n          # due to runner capacity constraints.\n          IMAGES=(\n            \"${IMAGE}:amd64-${SHA}\"\n            \"${IMAGE}:arm64-${SHA}\"\n          )\n          if [[ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]]; then\n            IMAGES+=(\"${IMAGE}:s390x-${SHA}\" \"${IMAGE}:ppc64le-${SHA}\")\n          fi\n\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              --tag \"${IMAGE}:${REF_NAME}\" \\\n              --tag \"${IMAGE}:latest\" \\\n              \"${IMAGES[@]}\"\n          else\n            docker buildx imagetools create \\\n              --tag \"${IMAGE}:${SHA}\" \\\n              \"${IMAGES[@]}\"\n          fi\n\n          echo \"Manifest created successfully\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 478,
+              "column": 8
+            },
+            "end_point": {
+              "row": 478,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 20438,
+              "end": 20441
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 510,
+              "column": 8
+            },
+            "end_point": {
+              "row": 523,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 21567,
+              "end": 22166
+            }
+          },
+          "feature": "name: Inspect manifest\n        run: |\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          echo \"Inspecting multiplatform manifest...\"\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools inspect \"${IMAGE}:${REF_NAME}\"\n          else\n            docker buildx imagetools inspect \"${IMAGE}:${{ github.sha }}\"\n          fi\n\n  # ---------------------------------------------------------------\n  # Sign images with Cosign (keyless OIDC)\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Sign images with Cosign (keyless OIDC)",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 10,
+              "fragment": {
+                "Raw": "github.ref_name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 512,
+              "column": 23
+            },
+            "end_point": {
+              "row": 512,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 21628,
+              "end": 21643
+            }
+          },
+          "feature": "|\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          echo \"Inspecting multiplatform manifest...\"\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools inspect \"${IMAGE}:${REF_NAME}\"\n          else\n            docker buildx imagetools inspect \"${IMAGE}:${{ github.sha }}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 511,
+              "column": 8
+            },
+            "end_point": {
+              "row": 511,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 21598,
+              "end": 21601
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 510,
+              "column": 8
+            },
+            "end_point": {
+              "row": 523,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 21567,
+              "end": 22166
+            }
+          },
+          "feature": "name: Inspect manifest\n        run: |\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          echo \"Inspecting multiplatform manifest...\"\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools inspect \"${IMAGE}:${REF_NAME}\"\n          else\n            docker buildx imagetools inspect \"${IMAGE}:${{ github.sha }}\"\n          fi\n\n  # ---------------------------------------------------------------\n  # Sign images with Cosign (keyless OIDC)\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Sign images with Cosign (keyless OIDC)",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 59,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME_LC"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 513,
+              "column": 40
+            },
+            "end_point": {
+              "row": 513,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 21687,
+              "end": 21704
+            }
+          },
+          "feature": "|\n          REF_NAME=${{ github.ref_name }}\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          echo \"Inspecting multiplatform manifest...\"\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker buildx imagetools inspect \"${IMAGE}:${REF_NAME}\"\n          else\n            docker buildx imagetools inspect \"${IMAGE}:${{ github.sha }}\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 511,
+              "column": 8
+            },
+            "end_point": {
+              "row": 511,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 21598,
+              "end": 21601
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 536,
+              "column": 8
+            },
+            "end_point": {
+              "row": 539,
+              "column": 66
+            },
+            "offset_span": {
+              "start": 22476,
+              "end": 22673
+            }
+          },
+          "feature": "name: Set image name lowercase\n        run: |\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 23,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 538,
+              "column": 36
+            },
+            "end_point": {
+              "row": 538,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 22558,
+              "end": 22572
+            }
+          },
+          "feature": "|\n          IMAGE_NAME_LC=$(echo \"${{ env.IMAGE_NAME }}\" | tr '[:upper:]' '[:lower:]')\n          echo \"IMAGE_NAME_LC=${IMAGE_NAME_LC}\" >> \"${GITHUB_ENV}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 537,
+              "column": 8
+            },
+            "end_point": {
+              "row": 537,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 22515,
+              "end": 22518
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 551,
+              "column": 8
+            },
+            "end_point": {
+              "row": 557,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 23051,
+              "end": 23410
+            }
+          },
+          "feature": "name: Pull image for SBOM generation\n        run: |\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 103,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME_LC"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 554,
+              "column": 71
+            },
+            "end_point": {
+              "row": 554,
+              "column": 88
+            },
+            "offset_span": {
+              "start": 23229,
+              "end": 23246
+            }
+          },
+          "feature": "|\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 552,
+              "column": 8
+            },
+            "end_point": {
+              "row": 552,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 23096,
+              "end": 23099
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 551,
+              "column": 8
+            },
+            "end_point": {
+              "row": 557,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 23051,
+              "end": 23410
+            }
+          },
+          "feature": "name: Pull image for SBOM generation\n        run: |\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 128,
+              "fragment": {
+                "Raw": "github.ref_name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 554,
+              "column": 96
+            },
+            "end_point": {
+              "row": 554,
+              "column": 111
+            },
+            "offset_span": {
+              "start": 23254,
+              "end": 23269
+            }
+          },
+          "feature": "|\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 552,
+              "column": 8
+            },
+            "end_point": {
+              "row": 552,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 23096,
+              "end": 23099
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 551,
+              "column": 8
+            },
+            "end_point": {
+              "row": 557,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 23051,
+              "end": 23410
+            }
+          },
+          "feature": "name: Pull image for SBOM generation\n        run: |\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 213,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME_LC"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 556,
+              "column": 71
+            },
+            "end_point": {
+              "row": 556,
+              "column": 88
+            },
+            "offset_span": {
+              "start": 23359,
+              "end": 23376
+            }
+          },
+          "feature": "|\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.ref_name }}\n          else\n            docker pull --platform linux/amd64 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}:${{ github.sha }}\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 552,
+              "column": 8
+            },
+            "end_point": {
+              "row": 552,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 23096,
+              "end": 23099
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 565,
+              "column": 8
+            },
+            "end_point": {
+              "row": 591,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 23715,
+              "end": 24694
+            }
+          },
+          "feature": "name: Sign and attest multiplatform image\n        env:\n          COSIGN_EXPERIMENTAL: \"1\"\n        run: |\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          SHA=${{ github.sha }}\n          REFS=(\"${IMAGE}:${SHA}\")\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            REFS+=(\"${IMAGE}:${GITHUB_REF_NAME}\" \"${IMAGE}:latest\")\n          fi\n\n          for REF in \"${REFS[@]}\"; do\n            echo \"Signing ${REF}\"\n            cosign sign --recursive --yes \"${REF}\"\n\n            echo \"Attesting SBOM for ${REF}\"\n            cosign attest --yes \\\n                         --predicate sbom.spdx.json \\\n                         --type spdxjson \\\n                         \"${REF}\"\n          done\n\n          echo \"Images signed and attested successfully\"\n\n  # ---------------------------------------------------------------\n  # Fan-in gate: single required status check for merge queue/PRs\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Fan-in gate: single required status check for merge queue/PRs",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 27,
+              "fragment": {
+                "Raw": "env.IMAGE_NAME_LC"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 569,
+              "column": 40
+            },
+            "end_point": {
+              "row": 569,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 23860,
+              "end": 23877
+            }
+          },
+          "feature": "|\n          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LC }}\n          SHA=${{ github.sha }}\n          REFS=(\"${IMAGE}:${SHA}\")\n          if [[ \"${GITHUB_REF_TYPE}\" == \"tag\" ]]; then\n            REFS+=(\"${IMAGE}:${GITHUB_REF_NAME}\" \"${IMAGE}:latest\")\n          fi\n\n          for REF in \"${REFS[@]}\"; do\n            echo \"Signing ${REF}\"\n            cosign sign --recursive --yes \"${REF}\"\n\n            echo \"Attesting SBOM for ${REF}\"\n            cosign attest --yes \\\n                         --predicate sbom.spdx.json \\\n                         --type spdxjson \\\n                         \"${REF}\"\n          done\n\n          echo \"Images signed and attested successfully\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sign"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 568,
+              "column": 8
+            },
+            "end_point": {
+              "row": 568,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 23813,
+              "end": 23816
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-complete"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 598,
+              "column": 8
+            },
+            "end_point": {
+              "row": 625,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 24849,
+              "end": 25895
+            }
+          },
+          "feature": "name: Check all platform builds passed\n        run: |\n          changes_result=\"${{ needs.docker-inputs.result }}\"\n          if [[ \"$changes_result\" != \"success\" ]]; then\n            echo \"Docker build input detection failed (result: $changes_result)\"\n            exit 1\n          fi\n\n          changed=\"${{ needs.docker-inputs.outputs.changed }}\"\n          if [[ \"$changed\" != \"true\" ]]; then\n            echo \"Docker build skipped — no relevant files changed in this merge group\"\n            exit 0\n          fi\n\n          wheels_result=\"${{ needs.wheels.result }}\"\n          if [[ \"$wheels_result\" == \"failure\" || \"$wheels_result\" == \"cancelled\" ]]; then\n            echo \"Docker wheel builds failed (result: $wheels_result)\"\n            exit 1\n          fi\n\n          result=\"${{ needs.build.result }}\"\n          if [[ \"$result\" == \"success\" || \"$result\" == \"skipped\" ]]; then\n            echo \"Docker builds passed (result: $result)\"\n          else\n            echo \"Docker builds failed (result: $result)\"\n            exit 1\n          fi\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-complete"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 191,
+              "fragment": {
+                "Raw": "needs.docker-inputs.outputs.changed"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 606,
+              "column": 23
+            },
+            "end_point": {
+              "row": 606,
+              "column": 58
+            },
+            "offset_span": {
+              "start": 25157,
+              "end": 25192
+            }
+          },
+          "feature": "|\n          changes_result=\"${{ needs.docker-inputs.result }}\"\n          if [[ \"$changes_result\" != \"success\" ]]; then\n            echo \"Docker build input detection failed (result: $changes_result)\"\n            exit 1\n          fi\n\n          changed=\"${{ needs.docker-inputs.outputs.changed }}\"\n          if [[ \"$changed\" != \"true\" ]]; then\n            echo \"Docker build skipped — no relevant files changed in this merge group\"\n            exit 0\n          fi\n\n          wheels_result=\"${{ needs.wheels.result }}\"\n          if [[ \"$wheels_result\" == \"failure\" || \"$wheels_result\" == \"cancelled\" ]]; then\n            echo \"Docker wheel builds failed (result: $wheels_result)\"\n            exit 1\n          fi\n\n          result=\"${{ needs.build.result }}\"\n          if [[ \"$result\" == \"success\" || \"$result\" == \"skipped\" ]]; then\n            echo \"Docker builds passed (result: $result)\"\n          else\n            echo \"Docker builds failed (result: $result)\"\n            exit 1\n          fi\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-complete"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 599,
+              "column": 8
+            },
+            "end_point": {
+              "row": 599,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 24896,
+              "end": 24899
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_510.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 0
+            },
+            "end_point": {
+              "row": 55,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1471,
+              "end": 2123
+            }
+          },
+          "feature": "on:\n  push:\n    branches: [\"main\"]\n    tags: [\"v*\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  pull_request:\n    types: [opened, synchronize, ready_for_review]\n    branches: [\"main\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  merge_group:\n    branches: [\"main\"]\n  workflow_dispatch:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "omitting `cache-binary` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 201,
+              "column": 8
+            },
+            "end_point": {
+              "row": 201,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 7531,
+              "end": 7604
+            }
+          },
+          "feature": "        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "comments": [
+            "# v3"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "version"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 203,
+              "column": 10
+            },
+            "end_point": {
+              "row": 203,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 7634,
+              "end": 7649
+            }
+          },
+          "feature": "          version: latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wheels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 199,
+              "column": 8
+            },
+            "end_point": {
+              "row": 203,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 7449,
+              "end": 7649
+            }
+          },
+          "feature": "name: Set up Docker Buildx\n        if: steps.gate.outputs.build == 'true'\n        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3\n        with:\n          version: latest",
+          "comments": [
+            "# v3"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 0
+            },
+            "end_point": {
+              "row": 55,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1471,
+              "end": 2123
+            }
+          },
+          "feature": "on:\n  push:\n    branches: [\"main\"]\n    tags: [\"v*\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  pull_request:\n    types: [opened, synchronize, ready_for_review]\n    branches: [\"main\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  merge_group:\n    branches: [\"main\"]\n  workflow_dispatch:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "omitting `cache-binary` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 347,
+              "column": 8
+            },
+            "end_point": {
+              "row": 347,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 14184,
+              "end": 14257
+            }
+          },
+          "feature": "        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "comments": [
+            "# v3"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "version"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 349,
+              "column": 10
+            },
+            "end_point": {
+              "row": 349,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 14287,
+              "end": 14302
+            }
+          },
+          "feature": "          version: latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 345,
+              "column": 8
+            },
+            "end_point": {
+              "row": 352,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 14102,
+              "end": 14441
+            }
+          },
+          "feature": "name: Set up Docker Buildx\n        if: steps.gate.outputs.build == 'true'\n        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3\n        with:\n          version: latest\n\n      # Login is needed both for pushing the final image (push/workflow_dispatch)\n      # and for probing the wheel-image registry below.",
+          "comments": [
+            "# v3",
+            "# Login is needed both for pushing the final image (push/workflow_dispatch)",
+            "# and for probing the wheel-image registry below."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 0
+            },
+            "end_point": {
+              "row": 55,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1471,
+              "end": 2123
+            }
+          },
+          "feature": "on:\n  push:\n    branches: [\"main\"]\n    tags: [\"v*\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  pull_request:\n    types: [opened, synchronize, ready_for_review]\n    branches: [\"main\"]\n    paths:\n      - '.dockerignore'\n      - 'Containerfile'\n      - 'mcpgateway/**'\n      - 'plugins/**'\n      - 'pyproject.toml'\n      - 'uv.lock'\n      - 'infra/wheels/**'\n      - '.github/workflows/docker-multiplatform.yml'\n  merge_group:\n    branches: [\"main\"]\n  workflow_dispatch:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "omitting `cache-binary` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 466,
+              "column": 8
+            },
+            "end_point": {
+              "row": 466,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 20019,
+              "end": 20092
+            }
+          },
+          "feature": "        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "comments": [
+            "# v3"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "version"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 468,
+              "column": 10
+            },
+            "end_point": {
+              "row": 468,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 20122,
+              "end": 20137
+            }
+          },
+          "feature": "          version: latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_510.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "manifest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 465,
+              "column": 8
+            },
+            "end_point": {
+              "row": 468,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 19984,
+              "end": 20137
+            }
+          },
+          "feature": "name: Set up Docker Buildx\n        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3\n        with:\n          version: latest",
+          "comments": [
+            "# v3"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fedramp-compliance"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 173,
+              "column": 8
+            },
+            "end_point": {
+              "row": 178,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 7202,
+              "end": 7541
+            }
+          },
+          "feature": "name: Display SARIF file (merge_group/push only)\n        if: always() && (github.event_name == 'merge_group' || github.event_name == 'push') && steps.scan-fedramp.outputs.sarif != ''\n        run: |\n          echo \"::group::SARIF file contents (FedRAMP)\"\n          cat \"${{ steps.scan-fedramp.outputs.sarif }}\"\n          echo \"::endgroup::\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fedramp-compliance"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 52,
+              "fragment": {
+                "Raw": "steps.scan-fedramp.outputs.sarif"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 177,
+              "column": 19
+            },
+            "end_point": {
+              "row": 177,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 7475,
+              "end": 7507
+            }
+          },
+          "feature": "|\n          echo \"::group::SARIF file contents (FedRAMP)\"\n          cat \"${{ steps.scan-fedramp.outputs.sarif }}\"\n          echo \"::endgroup::\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fedramp-compliance"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 175,
+              "column": 8
+            },
+            "end_point": {
+              "row": 175,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 7393,
+              "end": 7396
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_511.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 252,
+              "column": 8
+            },
+            "end_point": {
+              "row": 257,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 10408,
+              "end": 10721
+            }
+          },
+          "feature": "name: Display SARIF file (merge_group/push only)\n        if: always() && (github.event_name == 'merge_group' || github.event_name == 'push') && steps.scan.outputs.sarif != ''\n        run: |\n          echo \"::group::SARIF file contents\"\n          cat \"${{ steps.scan.outputs.sarif }}\"\n          echo \"::endgroup::\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 42,
+              "fragment": {
+                "Raw": "steps.scan.outputs.sarif"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 256,
+              "column": 19
+            },
+            "end_point": {
+              "row": 256,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 10663,
+              "end": 10687
+            }
+          },
+          "feature": "|\n          echo \"::group::SARIF file contents\"\n          cat \"${{ steps.scan.outputs.sarif }}\"\n          echo \"::endgroup::\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_511.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 254,
+              "column": 8
+            },
+            "end_point": {
+              "row": 254,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 10591,
+              "end": 10594
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_511.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 84,
+              "column": 8
+            },
+            "end_point": {
+              "row": 92,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 2691,
+              "end": 3114
+            }
+          },
+          "feature": "name: Run linting-full gates\n        run: |\n          make --no-print-directory linting-full \\\n            COMMITLINT_FROM=\"${{ steps.commit_range.outputs.from }}\" \\\n            COMMITLINT_TO=\"${{ steps.commit_range.outputs.to }}\"\n\n  # ---------------------------------------------------------------\n  # Python linters — mirrors lint.yml python-lint job\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Python linters — mirrors lint.yml python-lint job",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 61,
+              "fragment": {
+                "Raw": "steps.commit_range.outputs.from"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 33
+            },
+            "end_point": {
+              "row": 87,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 2819,
+              "end": 2850
+            }
+          },
+          "feature": "|\n          make --no-print-directory linting-full \\\n            COMMITLINT_FROM=\"${{ steps.commit_range.outputs.from }}\" \\\n            COMMITLINT_TO=\"${{ steps.commit_range.outputs.to }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 2728,
+              "end": 2731
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_515.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 84,
+              "column": 8
+            },
+            "end_point": {
+              "row": 92,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 2691,
+              "end": 3114
+            }
+          },
+          "feature": "name: Run linting-full gates\n        run: |\n          make --no-print-directory linting-full \\\n            COMMITLINT_FROM=\"${{ steps.commit_range.outputs.from }}\" \\\n            COMMITLINT_TO=\"${{ steps.commit_range.outputs.to }}\"\n\n  # ---------------------------------------------------------------\n  # Python linters — mirrors lint.yml python-lint job\n  # ---------------------------------------------------------------",
+          "comments": [
+            "# ---------------------------------------------------------------",
+            "# Python linters — mirrors lint.yml python-lint job",
+            "# ---------------------------------------------------------------"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 120,
+              "fragment": {
+                "Raw": "steps.commit_range.outputs.to"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 31
+            },
+            "end_point": {
+              "row": 88,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 2888,
+              "end": 2917
+            }
+          },
+          "feature": "|\n          make --no-print-directory linting-full \\\n            COMMITLINT_FROM=\"${{ steps.commit_range.outputs.from }}\" \\\n            COMMITLINT_TO=\"${{ steps.commit_range.outputs.to }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_515.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint-helm-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 2728,
+              "end": 2731
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_515.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_516.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 147,
+              "column": 8
+            },
+            "end_point": {
+              "row": 152,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 5965,
+              "end": 6198
+            }
+          },
+          "feature": "name: 📈  Diff-cover (changed lines)\n        if: github.event_name == 'pull_request'\n        run: |\n          uv run diff-cover coverage.xml \\\n            --compare-branch=origin/${{ github.base_ref }} \\\n            --fail-under=90",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_516.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 60,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 151,
+              "column": 40
+            },
+            "end_point": {
+              "row": 151,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 6150,
+              "end": 6165
+            }
+          },
+          "feature": "|\n          uv run diff-cover coverage.xml \\\n            --compare-branch=origin/${{ github.base_ref }} \\\n            --fail-under=90",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_516.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 149,
+              "column": 8
+            },
+            "end_point": {
+              "row": 149,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 6060,
+              "end": 6063
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_516.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_525.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fvt"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 4
+            },
+            "end_point": {
+              "row": 18,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 264,
+              "end": 313
+            }
+          },
+          "feature": "    name: Test with Kafka ${{ matrix.kafka-version }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_525.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fvt"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/fvt.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 10
+            },
+            "end_point": {
+              "row": 55,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 1604,
+              "end": 1631
+            }
+          },
+          "feature": "./.github/workflows/fvt.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_525.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_526.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fvt"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 4
+            },
+            "end_point": {
+              "row": 17,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 255,
+              "end": 304
+            }
+          },
+          "feature": "    name: Test with Kafka ${{ matrix.kafka-version }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_526.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fvt"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/fvt.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 10
+            },
+            "end_point": {
+              "row": 48,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 1382,
+              "end": 1409
+            }
+          },
+          "feature": "./.github/workflows/fvt.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_526.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

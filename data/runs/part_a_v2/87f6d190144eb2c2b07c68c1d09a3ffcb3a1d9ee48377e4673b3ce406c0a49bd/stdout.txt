@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":".github/workflows/codeql-analysis.yml","line":36,"column":217,"kind":"expression-injection","snippet":"        sudo apt-get update","end_column":217}]

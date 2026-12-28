@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_05",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:34.638404+00:00",
+  "completed_at": "2026-12-15T12:17:35.172447+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0567",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/cmake_tests.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 585,
+      "variant_id": 1749,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0568",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/cxx_interop.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 586,
+      "variant_id": 1750,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0569",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/macos_benchmarks.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 587,
+      "variant_id": 1751,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0570",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/macos_tests.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 588,
+      "variant_id": 1752,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0571",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/main.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 589,
+      "variant_id": 1753,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0572",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/pull_request.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 590,
+      "variant_id": 1754,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0573",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/pull_request_label.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 591,
+      "variant_id": 1755,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0574",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/release_builds.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 592,
+      "variant_id": 1756,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0575",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/static_sdk.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 593,
+      "variant_id": 1757,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0576",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/swift_6_language_mode.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 594,
+      "variant_id": 1758,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0577",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/swift_load_test_matrix.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 595,
+      "variant_id": 1759,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0578",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/swift_matrix.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 596,
+      "variant_id": 1760,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0579",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/swift_test_matrix.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 597,
+      "variant_id": 1761,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0580",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/unit_tests.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 598,
+      "variant_id": 1762,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0581",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/wasm_swift_sdk.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 599,
+      "variant_id": 1763,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0706",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/api-surface-area-review-verification.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 600,
+      "variant_id": 1764,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0707",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/changelog-verification.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 601,
+      "variant_id": 1765,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0708",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/closed-issue-message.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 602,
+      "variant_id": 1766,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0711",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/codeql.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 603,
+      "variant_id": 1767,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0712",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/handle-stale-discussions.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 604,
+      "variant_id": 1768,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0713",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/issue-regression-labeler.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 605,
+      "variant_id": 1769,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0714",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/lock-conversation-closed-pr.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 606,
+      "variant_id": 1770,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0715",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/merge-queue-metric.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 607,
+      "variant_id": 1771,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0716",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/mixed-version-compatibility-review.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 608,
+      "variant_id": 1772,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0717",
+      "repo": "aws/aws-sdk-java-v2",
+      "workflow_path": ".github/workflows/new-module-verification.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 609,
+      "variant_id": 1773,
+      "canonical_workflow_id": null
+    }
+  ]
+}

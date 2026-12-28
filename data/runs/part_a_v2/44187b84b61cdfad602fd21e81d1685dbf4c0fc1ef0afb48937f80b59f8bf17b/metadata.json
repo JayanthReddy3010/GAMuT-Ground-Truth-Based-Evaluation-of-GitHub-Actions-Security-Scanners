@@ -1,0 +1,42 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_9e_u4l5r:/work:ro",
+    "gamut-octoscan:phase1",
+    "scan",
+    "--format",
+    "json",
+    "/work/.github/workflows/syn_pr_security_audit.yml"
+  ],
+  "config_hash": "8c5372a6ee85a953296a742d241f4486baf989801d91a66c2e1aac9893c3a88a",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 2,
+  "files_analysed": 1,
+  "image_digest": "sha256:8b0dea72d53776b7854b1ed8d42ccadc763e049ce1e244ac9a973c14b4b7aec0",
+  "input_hash": "8e734ccf4e3e818cd384c14a79b2c62d30ac3936361b799efc6dbc46a9371e09",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_9e_u4l5r:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "44187b84b61cdfad602fd21e81d1685dbf4c0fc1ef0afb48937f80b59f8bf17b",
+  "runtime_ms": 4248,
+  "scanner_name": "octoscan",
+  "scanner_version": "0.1.7",
+  "started_at": "2026-12-07T20:25:54.132601+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

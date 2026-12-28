@@ -1,0 +1,1297 @@
+{
+  "checkpoint": "G",
+  "dataset_version": "part_a_v2",
+  "sample_file": "data/audit/part_a_v2_audit_sample.json",
+  "sample_sha256": "8098e480bd05bdb4a8ee5deeb43bd88a2e4f962bae9c238d89f13b022fce13ad",
+  "sampling_seed": 42,
+  "total_cases_examined": 60,
+  "reviewer_provenance": {
+    "reviewer_type": "single_author_project_owner",
+    "independent_human_reviewers_available": false,
+    "cohens_kappa_established": false,
+    "ai_reviews_used_as_human_labels": false,
+    "review_method": "Project owner manually examined the documented case materials (Batch 1 interactive presentation and docs/phase5_v2_human_review_cases_6_to_60.md / case directories) and supplied the 60 decisions.",
+    "decision_timestamps_recorded": false,
+    "limitation_note": "Individual per-case timestamps, narrative technical observations, and narrative evidence strings were not separately supplied beyond the 60-case decision table; left null rather than fabricated."
+  },
+  "mandatory_deviation_disclosure": "Phase 5 used an AI-assisted technical review process with single-author human examination and adjudication because independent human reviewers were unavailable. This is a documented deviation from the original two-independent-human-reviewer protocol. Human inter-reviewer agreement and Cohen's kappa were not established. AI reviews were advisory and were not treated as independent human ground-truth labels.",
+  "aggregate_counts": {
+    "realistic": {
+      "plausible": 60,
+      "implausible": 0,
+      "uncertain": 0
+    },
+    "weakness_present": {
+      "present": 60,
+      "absent": 0,
+      "uncertain": 0
+    },
+    "twin_clean": {
+      "clean": 60,
+      "not clean": 0,
+      "uncertain": 0
+    }
+  },
+  "decisions": [
+    {
+      "sample_index": 1,
+      "case_id": 275,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P1",
+      "expected_file": ".github/workflows/syn_release_publish_tag.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 2,
+      "case_id": 27,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P2",
+      "expected_file": ".github/workflows/gh_licence_checks.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 3,
+      "case_id": 100,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P3",
+      "expected_file": ".github/workflows/on-issue-labeled.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 4,
+      "case_id": 49,
+      "weakness_class": "injection",
+      "operator_id": "I1",
+      "expected_file": ".github/workflows/ci.yaml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 5,
+      "case_id": 247,
+      "weakness_class": "injection",
+      "operator_id": "I2",
+      "expected_file": ".github/workflows/syn_cloud_deploy.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 6,
+      "case_id": 115,
+      "weakness_class": "injection",
+      "operator_id": "I3",
+      "expected_file": ".github/workflows/dockerpush.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 7,
+      "case_id": 161,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T1",
+      "expected_file": ".github/workflows/defender-for-devops.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 8,
+      "case_id": 214,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T2",
+      "expected_file": ".github/workflows/syn_issue_comment_docs.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 9,
+      "case_id": 80,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S1",
+      "expected_file": ".github/workflows/codeql.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 10,
+      "case_id": 122,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S2",
+      "expected_file": ".github/workflows/pull_request.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 11,
+      "case_id": 128,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S3",
+      "expected_file": ".github/workflows/codeql.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 12,
+      "case_id": 14,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U1",
+      "expected_file": ".github/workflows/doc.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 13,
+      "case_id": 15,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U2",
+      "expected_file": ".github/workflows/doc.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 14,
+      "case_id": 227,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U3",
+      "expected_file": ".github/workflows/syn_docker_container_ci.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 15,
+      "case_id": 97,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P1",
+      "expected_file": ".github/workflows/docs.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 16,
+      "case_id": 36,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P2",
+      "expected_file": ".github/workflows/docker-publish.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 17,
+      "case_id": 179,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P3",
+      "expected_file": ".github/workflows/website-deploy-preview.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 18,
+      "case_id": 260,
+      "weakness_class": "injection",
+      "operator_id": "I1",
+      "expected_file": ".github/workflows/syn_multi_job_artifacts.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 19,
+      "case_id": 238,
+      "weakness_class": "injection",
+      "operator_id": "I2",
+      "expected_file": ".github/workflows/syn_docker_push_release.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 20,
+      "case_id": 3,
+      "weakness_class": "injection",
+      "operator_id": "I3",
+      "expected_file": ".github/workflows/release-checks.yaml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 21,
+      "case_id": 113,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T1",
+      "expected_file": ".github/workflows/dockerpush.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 22,
+      "case_id": 289,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T2",
+      "expected_file": ".github/workflows/syn_issue_comment_assign.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 23,
+      "case_id": 4,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S1",
+      "expected_file": ".github/workflows/release-checks.yaml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 24,
+      "case_id": 251,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S3",
+      "expected_file": ".github/workflows/syn_cloud_deploy.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 25,
+      "case_id": 223,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U1",
+      "expected_file": ".github/workflows/syn_issue_comment_bench.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 26,
+      "case_id": 263,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U2",
+      "expected_file": ".github/workflows/syn_multi_job_artifacts.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 27,
+      "case_id": 237,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U3",
+      "expected_file": ".github/workflows/syn_docker_push_release.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 28,
+      "case_id": 187,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P1",
+      "expected_file": ".github/workflows/website.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 29,
+      "case_id": 159,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P2",
+      "expected_file": ".github/workflows/gh_mark_and_close_stalled.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 30,
+      "case_id": 37,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P3",
+      "expected_file": ".github/workflows/docker-publish.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 31,
+      "case_id": 147,
+      "weakness_class": "injection",
+      "operator_id": "I1",
+      "expected_file": ".github/workflows/security-guardian.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 32,
+      "case_id": 107,
+      "weakness_class": "injection",
+      "operator_id": "I2",
+      "expected_file": ".github/workflows/release-crate-version.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 33,
+      "case_id": 192,
+      "weakness_class": "injection",
+      "operator_id": "I3",
+      "expected_file": ".github/workflows/syn_pr_simple_ci.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 34,
+      "case_id": 87,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T1",
+      "expected_file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 35,
+      "case_id": 220,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T2",
+      "expected_file": ".github/workflows/syn_issue_comment_bench.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 36,
+      "case_id": 195,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S1",
+      "expected_file": ".github/workflows/syn_pr_simple_ci.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 37,
+      "case_id": 186,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S3",
+      "expected_file": ".github/workflows/website.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 38,
+      "case_id": 170,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U1",
+      "expected_file": ".github/workflows/pull-request-lint.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 39,
+      "case_id": 79,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U2",
+      "expected_file": ".github/workflows/codeql.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 40,
+      "case_id": 257,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P1",
+      "expected_file": ".github/workflows/syn_scheduled_cron.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 41,
+      "case_id": 30,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P2",
+      "expected_file": ".github/workflows/stale-issue.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 42,
+      "case_id": 31,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P3",
+      "expected_file": ".github/workflows/stale-issue.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 43,
+      "case_id": 88,
+      "weakness_class": "injection",
+      "operator_id": "I1",
+      "expected_file": ".github/workflows/promptflow-evals-installation-test.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 44,
+      "case_id": 94,
+      "weakness_class": "injection",
+      "operator_id": "I3",
+      "expected_file": ".github/workflows/docs.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 45,
+      "case_id": 226,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T1",
+      "expected_file": ".github/workflows/syn_docker_container_ci.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 46,
+      "case_id": 208,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T2",
+      "expected_file": ".github/workflows/syn_issue_comment_labeler.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 47,
+      "case_id": 250,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S1",
+      "expected_file": ".github/workflows/syn_cloud_deploy.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 48,
+      "case_id": 242,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S3",
+      "expected_file": ".github/workflows/syn_docker_push_release.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 49,
+      "case_id": 292,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U1",
+      "expected_file": ".github/workflows/syn_issue_comment_assign.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 50,
+      "case_id": 7,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U2",
+      "expected_file": ".github/workflows/scorecard.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 51,
+      "case_id": 35,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P1",
+      "expected_file": ".github/workflows/docker-publish.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 52,
+      "case_id": 61,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P2",
+      "expected_file": ".github/workflows/release-charts.yaml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 53,
+      "case_id": 246,
+      "weakness_class": "excessive_permissions",
+      "operator_id": "P3",
+      "expected_file": ".github/workflows/syn_reusable_caller_release.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 54,
+      "case_id": 221,
+      "weakness_class": "injection",
+      "operator_id": "I1",
+      "expected_file": ".github/workflows/syn_issue_comment_bench.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 55,
+      "case_id": 148,
+      "weakness_class": "injection",
+      "operator_id": "I3",
+      "expected_file": ".github/workflows/security-guardian.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 56,
+      "case_id": 196,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T1",
+      "expected_file": ".github/workflows/syn_pr_matrix_build.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 57,
+      "case_id": 202,
+      "weakness_class": "privileged_triggers",
+      "operator_id": "T2",
+      "expected_file": ".github/workflows/syn_issue_comment_triage.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 58,
+      "case_id": 175,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S1",
+      "expected_file": ".github/workflows/website-deploy-preview.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 59,
+      "case_id": 256,
+      "weakness_class": "secrets_exposure",
+      "operator_id": "S3",
+      "expected_file": ".github/workflows/syn_scheduled_cron.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    },
+    {
+      "sample_index": 60,
+      "case_id": 141,
+      "weakness_class": "unpinned_dependencies",
+      "operator_id": "U1",
+      "expected_file": ".github/workflows/issue-regression-labeler.yml",
+      "raw_responses": {
+        "realistic": "Yes",
+        "weakness_present": "Yes",
+        "twin_clean": "Yes"
+      },
+      "normalized_labels": {
+        "realistic": "plausible",
+        "weakness_present": "present",
+        "twin_clean": "clean"
+      },
+      "technical_observations": null,
+      "evidence": null,
+      "observation_status": "not_separately_recorded_by_owner",
+      "finalization_status": "finalized"
+    }
+  ]
+}

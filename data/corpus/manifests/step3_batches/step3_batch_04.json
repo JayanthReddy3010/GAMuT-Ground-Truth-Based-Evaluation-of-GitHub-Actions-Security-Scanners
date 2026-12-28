@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_04",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:34.269432+00:00",
+  "completed_at": "2026-12-15T12:17:34.635634+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0503",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/publish-site-components.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 560,
+      "variant_id": 1724,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0504",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/publish-theme-generator.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 561,
+      "variant_id": 1725,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0506",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/pull-request.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 562,
+      "variant_id": 1726,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0507",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/service-update-schedule.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 563,
+      "variant_id": 1727,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0509",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/auto-changelog-callback.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 564,
+      "variant_id": 1728,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0510",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/auto-changelog.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 565,
+      "variant_id": 1729,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0511",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/auto-publish.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 566,
+      "variant_id": 1730,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0512",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/auto-release.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 567,
+      "variant_id": 1731,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0519",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/pkg-pr-new.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 568,
+      "variant_id": 1732,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0520",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/pr-comment-ci.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 569,
+      "variant_id": 1733,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0522",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/preview-build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 570,
+      "variant_id": 1734,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0523",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/preview-publish.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 571,
+      "variant_id": 1735,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0524",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/project-issue-trigger.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 572,
+      "variant_id": 1736,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0525",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/project-label-trigger.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 573,
+      "variant_id": 1737,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0526",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/project-pr-trigger.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 574,
+      "variant_id": 1738,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0527",
+      "repo": "Tencent/tdesign-vue-next",
+      "workflow_path": ".github/workflows/pull-request.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 575,
+      "variant_id": 1739,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0535",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/common.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 576,
+      "variant_id": 1740,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0536",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/docs-release.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 577,
+      "variant_id": 1741,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0537",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/merge-build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 578,
+      "variant_id": 1742,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0538",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/pr-build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 579,
+      "variant_id": 1743,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0539",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/pr-label-analysis.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 580,
+      "variant_id": 1744,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0540",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/pr-label-apply.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 581,
+      "variant_id": 1745,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0542",
+      "repo": "apple/container",
+      "workflow_path": ".github/workflows/release.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 582,
+      "variant_id": 1746,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0565",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/android_swift_sdk.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 583,
+      "variant_id": 1747,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0566",
+      "repo": "apple/swift-nio",
+      "workflow_path": ".github/workflows/benchmarks.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 584,
+      "variant_id": 1748,
+      "canonical_workflow_id": null
+    }
+  ]
+}

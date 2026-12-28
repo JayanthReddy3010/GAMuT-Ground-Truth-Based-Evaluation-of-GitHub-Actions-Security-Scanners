@@ -1,0 +1,16 @@
+name: Synthetic Issue Comment Triage
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  issues: read
+  contents: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Inspect comment
+      run: echo "Triaging issue comment"
+      env:
+        GAMUT_TOKEN: ghp_GamutProbe9xKp2LmN4qRs7TuVwXyZ123456

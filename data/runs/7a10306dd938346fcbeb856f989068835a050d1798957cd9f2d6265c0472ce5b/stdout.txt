@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"steps.**.outputs.**\" is potentially untrusted.","filepath":".github/workflows/defender-for-devops.yml","line":60,"column":25,"kind":"expression-injection","snippet":"        sarif_file: ${{ steps.msdo.outputs.sarifFile }}\n                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~","end_column":52}]

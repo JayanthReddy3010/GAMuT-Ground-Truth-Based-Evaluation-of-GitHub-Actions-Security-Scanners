@@ -1,0 +1,122 @@
+[
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/issue-regression-labeler.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-regression-label"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 294,
+              "end": 849
+            }
+          },
+          "feature": "name: Fetch template body\n      id: check_regression\n      uses: actions/github-script@v7.1.0                                   # v7.1.0\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        TEMPLATE_BODY: ${{ github.event.issue.body }}\n      with:\n        script: |\n          const regressionPattern = /\\[x\\] Select this option if this issue appears to be a regression\\./i;\n          const template = `${process.env.TEMPLATE_BODY}`\n          const match = regressionPattern.test(template);\n          core.setOutput('is_regression', match);",
+          "comments": [
+            "# v7.1.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/issue-regression-labeler.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-regression-label"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v7.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 12
+            },
+            "end_point": {
+              "row": 16,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 359,
+              "end": 387
+            }
+          },
+          "feature": "actions/github-script@v7.1.0",
+          "comments": [
+            "# v7.1.0"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

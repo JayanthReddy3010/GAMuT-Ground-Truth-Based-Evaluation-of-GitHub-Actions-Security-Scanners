@@ -1,0 +1,508 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 24,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 313,
+              "end": 496
+            }
+          },
+          "feature": "uses: actions/checkout@main                                       # v7.0.1\n      with:\n        fetch-depth: 0   # avoid shallow clone so nbgv can do its work.\n        submodules: true",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/github-pages.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 72,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 1669
+            }
+          },
+          "feature": "name: GitHub Pages\n\non:\n  push:\n    tags:\n    - 'v*'\n  workflow_dispatch:\n\nenv:\n  CI: true\n  # don't print dotnet logo\n  DOTNET_NOLOGO: true\n  # disable telemetry (reduces dotnet tool output in logs)\n  DOTNET_CLI_TELEMETRY_OPTOUT: true\n\njobs:\n  build:\n    name: Build\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@main                                       # v7.0.1\n      with:\n        fetch-depth: 0   # avoid shallow clone so nbgv can do its work.\n        submodules: true\n\n    - name: Setup .NET Core\n      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73   # v6.1.0\n\n    - name: Setup Node.js\n      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v6\n      with:\n        node-version: 24\n\n    - name: Install wasm tools workload\n      run: dotnet workload install wasm-tools\n      working-directory: ./src/playground\n\n    - name: npm ci\n      run: npm ci\n      working-directory: ./src/playground\n\n    - name: Run lint\n      run: npm run lint\n      working-directory: ./src/playground\n\n    - name: Build\n      run: npm run package\n      working-directory: ./src/playground\n\n    - name: Upload artifact\n      uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0\n      with:\n        path: ./src/playground/dist\n\n  deploy:\n    runs-on: ubuntu-latest\n    needs: build\n    name: Deploy\n\n    permissions:\n      pages: write\n      id-token: write\n\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n\n    steps:\n    - name: Deploy\n      id: deployment\n      uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346   # v5\n",
+          "comments": [
+            "# don't print dotnet logo",
+            "# disable telemetry (reduces dotnet tool output in logs)",
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v6",
+            "# v5.0.0",
+            "# v5"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 245,
+              "end": 1309
+            }
+          },
+          "feature": "  build:\n    name: Build\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@main                                       # v7.0.1\n      with:\n        fetch-depth: 0   # avoid shallow clone so nbgv can do its work.\n        submodules: true\n\n    - name: Setup .NET Core\n      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73   # v6.1.0\n\n    - name: Setup Node.js\n      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v6\n      with:\n        node-version: 24\n\n    - name: Install wasm tools workload\n      run: dotnet workload install wasm-tools\n      working-directory: ./src/playground\n\n    - name: npm ci\n      run: npm ci\n      working-directory: ./src/playground\n\n    - name: Run lint\n      run: npm run lint\n      working-directory: ./src/playground\n\n    - name: Build\n      run: npm run package\n      working-directory: ./src/playground\n\n    - name: Upload artifact\n      uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0\n      with:\n        path: ./src/playground/dist",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v6",
+            "# v5.0.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 245,
+              "end": 1309
+            }
+          },
+          "feature": "  build:\n    name: Build\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@main                                       # v7.0.1\n      with:\n        fetch-depth: 0   # avoid shallow clone so nbgv can do its work.\n        submodules: true\n\n    - name: Setup .NET Core\n      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73   # v6.1.0\n\n    - name: Setup Node.js\n      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v6\n      with:\n        node-version: 24\n\n    - name: Install wasm tools workload\n      run: dotnet workload install wasm-tools\n      working-directory: ./src/playground\n\n    - name: npm ci\n      run: npm ci\n      working-directory: ./src/playground\n\n    - name: Run lint\n      run: npm run lint\n      working-directory: ./src/playground\n\n    - name: Build\n      run: npm run package\n      working-directory: ./src/playground\n\n    - name: Upload artifact\n      uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0\n      with:\n        path: ./src/playground/dist",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work.",
+            "# v6.1.0",
+            "# v6",
+            "# v5.0.0"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 24,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 313,
+              "end": 496
+            }
+          },
+          "feature": "uses: actions/checkout@main                                       # v7.0.1\n      with:\n        fetch-depth: 0   # avoid shallow clone so nbgv can do its work.\n        submodules: true",
+          "comments": [
+            "# v7.0.1",
+            "# avoid shallow clone so nbgv can do its work."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 12
+            },
+            "end_point": {
+              "row": 21,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 319,
+              "end": 340
+            }
+          },
+          "feature": "actions/checkout@main",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 6,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 20,
+              "end": 73
+            }
+          },
+          "feature": "on:\n  push:\n    tags:\n    - 'v*'\n  workflow_dispatch:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "omitting `package-manager-cache` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 644,
+              "end": 709
+            }
+          },
+          "feature": "      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/github-pages.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 618,
+              "end": 753
+            }
+          },
+          "feature": "name: Setup Node.js\n      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v6\n      with:\n        node-version: 24",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

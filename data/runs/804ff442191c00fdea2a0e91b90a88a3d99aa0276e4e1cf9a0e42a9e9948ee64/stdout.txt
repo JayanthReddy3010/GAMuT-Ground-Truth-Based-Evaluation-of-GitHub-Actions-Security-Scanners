@@ -1,0 +1,1 @@
+[{"message":"Write to \"$GITHUB_ENV\" in a bash script.","filepath":".github/workflows/dockerpush.yml","line":31,"column":38,"kind":"dangerous-write","snippet":"  # Push image to GitHub Package Registry.\n                                     ^~~~~","end_column":42}]

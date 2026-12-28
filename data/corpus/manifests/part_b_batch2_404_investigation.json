@@ -1,0 +1,313 @@
+{
+  "trees": {
+    "microsoft/agent-lightning": {
+      "commit_status": 200,
+      "commit_date": "2026-12-09T03:22:55Z",
+      "tree_status": 200,
+      "workflow_files": [
+        ".github/workflows/docs.yml",
+        ".github/workflows/pypi-nightly.yml",
+        ".github/workflows/pypi-release.yml",
+        ".github/workflows/skills.yml",
+        ".github/workflows/tests.yml"
+      ]
+    },
+    "microsoft/react-native-macos": {
+      "commit_status": 200,
+      "commit_date": "2026-12-12T05:52:08Z",
+      "tree_status": 200,
+      "workflow_files": [
+        ".github/workflows/autorebase.yml",
+        ".github/workflows/bump-podfile-lock.yml",
+        ".github/workflows/cache-reaper.yml",
+        ".github/workflows/check-for-reproducer.yml",
+        ".github/workflows/close-pr.yml",
+        ".github/workflows/create-draft-release.yml",
+        ".github/workflows/create-release.yml",
+        ".github/workflows/danger-pr.yml",
+        ".github/workflows/generate-changelog.yml",
+        ".github/workflows/microsoft-backport.yml",
+        ".github/workflows/microsoft-build-rntester.yml",
+        ".github/workflows/microsoft-build-website.yml",
+        ".github/workflows/microsoft-codeql-analysis.yml",
+        ".github/workflows/microsoft-npm-publish.yml",
+        ".github/workflows/microsoft-pr.yml",
+        ".github/workflows/microsoft-prebuild-macos-core.yml",
+        ".github/workflows/microsoft-publish.yml",
+        ".github/workflows/microsoft-react-native-test-app-integration.yml",
+        ".github/workflows/microsoft-resolve-hermes.yml",
+        ".github/workflows/microsoft-test-react-native-macos-init.yml",
+        ".github/workflows/monitor-new-issues.yml",
+        ".github/workflows/needs-attention.yml",
+        ".github/workflows/nightly.yml",
+        ".github/workflows/on-issue-labeled.yml",
+        ".github/workflows/prebuild-ios-core.yml",
+        ".github/workflows/prebuild-ios-dependencies.yml",
+        ".github/workflows/publish-bumped-packages.yml",
+        ".github/workflows/publish-release.yml",
+        ".github/workflows/retry-workflow.yml",
+        ".github/workflows/stale-bot.yml",
+        ".github/workflows/test-all.yml",
+        ".github/workflows/validate-dotslash-artifacts.yml"
+      ]
+    }
+  },
+  "outcomes": [
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/backport.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/backport.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-apo.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-apo.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-azure.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-azure.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-calc-x.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-calc-x.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-chartqa.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-chartqa.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-claude-code.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-claude-code.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-compat.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-compat.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-examples.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-examples.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-latest.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-latest.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-rag.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-rag.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-spider.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-spider.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-tinker.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-tinker.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-unit.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-unit.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/badge-unsloth.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/badge-unsloth.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/benchmark.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/benchmark.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/dashboard.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/dashboard.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-apo.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-apo.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-azure.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-azure.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-calc-x.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-calc-x.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-chartqa.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-chartqa.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-claude-code.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-claude-code.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-compat.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-compat.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-rag.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-rag.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-spider.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-spider.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-tinker.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-tinker.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/examples-unsloth.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/examples-unsloth.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/issue-comment.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/issue-comment.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/playground.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/playground.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/agent-lightning",
+      "commit_sha": "6a48944cbf0cc9a466f067d703b525ad66e262cd",
+      "path": ".github/workflows/tests-full.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/agent-lightning/6a48944cbf0cc9a466f067d703b525ad66e262cd/.github/workflows/tests-full.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "path": ".github/workflows/check-nightly.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/check-nightly.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "path": ".github/workflows/codeql-analysis.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/codeql-analysis.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    },
+    {
+      "repo": "microsoft/react-native-macos",
+      "commit_sha": "08bb337d46844abe24f30178db08b15d12709092",
+      "path": ".github/workflows/test-libraries-on-nightlies.yml",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/react-native-macos/08bb337d46844abe24f30178db08b15d12709092/.github/workflows/test-libraries-on-nightlies.yml",
+      "retry_http_status": 404,
+      "tree_check": "absent_from_tree_at_pinned_commit"
+    }
+  ]
+}

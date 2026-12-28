@@ -1,0 +1,177 @@
+[
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/lint.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "filenames"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 6
+            },
+            "end_point": {
+              "row": 37,
+              "column": 74
+            },
+            "offset_span": {
+              "start": 949,
+              "end": 1245
+            }
+          },
+          "feature": "run: |-\n        find . -mindepth 1 ! -regex '.*/[()#@,A-Za-z0-9._+-]*' -print0 \\\n          | xargs -0 -I{} bash -c \\\n            'printf \"::error file=%q::This filename contains undesired characters\\n\" \"$1\" && false' _ {}\n        echo \"VAL=${{ github.event.pull_request.title }}\" >> \"$GITHUB_ENV\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/lint.yaml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "filenames"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 201,
+              "fragment": {
+                "Raw": "github.event.pull_request.title"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 22
+            },
+            "end_point": {
+              "row": 37,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 1193,
+              "end": 1224
+            }
+          },
+          "feature": "|-\n        find . -mindepth 1 ! -regex '.*/[()#@,A-Za-z0-9._+-]*' -print0 \\\n          | xargs -0 -I{} bash -c \\\n            'printf \"::error file=%q::This filename contains undesired characters\\n\" \"$1\" && false' _ {}\n        echo \"VAL=${{ github.event.pull_request.title }}\" >> \"$GITHUB_ENV\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/lint.yaml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "filenames"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 949,
+              "end": 952
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/lint.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

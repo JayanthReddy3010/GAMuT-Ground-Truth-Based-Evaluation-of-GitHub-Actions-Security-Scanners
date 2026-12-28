@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_98.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_98.yml",
+        "line": 17,
+        "column": 13,
+        "repository": "hmarr/auto-approve-action",
+        "ref": "v4.0.0",
+        "original": "hmarr/auto-approve-action@v4.0.0",
+        "source_text": "hmarr/auto-approve-action@v4.0.0",
+        "start_offset": 432,
+        "end_offset": 464,
+        "scalar_end_offset": 464,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `hmarr/auto-approve-action@v4.0.0`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4.0.0' is not found on GitHub. Try 'scharf list hmarr/auto-approve-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference hmarr/auto-approve-action@v4.0.0 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin hmarr/auto-approve-action@v4.0.0 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

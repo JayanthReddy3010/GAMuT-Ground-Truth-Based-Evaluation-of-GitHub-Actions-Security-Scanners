@@ -1,0 +1,1 @@
+[{"message":"property \"target\" is not defined in object type {}","filepath":".github/workflows/github-pages.yml","line":36,"column":65,"kind":"expression","snippet":"      run: \"dotnet workload install wasm-tools\\necho \\\"Input: ${{ github.event.inputs.target }}\\\"\"\n                                                                ^","end_column":65}]

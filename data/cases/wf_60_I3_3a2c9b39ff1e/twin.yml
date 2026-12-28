@@ -1,0 +1,15 @@
+name: Synthetic PR Docs Verify
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Verify markdown
+      run: "echo \"Verifying markdown docs\"\necho \"VAL=$PR_TITLE\" >> \"$GITHUB_ENV\""
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}

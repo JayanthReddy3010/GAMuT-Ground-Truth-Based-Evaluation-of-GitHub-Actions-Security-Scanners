@@ -1,0 +1,68 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_129.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_129.yml",
+        "line": 22,
+        "column": 21,
+        "repository": "actions/checkout",
+        "ref": "v4",
+        "original": "actions/checkout@v4",
+        "source_text": "actions/checkout@v4",
+        "start_offset": 465,
+        "end_offset": 484,
+        "scalar_end_offset": 484,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_129.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_129.yml",
+        "line": 26,
+        "column": 21,
+        "repository": "actions/setup-node",
+        "ref": "v4",
+        "original": "actions/setup-node@v4",
+        "source_text": "actions/setup-node@v4",
+        "start_offset": 600,
+        "end_offset": 621,
+        "scalar_end_offset": 621,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/setup-node@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list actions/setup-node' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/setup-node@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/setup-node@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 2
+}

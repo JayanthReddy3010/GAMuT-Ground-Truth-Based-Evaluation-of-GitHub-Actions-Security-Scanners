@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_01",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:32.378619+00:00",
+  "completed_at": "2026-12-15T12:17:32.861860+00:00",
+  "total_candidates": 25,
+  "imported_count": 24,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 1,
+  "resumption_status": "partial_with_failures",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0056",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/AddIssueComment.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 486,
+      "variant_id": 1650,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0057",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/AddIssueCommentWithLabel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 487,
+      "variant_id": 1651,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0058",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/AddPRComment.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 488,
+      "variant_id": 1652,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0059",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/AzdevLinter.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 489,
+      "variant_id": 1653,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0060",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/AzdevStyle.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 490,
+      "variant_id": 1654,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0061",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/BlockPRMerge.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 491,
+      "variant_id": 1655,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0062",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/CCOA.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 492,
+      "variant_id": 1656,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0063",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/GitHookNotice.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 493,
+      "variant_id": 1657,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0064",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/RunIssueSentinel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 494,
+      "variant_id": 1658,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0065",
+      "repo": "Azure/azure-cli",
+      "workflow_path": ".github/workflows/TriggerReferenceDocsCI.yml",
+      "status": "failed",
+      "reason": "original_yaml_hash_mismatch",
+      "workflow_id": null,
+      "variant_id": null,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0141",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/build.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 495,
+      "variant_id": 1659,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0142",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/codeql.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 496,
+      "variant_id": 1660,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0143",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/github-pages.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 497,
+      "variant_id": 1661,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0144",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/lockfiles-command.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 498,
+      "variant_id": 1662,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0145",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/pr-compliance.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 499,
+      "variant_id": 1663,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0146",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/run-benchmarks.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 500,
+      "variant_id": 1664,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0147",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/run-compile-samples.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 501,
+      "variant_id": 1665,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0148",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/run-formatter.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 502,
+      "variant_id": 1666,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0149",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/slash-command-dispatch.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 503,
+      "variant_id": 1667,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0150",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/test-azure-cli-integration.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 504,
+      "variant_id": 1668,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0151",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/update-baselines.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 505,
+      "variant_id": 1669,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0152",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/update-dependencies.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 506,
+      "variant_id": 1670,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0153",
+      "repo": "Azure/bicep",
+      "workflow_path": ".github/workflows/update-notices.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 507,
+      "variant_id": 1671,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0154",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/alembic-upgrade-validation.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 508,
+      "variant_id": 1672,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0157",
+      "repo": "IBM/mcp-context-forge",
+      "workflow_path": ".github/workflows/dependency-review.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 509,
+      "variant_id": 1673,
+      "canonical_workflow_id": null
+    }
+  ]
+}

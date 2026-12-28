@@ -1,0 +1,1 @@
+[{"message":"property \"target\" is not defined in object type {image_tag: string}","filepath":"syn_docker_push_release.yml","line":20,"column":30,"kind":"expression","snippet":"        DISPATCH_TARGET: ${{ github.event.inputs.target }}\n                             ^~~~~~~~~~~~~~~~~~~~~~~~~~","end_column":55}]

@@ -1,0 +1,111 @@
+{
+  "experiment_id": 2,
+  "generated_at": "2026-12-07T18:00:53.082056+00:00",
+  "total_canonical_executions": 4680,
+  "scanners": {
+    "actionlint": {
+      "scanner_id": 19,
+      "version": "1.7.12",
+      "image_digest": "sha256:fb55da7e1d92701a1343e1fae3ad030ec66c500d299e164eba15e8e7a77fd863",
+      "attempted": 936,
+      "completed_with_findings": 143,
+      "completed_zero_findings": 793,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "gitleaks": {
+      "scanner_id": 22,
+      "version": "8.30.1",
+      "image_digest": "sha256:01878c672dbd7b4d9053c5f2bf320a7f03f103d3ea4aa527fab833b9ba6e226d",
+      "attempted": 936,
+      "completed_with_findings": 42,
+      "completed_zero_findings": 894,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "octoscan": {
+      "scanner_id": 24,
+      "version": "0.1.7",
+      "image_digest": "sha256:8b0dea72d53776b7854b1ed8d42ccadc763e049ce1e244ac9a973c14b4b7aec0",
+      "attempted": 936,
+      "completed_with_findings": 260,
+      "completed_zero_findings": 676,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "poutine": {
+      "scanner_id": 18,
+      "version": "1.1.6",
+      "image_digest": "sha256:2bb41205e4cf73e464666ce2c077fc1ec39d8c8db93aae219c02379c5bb4da47",
+      "attempted": 0,
+      "completed_with_findings": 0,
+      "completed_zero_findings": 0,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "scharf": {
+      "scanner_id": 21,
+      "version": "1.4.2",
+      "image_digest": "sha256:b6c2b98c37044df7db5e023e2302247a60a487565f77c20b6fe6821decb95c0a",
+      "attempted": 0,
+      "completed_with_findings": 0,
+      "completed_zero_findings": 0,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "scorecard": {
+      "scanner_id": 23,
+      "version": "5.7.0",
+      "image_digest": "sha256:a22cb5dfe76e8cabd82084b2bb6cdb594b333fa131119c632ba878abb495d457",
+      "attempted": 0,
+      "completed_with_findings": 0,
+      "completed_zero_findings": 0,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "semgrep": {
+      "scanner_id": 20,
+      "version": "1.188.0",
+      "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+      "attempted": 936,
+      "completed_with_findings": 434,
+      "completed_zero_findings": 502,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    },
+    "zizmor": {
+      "scanner_id": 17,
+      "version": "1.33.1",
+      "image_digest": "sha256:80e8c4ec238c86cbeaa54e0816b9120ed0b61f52f1c8a75f9234c76e6bb343d3",
+      "attempted": 936,
+      "completed_with_findings": 817,
+      "completed_zero_findings": 119,
+      "unsupported": 0,
+      "skipped": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "incomplete": 0
+    }
+  }
+}

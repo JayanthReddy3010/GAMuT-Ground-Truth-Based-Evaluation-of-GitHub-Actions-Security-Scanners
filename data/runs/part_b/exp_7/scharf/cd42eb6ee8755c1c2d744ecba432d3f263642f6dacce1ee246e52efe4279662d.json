@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_101.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_101.yml",
+        "line": 17,
+        "column": 15,
+        "repository": "cdklabs/close-stale-prs",
+        "ref": "main",
+        "original": "cdklabs/close-stale-prs@main",
+        "source_text": "cdklabs/close-stale-prs@main",
+        "start_offset": 401,
+        "end_offset": 429,
+        "scalar_end_offset": 429,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `cdklabs/close-stale-prs@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list cdklabs/close-stale-prs' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference cdklabs/close-stale-prs@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin cdklabs/close-stale-prs@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

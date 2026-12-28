@@ -1,0 +1,2602 @@
+{
+  "total_batches": 10,
+  "batch_size": 25,
+  "total_candidates": 243,
+  "total_imported": 242,
+  "total_skipped_already_imported": 0,
+  "total_skipped_duplicate": 0,
+  "total_rejected": 0,
+  "total_failed": 1,
+  "batches": [
+    {
+      "batch_id": "step3_batch_01",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:32.378619+00:00",
+      "completed_at": "2026-12-15T12:17:32.861860+00:00",
+      "total_candidates": 25,
+      "imported_count": 24,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 1,
+      "resumption_status": "partial_with_failures",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0056",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/AddIssueComment.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 486,
+          "variant_id": 1650,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0057",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/AddIssueCommentWithLabel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 487,
+          "variant_id": 1651,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0058",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/AddPRComment.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 488,
+          "variant_id": 1652,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0059",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/AzdevLinter.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 489,
+          "variant_id": 1653,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0060",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/AzdevStyle.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 490,
+          "variant_id": 1654,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0061",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/BlockPRMerge.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 491,
+          "variant_id": 1655,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0062",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/CCOA.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 492,
+          "variant_id": 1656,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0063",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/GitHookNotice.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 493,
+          "variant_id": 1657,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0064",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/RunIssueSentinel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 494,
+          "variant_id": 1658,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0065",
+          "repo": "Azure/azure-cli",
+          "workflow_path": ".github/workflows/TriggerReferenceDocsCI.yml",
+          "status": "failed",
+          "reason": "original_yaml_hash_mismatch",
+          "workflow_id": null,
+          "variant_id": null,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0141",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 495,
+          "variant_id": 1659,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0142",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/codeql.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 496,
+          "variant_id": 1660,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0143",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/github-pages.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 497,
+          "variant_id": 1661,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0144",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/lockfiles-command.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 498,
+          "variant_id": 1662,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0145",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/pr-compliance.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 499,
+          "variant_id": 1663,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0146",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/run-benchmarks.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 500,
+          "variant_id": 1664,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0147",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/run-compile-samples.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 501,
+          "variant_id": 1665,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0148",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/run-formatter.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 502,
+          "variant_id": 1666,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0149",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/slash-command-dispatch.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 503,
+          "variant_id": 1667,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0150",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/test-azure-cli-integration.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 504,
+          "variant_id": 1668,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0151",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/update-baselines.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 505,
+          "variant_id": 1669,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0152",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/update-dependencies.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 506,
+          "variant_id": 1670,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0153",
+          "repo": "Azure/bicep",
+          "workflow_path": ".github/workflows/update-notices.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 507,
+          "variant_id": 1671,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0154",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/alembic-upgrade-validation.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 508,
+          "variant_id": 1672,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0157",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/dependency-review.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 509,
+          "variant_id": 1673,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_02",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:32.864298+00:00",
+      "completed_at": "2026-12-15T12:17:33.515702+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0158",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/docker-multiplatform.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 510,
+          "variant_id": 1674,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0160",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/docker-scan.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 511,
+          "variant_id": 1675,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0162",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/license-check.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 512,
+          "variant_id": 1676,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0163",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/lint-web.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 513,
+          "variant_id": 1677,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0164",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/lint.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 514,
+          "variant_id": 1678,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0165",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/linting-full.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 515,
+          "variant_id": 1679,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0167",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/pytest.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 516,
+          "variant_id": 1680,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0168",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/python-package.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 517,
+          "variant_id": 1681,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0171",
+          "repo": "IBM/mcp-context-forge",
+          "workflow_path": ".github/workflows/vitest.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 518,
+          "variant_id": 1682,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0174",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/apidiff.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 519,
+          "variant_id": 1683,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0175",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/cache-cleanup.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 520,
+          "variant_id": 1684,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0176",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/ci.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 521,
+          "variant_id": 1685,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0177",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/codeql-analysis.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 522,
+          "variant_id": 1686,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0178",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/dependency-review.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 523,
+          "variant_id": 1687,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0179",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/fuzz.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 524,
+          "variant_id": 1688,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0180",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/fvt-main.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 525,
+          "variant_id": 1689,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0181",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/fvt-pr.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 526,
+          "variant_id": 1690,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0182",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/fvt.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 527,
+          "variant_id": 1691,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0183",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/i386.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 528,
+          "variant_id": 1692,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0184",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/renovate-config.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 529,
+          "variant_id": 1693,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0185",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/scorecard.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 530,
+          "variant_id": 1694,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0186",
+          "repo": "IBM/sarama",
+          "workflow_path": ".github/workflows/stale.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 531,
+          "variant_id": 1695,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0288",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/bandit.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 532,
+          "variant_id": 1696,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0289",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/build-docs.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 533,
+          "variant_id": 1697,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0290",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/build-wheel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 534,
+          "variant_id": 1698,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_03",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:33.521214+00:00",
+      "completed_at": "2026-12-15T12:17:34.266960+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0291",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/ci.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 535,
+          "variant_id": 1699,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0292",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/cleanup-pr-previews.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 536,
+          "variant_id": 1700,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0294",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/coverage.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 537,
+          "variant_id": 1701,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0296",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/release-upload.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 538,
+          "variant_id": 1702,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0297",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/release.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 539,
+          "variant_id": 1703,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0298",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/test-wheel-linux.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 540,
+          "variant_id": 1704,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0299",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/test-wheel-windows.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 541,
+          "variant_id": 1705,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0300",
+          "repo": "NVIDIA/cuda-python",
+          "workflow_path": ".github/workflows/triagelabel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 542,
+          "variant_id": 1706,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0320",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/basic-checks.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 543,
+          "variant_id": 1707,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0321",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/cherrypick.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 544,
+          "variant_id": 1708,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0322",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/ci.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 545,
+          "variant_id": 1709,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0323",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/code_scanning.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 546,
+          "variant_id": 1710,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0324",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/deploy-to-pages.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 547,
+          "variant_id": 1711,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0325",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/e2e.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 548,
+          "variant_id": 1712,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0326",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/golang.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 549,
+          "variant_id": 1713,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0327",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/helm.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 550,
+          "variant_id": 1714,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0328",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/image.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 551,
+          "variant_id": 1715,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0329",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/publish-helm.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 552,
+          "variant_id": 1716,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0330",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/release.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 553,
+          "variant_id": 1717,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0331",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/stale.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 554,
+          "variant_id": 1718,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0332",
+          "repo": "NVIDIA/k8s-device-plugin",
+          "workflow_path": ".github/workflows/variables.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 555,
+          "variant_id": 1719,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0488",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/auto-release-collection.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 556,
+          "variant_id": 1720,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0499",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/pkg-pr-new.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 557,
+          "variant_id": 1721,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0500",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/pr-spelling.template.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 558,
+          "variant_id": 1722,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0501",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/preview-publish.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 559,
+          "variant_id": 1723,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_04",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:34.269432+00:00",
+      "completed_at": "2026-12-15T12:17:34.635634+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0503",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/publish-site-components.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 560,
+          "variant_id": 1724,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0504",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/publish-theme-generator.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 561,
+          "variant_id": 1725,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0506",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/pull-request.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 562,
+          "variant_id": 1726,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0507",
+          "repo": "Tencent/tdesign",
+          "workflow_path": ".github/workflows/service-update-schedule.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 563,
+          "variant_id": 1727,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0509",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/auto-changelog-callback.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 564,
+          "variant_id": 1728,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0510",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/auto-changelog.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 565,
+          "variant_id": 1729,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0511",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/auto-publish.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 566,
+          "variant_id": 1730,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0512",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/auto-release.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 567,
+          "variant_id": 1731,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0519",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/pkg-pr-new.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 568,
+          "variant_id": 1732,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0520",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/pr-comment-ci.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 569,
+          "variant_id": 1733,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0522",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/preview-build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 570,
+          "variant_id": 1734,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0523",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/preview-publish.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 571,
+          "variant_id": 1735,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0524",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/project-issue-trigger.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 572,
+          "variant_id": 1736,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0525",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/project-label-trigger.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 573,
+          "variant_id": 1737,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0526",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/project-pr-trigger.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 574,
+          "variant_id": 1738,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0527",
+          "repo": "Tencent/tdesign-vue-next",
+          "workflow_path": ".github/workflows/pull-request.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 575,
+          "variant_id": 1739,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0535",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/common.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 576,
+          "variant_id": 1740,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0536",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/docs-release.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 577,
+          "variant_id": 1741,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0537",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/merge-build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 578,
+          "variant_id": 1742,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0538",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/pr-build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 579,
+          "variant_id": 1743,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0539",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/pr-label-analysis.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 580,
+          "variant_id": 1744,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0540",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/pr-label-apply.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 581,
+          "variant_id": 1745,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0542",
+          "repo": "apple/container",
+          "workflow_path": ".github/workflows/release.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 582,
+          "variant_id": 1746,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0565",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/android_swift_sdk.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 583,
+          "variant_id": 1747,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0566",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/benchmarks.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 584,
+          "variant_id": 1748,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_05",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:34.638404+00:00",
+      "completed_at": "2026-12-15T12:17:35.172447+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0567",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/cmake_tests.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 585,
+          "variant_id": 1749,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0568",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/cxx_interop.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 586,
+          "variant_id": 1750,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0569",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/macos_benchmarks.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 587,
+          "variant_id": 1751,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0570",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/macos_tests.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 588,
+          "variant_id": 1752,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0571",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/main.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 589,
+          "variant_id": 1753,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0572",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/pull_request.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 590,
+          "variant_id": 1754,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0573",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/pull_request_label.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 591,
+          "variant_id": 1755,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0574",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/release_builds.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 592,
+          "variant_id": 1756,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0575",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/static_sdk.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 593,
+          "variant_id": 1757,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0576",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/swift_6_language_mode.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 594,
+          "variant_id": 1758,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0577",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/swift_load_test_matrix.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 595,
+          "variant_id": 1759,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0578",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/swift_matrix.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 596,
+          "variant_id": 1760,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0579",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/swift_test_matrix.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 597,
+          "variant_id": 1761,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0580",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/unit_tests.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 598,
+          "variant_id": 1762,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0581",
+          "repo": "apple/swift-nio",
+          "workflow_path": ".github/workflows/wasm_swift_sdk.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 599,
+          "variant_id": 1763,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0706",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/api-surface-area-review-verification.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 600,
+          "variant_id": 1764,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0707",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/changelog-verification.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 601,
+          "variant_id": 1765,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0708",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/closed-issue-message.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 602,
+          "variant_id": 1766,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0711",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/codeql.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 603,
+          "variant_id": 1767,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0712",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/handle-stale-discussions.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 604,
+          "variant_id": 1768,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0713",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/issue-regression-labeler.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 605,
+          "variant_id": 1769,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0714",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/lock-conversation-closed-pr.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 606,
+          "variant_id": 1770,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0715",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/merge-queue-metric.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 607,
+          "variant_id": 1771,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0716",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/mixed-version-compatibility-review.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 608,
+          "variant_id": 1772,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0717",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/new-module-verification.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 609,
+          "variant_id": 1773,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_06",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:35.174286+00:00",
+      "completed_at": "2026-12-15T12:17:35.566356+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0719",
+          "repo": "aws/aws-sdk-java-v2",
+          "workflow_path": ".github/workflows/stale-issue.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 610,
+          "variant_id": 1774,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0819",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_aws_kms_tls_auth.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 611,
+          "variant_id": 1775,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0820",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_compliance.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 612,
+          "variant_id": 1776,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0821",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_freebsd.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 613,
+          "variant_id": 1777,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0822",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_linting.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 614,
+          "variant_id": 1778,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0823",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_openbsd.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 615,
+          "variant_id": 1779,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0824",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_pr_title.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 616,
+          "variant_id": 1780,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0825",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/ci_rust.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 617,
+          "variant_id": 1781,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0826",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/codebuild.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 618,
+          "variant_id": 1782,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0828",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/dashboard.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 619,
+          "variant_id": 1783,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0829",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/dependencies.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 620,
+          "variant_id": 1784,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0830",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/docs.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 621,
+          "variant_id": 1785,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0831",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/gha_osx_tests.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 622,
+          "variant_id": 1786,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0832",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/policy_snapshot.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 623,
+          "variant_id": 1787,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0833",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/private_sync.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 624,
+          "variant_id": 1788,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0834",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/proof_ci.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 625,
+          "variant_id": 1789,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0835",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/regression_ci.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 626,
+          "variant_id": 1790,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0836",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/seccomp.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 627,
+          "variant_id": 1791,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0837",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/stale.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 628,
+          "variant_id": 1792,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0838",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/team_label.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 629,
+          "variant_id": 1793,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0839",
+          "repo": "aws/s2n-tls",
+          "workflow_path": ".github/workflows/usage_guide.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 630,
+          "variant_id": 1794,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0926",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/bandit.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 631,
+          "variant_id": 1795,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0927",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/cfn_nag.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 632,
+          "variant_id": 1796,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0928",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/check-gh-pages-builds.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 633,
+          "variant_id": 1797,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0929",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/check-license-header.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 634,
+          "variant_id": 1798,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_07",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:35.568394+00:00",
+      "completed_at": "2026-12-15T12:17:36.046085+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-0930",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/checkov.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 635,
+          "variant_id": 1799,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0931",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/codeql.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 636,
+          "variant_id": 1800,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0932",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/dependency-review-action.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 637,
+          "variant_id": 1801,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0933",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/gh-pages.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 638,
+          "variant_id": 1802,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0934",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/merge-prevention.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 639,
+          "variant_id": 1803,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0935",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/powershell.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 640,
+          "variant_id": 1804,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0936",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/pre-commit.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 641,
+          "variant_id": 1805,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0937",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/pull-request-lint.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 642,
+          "variant_id": 1806,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0938",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/python.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 643,
+          "variant_id": 1807,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0942",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/scanners.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 644,
+          "variant_id": 1808,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0943",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/scorecard-analysis.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 645,
+          "variant_id": 1809,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0944",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/semgrep.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 646,
+          "variant_id": 1810,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0945",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/stale.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 647,
+          "variant_id": 1811,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0946",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/trivy.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 648,
+          "variant_id": 1812,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0947",
+          "repo": "awslabs/mcp",
+          "workflow_path": ".github/workflows/typescript.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 649,
+          "variant_id": 1813,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-0961",
+          "repo": "cisco/ChezScheme",
+          "workflow_path": ".github/workflows/ci.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 650,
+          "variant_id": 1814,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1277",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/autoclose.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 651,
+          "variant_id": 1815,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1278",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/build-pull-request.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 652,
+          "variant_id": 1816,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1279",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/build-release.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 653,
+          "variant_id": 1817,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1280",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 654,
+          "variant_id": 1818,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1281",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/index-io-backward-compatibility.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 655,
+          "variant_id": 1819,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1282",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/nightly.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 656,
+          "variant_id": 1820,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1283",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/publish-docs.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 657,
+          "variant_id": 1821,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1284",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/retry_build.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 658,
+          "variant_id": 1822,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1285",
+          "repo": "facebookresearch/faiss",
+          "workflow_path": ".github/workflows/update-doxygen.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 659,
+          "variant_id": 1823,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_08",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:36.048779+00:00",
+      "completed_at": "2026-12-15T12:17:36.374968+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-1353",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/analyze-releases-for-adk-docs-updates.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 660,
+          "variant_id": 1824,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1355",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/copybara-pr-handler.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 661,
+          "variant_id": 1825,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1356",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/discussion_answering.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 662,
+          "variant_id": 1826,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1363",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/release-cherry-pick.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 663,
+          "variant_id": 1827,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1364",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/release-cut.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 664,
+          "variant_id": 1828,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1365",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/release-finalize.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 665,
+          "variant_id": 1829,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1367",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/release-publish.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 666,
+          "variant_id": 1830,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1370",
+          "repo": "google/adk-python",
+          "workflow_path": ".github/workflows/upload-adk-docs-to-vertex-ai-search.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 667,
+          "variant_id": 1831,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1432",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/aarch64_linux_bazel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 668,
+          "variant_id": 1832,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1433",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/aarch64_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 669,
+          "variant_id": 1833,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1434",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/aarch64_linux_zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 670,
+          "variant_id": 1834,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1435",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_linux_bazel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 671,
+          "variant_id": 1835,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1436",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 672,
+          "variant_id": 1836,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1437",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_linux_zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 673,
+          "variant_id": 1837,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1438",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_macos_bazel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 674,
+          "variant_id": 1838,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1439",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_macos_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 675,
+          "variant_id": 1839,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1440",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_macos_zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 676,
+          "variant_id": 1840,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1441",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_windows_bazel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 677,
+          "variant_id": 1841,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1442",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_windows_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 678,
+          "variant_id": 1842,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1443",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/amd64_windows_zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 679,
+          "variant_id": 1843,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1444",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/arm64_macos_bazel.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 680,
+          "variant_id": 1844,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1445",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/arm64_macos_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 681,
+          "variant_id": 1845,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1446",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/arm64_macos_zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 682,
+          "variant_id": 1846,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1447",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/arm_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 683,
+          "variant_id": 1847,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1448",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/clang_format.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 684,
+          "variant_id": 1848,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_09",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:36.377706+00:00",
+      "completed_at": "2026-12-15T12:17:36.796840+00:00",
+      "total_candidates": 25,
+      "imported_count": 25,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-1449",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/mips_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 685,
+          "variant_id": 1849,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1450",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/power_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 686,
+          "variant_id": 1850,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1451",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/riscv_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 687,
+          "variant_id": 1851,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1452",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/s390x_linux_cmake.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 688,
+          "variant_id": 1852,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-1453",
+          "repo": "google/cpu_features",
+          "workflow_path": ".github/workflows/zig.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 689,
+          "variant_id": 1853,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2489",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tools_use_cases_dynamic_list_input_tool_showcase.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 690,
+          "variant_id": 1854,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2490",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tracing_autogengroupchat_traceautogengroupchat.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 691,
+          "variant_id": 1855,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2491",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tracing_customotlpcollector_otlptracecollector.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 692,
+          "variant_id": 1856,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2492",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tracing_langchain_tracelangchain.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 693,
+          "variant_id": 1857,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2493",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tracing_llm_tracellm.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 694,
+          "variant_id": 1858,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2494",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_e2e_development_chat_with_pdf.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 695,
+          "variant_id": 1859,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2495",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_azure_app_service.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 696,
+          "variant_id": 1860,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2496",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_create_service_with_flow.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 697,
+          "variant_id": 1861,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2497",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_distribute_flow_as_executable_app.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 698,
+          "variant_id": 1862,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2498",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_docker.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 699,
+          "variant_id": 1863,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2499",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_kubernetes.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 700,
+          "variant_id": 1864,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2500",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_flow_fine_tuning_evaluation_promptflow_quality_improvement.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 701,
+          "variant_id": 1865,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2501",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/samples_tutorials_tracing.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 702,
+          "variant_id": 1866,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2502",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/sdk-cli-azure-test-production.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 703,
+          "variant_id": 1867,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2503",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/sdk-cli-azure-test-pull-request.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 704,
+          "variant_id": 1868,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2504",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/sdk-cli-perf-monitor-test.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 705,
+          "variant_id": 1869,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2505",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/spell_check.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 706,
+          "variant_id": 1870,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2506",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/stale.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 707,
+          "variant_id": 1871,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2507",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/tools_continuous_delivery.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 708,
+          "variant_id": 1872,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2508",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/tools_release_tag.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 709,
+          "variant_id": 1873,
+          "canonical_workflow_id": null
+        }
+      ]
+    },
+    {
+      "batch_id": "step3_batch_10",
+      "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+      "dataset_id": "part_b_step3_expansion",
+      "started_at": "2026-12-15T12:17:36.798874+00:00",
+      "completed_at": "2026-12-15T12:17:37.134799+00:00",
+      "total_candidates": 18,
+      "imported_count": 18,
+      "skipped_already_imported_count": 0,
+      "skipped_duplicate_count": 0,
+      "rejected_count": 0,
+      "failed_count": 0,
+      "resumption_status": "complete",
+      "outcomes": [
+        {
+          "candidate_id": "cand-2510",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/update-ci-runtime.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 710,
+          "variant_id": 1874,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2511",
+          "repo": "microsoft/promptflow",
+          "workflow_path": ".github/workflows/wheel_distributing.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 711,
+          "variant_id": 1875,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2571",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/codeql.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 712,
+          "variant_id": 1876,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2572",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/commit-message.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 713,
+          "variant_id": 1877,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2574",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/docs.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 714,
+          "variant_id": 1878,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2575",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/e2e-test-event-writer.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 715,
+          "variant_id": 1879,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2576",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/e2e.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 716,
+          "variant_id": 1880,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2577",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/golangci-lint.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 717,
+          "variant_id": 1881,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2578",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/goreleaser.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 718,
+          "variant_id": 1882,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2580",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/kapinger.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 719,
+          "variant_id": 1883,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2581",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/markdownlint.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 720,
+          "variant_id": 1884,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2585",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/release-charts.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 721,
+          "variant_id": 1885,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2586",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/release-images.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 722,
+          "variant_id": 1886,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2587",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/release-validation.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 723,
+          "variant_id": 1887,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2589",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/stale.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 724,
+          "variant_id": 1888,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2590",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/test-multicloud.yml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 725,
+          "variant_id": 1889,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2591",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/test.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 726,
+          "variant_id": 1890,
+          "canonical_workflow_id": null
+        },
+        {
+          "candidate_id": "cand-2592",
+          "repo": "microsoft/retina",
+          "workflow_path": ".github/workflows/trivy.yaml",
+          "status": "imported",
+          "reason": null,
+          "workflow_id": 727,
+          "variant_id": 1891,
+          "canonical_workflow_id": null
+        }
+      ]
+    }
+  ]
+}

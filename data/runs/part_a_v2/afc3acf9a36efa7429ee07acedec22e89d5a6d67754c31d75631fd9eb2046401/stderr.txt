@@ -1,0 +1,332 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                2,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                4,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                5,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                6,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                7,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                8,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                9,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                10,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                11,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ WARN audit:audit{ident="github-env" input=Workflow(file:///work/.github/workflows/minimal-tests.yml)}: zizmor::audit::github_env: github-env: couldn't determine shell type for /work/.github/workflows/minimal-tests.yml step SymbolicLocation {
+    key: Local(
+        LocalKey {
+            group: GroupID(
+                "/work/.github/workflows/minimal-tests.yml",
+            ),
+            prefix: None,
+            verbatim_path: "/work/.github/workflows/minimal-tests.yml",
+            native_path: "/work/.github/workflows/minimal-tests.yml",
+            root_relative_path: None,
+        },
+    ),
+    annotation: "this step",
+    link: None,
+    route: Route {
+        route: [
+            Key(
+                "jobs",
+            ),
+            Key(
+                "Check",
+            ),
+            Key(
+                "steps",
+            ),
+            Index(
+                12,
+            ),
+        ],
+    },
+    feature_kind: Normal,
+    kind: Related,
+}; assuming bash
+ INFO audit: zizmor: 🌈 completed /work/.github/workflows/minimal-tests.yml

@@ -1,0 +1,53 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "gamut-scan-f2b035f5c11c",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-e",
+    "SEMGREP_SEND_METRICS=off",
+    "-v",
+    "/tmp/gamut_run_hycrtv5h:/work:ro",
+    "-v",
+    "/home/gjaya/gamut/data/semgrep_rules/github-actions:/rules:ro",
+    "gamut-semgrep:phase1",
+    "--config",
+    "/rules",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "/work/.github/workflows/acceptance.yml"
+  ],
+  "config_hash": "c107d4ceadde25e8d281b5ccf99fe440c432469644f5118745cbd43626e4eeee",
+  "cpus": "1.0",
+  "env": {
+    "SEMGREP_SEND_METRICS": "off"
+  },
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:3d783f8aedc5d9315ab087c8bc51089c8ef339742503b67ef72f967fe33a668b",
+  "input_hash": "177e6baa93444d1dcbf7f81da5d229c680eda566fe2f4aa1e7da153dc5e176e2",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_hycrtv5h:/work:ro",
+    "/home/gjaya/gamut/data/semgrep_rules/github-actions:/rules:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "cf3347510b4d874176e4a6281a9c069fd230d13952463756fd179c5c2975d2df",
+  "runtime_ms": 4596,
+  "scanner_name": "semgrep",
+  "scanner_version": "1.188.0",
+  "started_at": "2026-12-25T17:52:38.551967+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 180
+}

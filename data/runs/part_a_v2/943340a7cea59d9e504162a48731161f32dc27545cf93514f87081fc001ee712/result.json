@@ -1,0 +1,128 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/docs.yml",
+      "reference": {
+        "file": "/work/.github/workflows/docs.yml",
+        "line": 16,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 253,
+        "end_offset": 272,
+        "scalar_end_offset": 272,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/docs.yml",
+      "reference": {
+        "file": "/work/.github/workflows/docs.yml",
+        "line": 26,
+        "column": 13,
+        "repository": "camshaft/install",
+        "ref": "v1",
+        "original": "camshaft/install@v1",
+        "source_text": "camshaft/install@v1",
+        "start_offset": 485,
+        "end_offset": 504,
+        "scalar_end_offset": 504,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `camshaft/install@v1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v1' is not found on GitHub. Try 'scharf list camshaft/install' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference camshaft/install@v1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin camshaft/install@v1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/docs.yml",
+      "reference": {
+        "file": "/work/.github/workflows/docs.yml",
+        "line": 41,
+        "column": 13,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 1002,
+        "end_offset": 1021,
+        "scalar_end_offset": 1021,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/docs.yml",
+      "reference": {
+        "file": "/work/.github/workflows/docs.yml",
+        "line": 46,
+        "column": 13,
+        "repository": "peaceiris/actions-gh-pages",
+        "ref": "v4",
+        "original": "peaceiris/actions-gh-pages@v4",
+        "source_text": "peaceiris/actions-gh-pages@v4",
+        "start_offset": 1156,
+        "end_offset": 1185,
+        "scalar_end_offset": 1185,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `peaceiris/actions-gh-pages@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list peaceiris/actions-gh-pages' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference peaceiris/actions-gh-pages@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin peaceiris/actions-gh-pages@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 4
+}

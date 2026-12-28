@@ -1,0 +1,15 @@
+name: Synthetic PR Comment Bot
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - name: Format PR summary
+      run: "echo \"Prepared PR summary\"\necho \"VAL=$PR_TITLE\" >> \"$GITHUB_ENV\""
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}

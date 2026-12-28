@@ -1,0 +1,1601 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 6
+            },
+            "end_point": {
+              "row": 13,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 205,
+              "end": 275
+            }
+          },
+          "feature": "uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/ci.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 752,
+              "end": 822
+            }
+          },
+          "feature": "uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/ci.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "system_test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 1002,
+              "end": 1072
+            }
+          },
+          "feature": "uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/ci.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 1245,
+              "end": 1315
+            }
+          },
+          "feature": "uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/ci.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "license_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 6
+            },
+            "end_point": {
+              "row": 57,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 1490,
+              "end": 1560
+            }
+          },
+          "feature": "uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/ci.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 63,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 1683
+            }
+          },
+          "feature": "on:\n  push:\n    branches: [$default-branch]\n  pull_request:\nname: ci\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        node: [18, 20, 22]\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: ${{ matrix.node }}\n    - run: \"npm i --production --engine-strict --ignore-scripts\\necho \\\"PR: $PR_TITLE\\\"\"\n      env:\n        PR_TITLE: ${{ github.event.pull_request.title }}\n    - run: node --version\n    - run: npm ci\n    - run: npm test\n    - name: coverage\n      uses: codecov/codecov-action@v5\n      with:\n        name: actions ${{ matrix.node }}\n  windows:\n    runs-on: windows-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test\n  system_test:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run lint\n  license_check:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run license-check\n",
+          "comments": [
+            "# v6",
+            "# v6",
+            "# v6",
+            "# v6",
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 26,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 77,
+              "end": 695
+            }
+          },
+          "feature": "  test:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        node: [18, 20, 22]\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: ${{ matrix.node }}\n    - run: \"npm i --production --engine-strict --ignore-scripts\\necho \\\"PR: $PR_TITLE\\\"\"\n      env:\n        PR_TITLE: ${{ github.event.pull_request.title }}\n    - run: node --version\n    - run: npm ci\n    - run: npm test\n    - name: coverage\n      uses: codecov/codecov-action@v5\n      with:\n        name: actions ${{ matrix.node }}",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 26,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 77,
+              "end": 695
+            }
+          },
+          "feature": "  test:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        node: [18, 20, 22]\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: ${{ matrix.node }}\n    - run: \"npm i --production --engine-strict --ignore-scripts\\necho \\\"PR: $PR_TITLE\\\"\"\n      env:\n        PR_TITLE: ${{ github.event.pull_request.title }}\n    - run: node --version\n    - run: npm ci\n    - run: npm test\n    - name: coverage\n      uses: codecov/codecov-action@v5\n      with:\n        name: actions ${{ matrix.node }}",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "windows"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 698,
+              "end": 942
+            }
+          },
+          "feature": "  windows:\n    runs-on: windows-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "windows"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 698,
+              "end": 942
+            }
+          },
+          "feature": "  windows:\n    runs-on: windows-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "system_test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 44,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 945,
+              "end": 1192
+            }
+          },
+          "feature": "  system_test:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "system_test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 44,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 945,
+              "end": 1192
+            }
+          },
+          "feature": "  system_test:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run system-test",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 23
+            },
+            "offset_span": {
+              "start": 1195,
+              "end": 1428
+            }
+          },
+          "feature": "  lint:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run lint",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 23
+            },
+            "offset_span": {
+              "start": 1195,
+              "end": 1428
+            }
+          },
+          "feature": "  lint:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run lint",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "license_check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 2
+            },
+            "end_point": {
+              "row": 63,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1431,
+              "end": 1683
+            }
+          },
+          "feature": "  license_check:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run license-check\n",
+          "comments": [
+            "# v6"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "license_check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 2
+            },
+            "end_point": {
+              "row": 63,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1431,
+              "end": 1683
+            }
+          },
+          "feature": "  license_check:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6\n    - uses: actions/setup-node@v6\n      with:\n        node-version: 18\n    - run: npm ci\n    - run: npm run license-check\n",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 282,
+              "end": 362
+            }
+          },
+          "feature": "uses: actions/setup-node@v6\n      with:\n        node-version: ${{ matrix.node }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 12
+            },
+            "end_point": {
+              "row": 14,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 288,
+              "end": 309
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 6
+            },
+            "end_point": {
+              "row": 26,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 590,
+              "end": 695
+            }
+          },
+          "feature": "name: coverage\n      uses: codecov/codecov-action@v5\n      with:\n        name: actions ${{ matrix.node }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "codecov/codecov-action@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 12
+            },
+            "end_point": {
+              "row": 24,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 617,
+              "end": 642
+            }
+          },
+          "feature": "codecov/codecov-action@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 829,
+              "end": 893
+            }
+          },
+          "feature": "uses: actions/setup-node@v6\n      with:\n        node-version: 18",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 12
+            },
+            "end_point": {
+              "row": 31,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 835,
+              "end": 856
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "system_test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1079,
+              "end": 1143
+            }
+          },
+          "feature": "uses: actions/setup-node@v6\n      with:\n        node-version: 18",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "system_test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 12
+            },
+            "end_point": {
+              "row": 40,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1085,
+              "end": 1106
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 49,
+              "column": 6
+            },
+            "end_point": {
+              "row": 51,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1322,
+              "end": 1386
+            }
+          },
+          "feature": "uses: actions/setup-node@v6\n      with:\n        node-version: 18",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 49,
+              "column": 12
+            },
+            "end_point": {
+              "row": 49,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1328,
+              "end": 1349
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "license_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 58,
+              "column": 6
+            },
+            "end_point": {
+              "row": 60,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1567,
+              "end": 1631
+            }
+          },
+          "feature": "uses: actions/setup-node@v6\n      with:\n        node-version: 18",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/ci.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "license_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 58,
+              "column": 12
+            },
+            "end_point": {
+              "row": 58,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1573,
+              "end": 1594
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

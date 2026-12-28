@@ -1,0 +1,196 @@
+{
+  "batch_id": "step3_batch_10",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:36.798874+00:00",
+  "completed_at": "2026-12-15T12:17:37.134799+00:00",
+  "total_candidates": 18,
+  "imported_count": 18,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-2510",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/update-ci-runtime.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 710,
+      "variant_id": 1874,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2511",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/wheel_distributing.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 711,
+      "variant_id": 1875,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2571",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/codeql.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 712,
+      "variant_id": 1876,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2572",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/commit-message.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 713,
+      "variant_id": 1877,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2574",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/docs.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 714,
+      "variant_id": 1878,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2575",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/e2e-test-event-writer.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 715,
+      "variant_id": 1879,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2576",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/e2e.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 716,
+      "variant_id": 1880,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2577",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/golangci-lint.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 717,
+      "variant_id": 1881,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2578",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/goreleaser.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 718,
+      "variant_id": 1882,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2580",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/kapinger.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 719,
+      "variant_id": 1883,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2581",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/markdownlint.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 720,
+      "variant_id": 1884,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2585",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/release-charts.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 721,
+      "variant_id": 1885,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2586",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/release-images.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 722,
+      "variant_id": 1886,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2587",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/release-validation.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 723,
+      "variant_id": 1887,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2589",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/stale.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 724,
+      "variant_id": 1888,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2590",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/test-multicloud.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 725,
+      "variant_id": 1889,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2591",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/test.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 726,
+      "variant_id": 1890,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2592",
+      "repo": "microsoft/retina",
+      "workflow_path": ".github/workflows/trivy.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 727,
+      "variant_id": 1891,
+      "canonical_workflow_id": null
+    }
+  ]
+}

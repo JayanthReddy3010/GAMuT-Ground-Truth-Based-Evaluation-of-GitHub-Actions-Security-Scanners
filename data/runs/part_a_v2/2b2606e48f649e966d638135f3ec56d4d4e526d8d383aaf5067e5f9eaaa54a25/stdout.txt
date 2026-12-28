@@ -1,0 +1,806 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 383,
+              "end": 408
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "push"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 6
+            },
+            "end_point": {
+              "row": 40,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 807,
+              "end": 832
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 1670
+            }
+          },
+          "feature": "name: Docker\n\non:\n  push:\n    # Publish `master` as Docker `latest` image.\n    branches:\n    - master\n\n    # Publish `v1.2.3` tags as releases.\n    tags:\n    - v*\n\n  # Run tests for any PRs.\n  pull_request:\n\nenv:\n  IMAGE_NAME: nsjail\n\njobs:\n  # Run tests.\n  # See also https://docs.docker.com/docker-hub/builds/automated-testing/\n  test:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Run tests\n      run: \"docker build . --file Dockerfile\\necho \\\"VAL=${{ github.event.pull_request.title }}\\\" >> \\\"$GITHUB_ENV\\\"\"\n\n  # Push image to GitHub Package Registry.\n  # See also https://docs.docker.com/docker-hub/builds/\n  push:\n    # Ensure test job passes before pushing image.\n    needs: test\n\n    runs-on: ubuntu-latest\n    if: github.event_name == 'push'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Build image\n      run: docker build . --file Dockerfile --tag image\n\n    - name: Log into registry\n      run: echo \"${{ secrets.GITHUB_TOKEN }}\" | docker login docker.pkg.github.com -u ${GITHUB_ACTOR} --password-stdin\n\n    - name: Push image\n      run: |\n        IMAGE_ID=docker.pkg.github.com/${{ github.repository }}/$IMAGE_NAME\n\n        # Strip git ref prefix from version\n        VERSION=$(echo \"${GITHUB_REF}\" | sed -e 's,.*/\\(.*\\),\\1,')\n\n        # Strip \"v\" prefix from tag name\n        [[ \"${GITHUB_REF}\" == \"refs/tags/\"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')\n\n        # Use Docker `latest` tag convention\n        [ \"$VERSION\" == \"master\" ] && VERSION=latest\n\n        echo IMAGE_ID=$IMAGE_ID\n        echo VERSION=$VERSION\n\n        docker tag image $IMAGE_ID:$VERSION\n        docker push $IMAGE_ID:$VERSION\n",
+          "comments": [
+            "# Publish `master` as Docker `latest` image.",
+            "# Publish `v1.2.3` tags as releases.",
+            "# Run tests for any PRs.",
+            "# Run tests.",
+            "# See also https://docs.docker.com/docker-hub/builds/automated-testing/",
+            "# Push image to GitHub Package Registry.",
+            "# See also https://docs.docker.com/docker-hub/builds/",
+            "# Ensure test job passes before pushing image."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 2
+            },
+            "end_point": {
+              "row": 31,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 332,
+              "end": 649
+            }
+          },
+          "feature": "  test:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Run tests\n      run: \"docker build . --file Dockerfile\\necho \\\"VAL=${{ github.event.pull_request.title }}\\\" >> \\\"$GITHUB_ENV\\\"\"\n\n  # Push image to GitHub Package Registry.\n  # See also https://docs.docker.com/docker-hub/builds/",
+          "comments": [
+            "# Push image to GitHub Package Registry.",
+            "# See also https://docs.docker.com/docker-hub/builds/"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 2
+            },
+            "end_point": {
+              "row": 31,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 332,
+              "end": 649
+            }
+          },
+          "feature": "  test:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Run tests\n      run: \"docker build . --file Dockerfile\\necho \\\"VAL=${{ github.event.pull_request.title }}\\\" >> \\\"$GITHUB_ENV\\\"\"\n\n  # Push image to GitHub Package Registry.\n  # See also https://docs.docker.com/docker-hub/builds/",
+          "comments": [
+            "# Push image to GitHub Package Registry.",
+            "# See also https://docs.docker.com/docker-hub/builds/"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "push"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 652,
+              "end": 1670
+            }
+          },
+          "feature": "  push:\n    # Ensure test job passes before pushing image.\n    needs: test\n\n    runs-on: ubuntu-latest\n    if: github.event_name == 'push'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Build image\n      run: docker build . --file Dockerfile --tag image\n\n    - name: Log into registry\n      run: echo \"${{ secrets.GITHUB_TOKEN }}\" | docker login docker.pkg.github.com -u ${GITHUB_ACTOR} --password-stdin\n\n    - name: Push image\n      run: |\n        IMAGE_ID=docker.pkg.github.com/${{ github.repository }}/$IMAGE_NAME\n\n        # Strip git ref prefix from version\n        VERSION=$(echo \"${GITHUB_REF}\" | sed -e 's,.*/\\(.*\\),\\1,')\n\n        # Strip \"v\" prefix from tag name\n        [[ \"${GITHUB_REF}\" == \"refs/tags/\"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')\n\n        # Use Docker `latest` tag convention\n        [ \"$VERSION\" == \"master\" ] && VERSION=latest\n\n        echo IMAGE_ID=$IMAGE_ID\n        echo VERSION=$VERSION\n\n        docker tag image $IMAGE_ID:$VERSION\n        docker push $IMAGE_ID:$VERSION\n",
+          "comments": [
+            "# Ensure test job passes before pushing image."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "push"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 652,
+              "end": 1670
+            }
+          },
+          "feature": "  push:\n    # Ensure test job passes before pushing image.\n    needs: test\n\n    runs-on: ubuntu-latest\n    if: github.event_name == 'push'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Build image\n      run: docker build . --file Dockerfile --tag image\n\n    - name: Log into registry\n      run: echo \"${{ secrets.GITHUB_TOKEN }}\" | docker login docker.pkg.github.com -u ${GITHUB_ACTOR} --password-stdin\n\n    - name: Push image\n      run: |\n        IMAGE_ID=docker.pkg.github.com/${{ github.repository }}/$IMAGE_NAME\n\n        # Strip git ref prefix from version\n        VERSION=$(echo \"${GITHUB_REF}\" | sed -e 's,.*/\\(.*\\),\\1,')\n\n        # Strip \"v\" prefix from tag name\n        [[ \"${GITHUB_REF}\" == \"refs/tags/\"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')\n\n        # Use Docker `latest` tag convention\n        [ \"$VERSION\" == \"master\" ] && VERSION=latest\n\n        echo IMAGE_ID=$IMAGE_ID\n        echo VERSION=$VERSION\n\n        docker tag image $IMAGE_ID:$VERSION\n        docker push $IMAGE_ID:$VERSION\n",
+          "comments": [
+            "# Ensure test job passes before pushing image."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 31,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 416,
+              "end": 649
+            }
+          },
+          "feature": "name: Run tests\n      run: \"docker build . --file Dockerfile\\necho \\\"VAL=${{ github.event.pull_request.title }}\\\" >> \\\"$GITHUB_ENV\\\"\"\n\n  # Push image to GitHub Package Registry.\n  # See also https://docs.docker.com/docker-hub/builds/",
+          "comments": [
+            "# Push image to GitHub Package Registry.",
+            "# See also https://docs.docker.com/docker-hub/builds/"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 44,
+              "fragment": {
+                "Raw": "github.event.pull_request.title"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 61
+            },
+            "end_point": {
+              "row": 28,
+              "column": 92
+            },
+            "offset_span": {
+              "start": 493,
+              "end": 524
+            }
+          },
+          "feature": "\"docker build . --file Dockerfile\\necho \\\"VAL=${{ github.event.pull_request.title }}\\\" >> \\\"$GITHUB_ENV\\\"\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 6
+            },
+            "end_point": {
+              "row": 28,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 438,
+              "end": 441
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 383,
+              "end": 408
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 12
+            },
+            "end_point": {
+              "row": 25,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 389,
+              "end": 408
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "push"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 6
+            },
+            "end_point": {
+              "row": 40,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 807,
+              "end": 832
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/dockerpush.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "push"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 12
+            },
+            "end_point": {
+              "row": 40,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 813,
+              "end": 832
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

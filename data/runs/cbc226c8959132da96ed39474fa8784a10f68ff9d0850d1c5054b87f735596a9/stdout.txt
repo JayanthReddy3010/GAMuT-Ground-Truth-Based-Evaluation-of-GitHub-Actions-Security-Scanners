@@ -1,0 +1,109 @@
+[
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/syn_reusable_caller_release.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "call-release"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "example-org/release-pipelines/.github/workflows/publish.yml@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 10
+            },
+            "end_point": {
+              "row": 12,
+              "column": 110
+            },
+            "offset_span": {
+              "start": 243,
+              "end": 343
+            }
+          },
+          "feature": "example-org/release-pipelines/.github/workflows/publish.yml@a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/syn_reusable_caller_release.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "call-release"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 4
+            },
+            "end_point": {
+              "row": 13,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 348,
+              "end": 364
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

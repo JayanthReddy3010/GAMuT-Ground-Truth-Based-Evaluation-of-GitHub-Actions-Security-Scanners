@@ -1,0 +1,2 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /work/.github/workflows/lambda-runtime-tests.yml

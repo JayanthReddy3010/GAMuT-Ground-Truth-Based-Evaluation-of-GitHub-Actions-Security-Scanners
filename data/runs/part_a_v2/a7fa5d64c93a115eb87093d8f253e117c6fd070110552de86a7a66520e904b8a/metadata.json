@@ -1,0 +1,43 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_rusl6mh2:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--persona=regular",
+    "--format",
+    "json",
+    "/work/.github/workflows/syn_scheduled_cron.yml"
+  ],
+  "config_hash": "ac32cd9ad078a87871d40f5194b7c2ca6a886229c1c34b19f6b2e48b2be814d1",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 13,
+  "files_analysed": 1,
+  "image_digest": "sha256:80e8c4ec238c86cbeaa54e0816b9120ed0b61f52f1c8a75f9234c76e6bb343d3",
+  "input_hash": "91b5d797b8ab7810adedb4e3898705fad7669c9db60e114fc324e004e5ce5434",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_rusl6mh2:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "a7fa5d64c93a115eb87093d8f253e117c6fd070110552de86a7a66520e904b8a",
+  "runtime_ms": 3959,
+  "scanner_name": "zizmor",
+  "scanner_version": "1.33.1",
+  "started_at": "2026-12-07T20:18:41.062226+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

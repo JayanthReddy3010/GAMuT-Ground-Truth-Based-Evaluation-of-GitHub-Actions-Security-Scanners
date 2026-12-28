@@ -1,0 +1,158 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_91.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_91.yml",
+        "line": 30,
+        "column": 15,
+        "repository": "actions/github-script",
+        "ref": "v6",
+        "original": "actions/github-script@v6",
+        "source_text": "actions/github-script@v6",
+        "start_offset": 596,
+        "end_offset": 620,
+        "scalar_end_offset": 620,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v6`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v6' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v6 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v6 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_91.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_91.yml",
+        "line": 69,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v3",
+        "original": "actions/checkout@v3",
+        "source_text": "actions/checkout@v3",
+        "start_offset": 2272,
+        "end_offset": 2291,
+        "scalar_end_offset": 2291,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v3`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v3' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v3 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v3 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_91.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_91.yml",
+        "line": 73,
+        "column": 15,
+        "repository": "docker/login-action",
+        "ref": "v2",
+        "original": "docker/login-action@v2",
+        "source_text": "docker/login-action@v2",
+        "start_offset": 2366,
+        "end_offset": 2388,
+        "scalar_end_offset": 2388,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `docker/login-action@v2`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v2' is not found on GitHub. Try 'scharf list docker/login-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference docker/login-action@v2 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin docker/login-action@v2 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_91.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_91.yml",
+        "line": 80,
+        "column": 15,
+        "repository": "ASzc/change-string-case-action",
+        "ref": "v2",
+        "original": "ASzc/change-string-case-action@v2",
+        "source_text": "ASzc/change-string-case-action@v2",
+        "start_offset": 2609,
+        "end_offset": 2642,
+        "scalar_end_offset": 2642,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `ASzc/change-string-case-action@v2`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v2' is not found on GitHub. Try 'scharf list ASzc/change-string-case-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference ASzc/change-string-case-action@v2 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin ASzc/change-string-case-action@v2 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_91.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_91.yml",
+        "line": 84,
+        "column": 15,
+        "repository": "docker/build-push-action",
+        "ref": "v4",
+        "original": "docker/build-push-action@v4",
+        "source_text": "docker/build-push-action@v4",
+        "start_offset": 2757,
+        "end_offset": 2784,
+        "scalar_end_offset": 2784,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `docker/build-push-action@v4`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v4' is not found on GitHub. Try 'scharf list docker/build-push-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference docker/build-push-action@v4 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin docker/build-push-action@v4 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 5
+}

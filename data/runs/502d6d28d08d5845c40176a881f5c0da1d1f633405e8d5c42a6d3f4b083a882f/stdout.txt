@@ -1,0 +1,238 @@
+[
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 6
+            },
+            "end_point": {
+              "row": 37,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1269,
+              "end": 1451
+            }
+          },
+          "feature": "name: Token\n      uses: navikt/github-app-token-generator@v1\n      id: get-token\n      with:\n        private-key: ${{ secrets.BOT_APP_KEY }}\n        app-id: ${{ secrets.BOT_APP_ID }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "navikt/github-app-token-generator@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 12
+            },
+            "end_point": {
+              "row": 33,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 1293,
+              "end": 1329
+            }
+          },
+          "feature": "navikt/github-app-token-generator@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 58,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1458,
+              "end": 2371
+            }
+          },
+          "feature": "uses: actions/stale@v6.0.1\n      with:\n        repo-token: ${{ steps.get-token.outputs.token }}\n          # pr related\n        days-before-pr-stale: 60\n        days-before-pr-close: 60\n        stale-pr-message: ${{ env.STALE_PR_MESSAGE }}\n        close-pr-message: ${{ env.CLOSE_PR_MESSAGE }}\n        stale-pr-label: 'stale: 60d'\n        close-pr-label: 'stale: closed'\n        exempt-pr-labels: 'stale: never'\n          # issue related\n        days-before-issue-stale: 60\n        days-before-issue-close: 30\n        stale-issue-message: ${{ env.STALE_ISSUE_MESSAGE }}\n        close-issue-message: ${{ env.CLOSE_ISSUE_MESSAGE }}\n        stale-issue-label: 'stale: 30d'\n        close-issue-label: 'stale: closed'\n        exempt-issue-labels: 'stale: never'\n          # max requests it will send per run to the GitHub API before it deliberately exits to avoid hitting API rate limits\n        operations-per-run: 500",
+          "comments": [
+            "# pr related",
+            "# issue related",
+            "# max requests it will send per run to the GitHub API before it deliberately exits to avoid hitting API rate limits"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/gh_mark_and_close_stalled.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v6.0.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 12
+            },
+            "end_point": {
+              "row": 38,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 1464,
+              "end": 1484
+            }
+          },
+          "feature": "actions/stale@v6.0.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

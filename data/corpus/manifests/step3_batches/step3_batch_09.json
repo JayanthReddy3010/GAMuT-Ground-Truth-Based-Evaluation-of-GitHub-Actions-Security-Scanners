@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_09",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:36.377706+00:00",
+  "completed_at": "2026-12-15T12:17:36.796840+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-1449",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/mips_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 685,
+      "variant_id": 1849,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1450",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/power_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 686,
+      "variant_id": 1850,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1451",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/riscv_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 687,
+      "variant_id": 1851,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1452",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/s390x_linux_cmake.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 688,
+      "variant_id": 1852,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-1453",
+      "repo": "google/cpu_features",
+      "workflow_path": ".github/workflows/zig.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 689,
+      "variant_id": 1853,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2489",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tools_use_cases_dynamic_list_input_tool_showcase.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 690,
+      "variant_id": 1854,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2490",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tracing_autogengroupchat_traceautogengroupchat.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 691,
+      "variant_id": 1855,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2491",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tracing_customotlpcollector_otlptracecollector.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 692,
+      "variant_id": 1856,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2492",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tracing_langchain_tracelangchain.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 693,
+      "variant_id": 1857,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2493",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tracing_llm_tracellm.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 694,
+      "variant_id": 1858,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2494",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_e2e_development_chat_with_pdf.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 695,
+      "variant_id": 1859,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2495",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_azure_app_service.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 696,
+      "variant_id": 1860,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2496",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_create_service_with_flow.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 697,
+      "variant_id": 1861,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2497",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_distribute_flow_as_executable_app.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 698,
+      "variant_id": 1862,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2498",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_docker.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 699,
+      "variant_id": 1863,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2499",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_deploy_kubernetes.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 700,
+      "variant_id": 1864,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2500",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_flow_fine_tuning_evaluation_promptflow_quality_improvement.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 701,
+      "variant_id": 1865,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2501",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/samples_tutorials_tracing.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 702,
+      "variant_id": 1866,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2502",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/sdk-cli-azure-test-production.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 703,
+      "variant_id": 1867,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2503",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/sdk-cli-azure-test-pull-request.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 704,
+      "variant_id": 1868,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2504",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/sdk-cli-perf-monitor-test.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 705,
+      "variant_id": 1869,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2505",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/spell_check.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 706,
+      "variant_id": 1870,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2506",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/stale.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 707,
+      "variant_id": 1871,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2507",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/tools_continuous_delivery.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 708,
+      "variant_id": 1872,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-2508",
+      "repo": "microsoft/promptflow",
+      "workflow_path": ".github/workflows/tools_release_tag.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 709,
+      "variant_id": 1873,
+      "canonical_workflow_id": null
+    }
+  ]
+}

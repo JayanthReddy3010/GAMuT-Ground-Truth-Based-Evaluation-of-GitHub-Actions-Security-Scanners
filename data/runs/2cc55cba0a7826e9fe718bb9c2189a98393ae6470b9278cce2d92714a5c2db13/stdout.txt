@@ -1,0 +1,489 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 6
+            },
+            "end_point": {
+              "row": 53,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 898,
+              "end": 990
+            }
+          },
+          "feature": "uses: actions/checkout@v3\n      with:\n        ref: ${{ github.event.pull_request.head.sha }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/gh_licence_checks.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 2
+            },
+            "end_point": {
+              "row": 61,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 825,
+              "end": 1248
+            }
+          },
+          "feature": "  pull_request_license_checks:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v3\n      with:\n        ref: ${{ github.event.pull_request.head.sha }}\n    - name: Check License or Date from github PR files\n      uses: zoomchan-cxj/actions-license@v0.1.0\n      with:\n        config-path: .github/workflows/config/license-check.json\n        token: ${{ secrets.GITHUB_TOKEN }}\n      env:\n        FORCE_COLOR: 3\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 2
+            },
+            "end_point": {
+              "row": 61,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 825,
+              "end": 1248
+            }
+          },
+          "feature": "  pull_request_license_checks:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v3\n      with:\n        ref: ${{ github.event.pull_request.head.sha }}\n    - name: Check License or Date from github PR files\n      uses: zoomchan-cxj/actions-license@v0.1.0\n      with:\n        config-path: .github/workflows/config/license-check.json\n        token: ${{ secrets.GITHUB_TOKEN }}\n      env:\n        FORCE_COLOR: 3\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 45,
+              "column": 13
+            },
+            "offset_span": {
+              "start": 54,
+              "end": 815
+            }
+          },
+          "feature": "on:\n  workflow_dispatch:\n    inputs:\n      commit-from:\n        description: 'specify the start of commit hash'\n        required: true\n      commit-to:\n        description: 'specify the end of commit hash'\n        required: true\n  pull_request_target:\n    branches:\n    - master\n    - main\n    - v3.0-dev\n    - v3.0\n    paths:\n    - '**.tsx?'\n    - '**.jsx?'\n    - '**.vue'\n    - '**.ejs'\n    - '**.mjs'\n    - '**.es6'\n    - '**.css'\n    - '**.less'\n    - '**.scss'\n    - '**.hh?'\n    - '**.hpp'\n    - '**.h\\\\+\\\\+'\n    - '**.hxx'\n    - '**.cc?'\n    - '**.c\\\\+\\\\+'\n    - '**.cpp'\n    - '**.C'\n    - '**.cxx'\n    - '**.mm?'\n    - '**.swift'\n    - '**.cmake'\n    - '**.java'\n    - '**.txt'\n    - '**.sh'\n    - '**.yaml'\n    - '**.bat'\n    - '**.dart'\n    - \"**.py\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 11,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 285,
+              "end": 304
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 6
+            },
+            "end_point": {
+              "row": 53,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 898,
+              "end": 990
+            }
+          },
+          "feature": "uses: actions/checkout@v3\n      with:\n        ref: ${{ github.event.pull_request.head.sha }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 12
+            },
+            "end_point": {
+              "row": 51,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 904,
+              "end": 923
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 6
+            },
+            "end_point": {
+              "row": 61,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 997,
+              "end": 1248
+            }
+          },
+          "feature": "name: Check License or Date from github PR files\n      uses: zoomchan-cxj/actions-license@v0.1.0\n      with:\n        config-path: .github/workflows/config/license-check.json\n        token: ${{ secrets.GITHUB_TOKEN }}\n      env:\n        FORCE_COLOR: 3\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/gh_licence_checks.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "pull_request_license_checks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "zoomchan-cxj/actions-license@v0.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 12
+            },
+            "end_point": {
+              "row": 55,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 1058,
+              "end": 1093
+            }
+          },
+          "feature": "zoomchan-cxj/actions-license@v0.1.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

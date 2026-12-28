@@ -1,0 +1,42 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_fovfqtaz:/work:ro",
+    "gamut-scharf:phase1",
+    "audit",
+    "--out",
+    "json",
+    "/work"
+  ],
+  "config_hash": "e02b41f7c7fa8ce272d845565a73373b8c75781418b629e5267edb8742c5d156",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 0,
+  "files_analysed": 1,
+  "image_digest": "sha256:b6c2b98c37044df7db5e023e2302247a60a487565f77c20b6fe6821decb95c0a",
+  "input_hash": "cc38de8f2406f05776b4fc90986f2a8c7da9ba12dd52e6b6c2e54b80cbc2fc16",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_fovfqtaz:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "dc78e66fa1ee4096e0b151ec31a9ffa8a6a8922d94ddd7dc1a735f8c46bb36f5",
+  "runtime_ms": 2831,
+  "scanner_name": "scharf",
+  "scanner_version": "1.4.2",
+  "started_at": "2026-12-07T19:38:40.823437+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

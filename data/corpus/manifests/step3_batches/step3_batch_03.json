@@ -1,0 +1,266 @@
+{
+  "batch_id": "step3_batch_03",
+  "source_manifest": "data/corpus/manifests/part_b_step2_candidate_manifest.json",
+  "dataset_id": "part_b_step3_expansion",
+  "started_at": "2026-12-15T12:17:33.521214+00:00",
+  "completed_at": "2026-12-15T12:17:34.266960+00:00",
+  "total_candidates": 25,
+  "imported_count": 25,
+  "skipped_already_imported_count": 0,
+  "skipped_duplicate_count": 0,
+  "rejected_count": 0,
+  "failed_count": 0,
+  "resumption_status": "complete",
+  "outcomes": [
+    {
+      "candidate_id": "cand-0291",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/ci.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 535,
+      "variant_id": 1699,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0292",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/cleanup-pr-previews.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 536,
+      "variant_id": 1700,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0294",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/coverage.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 537,
+      "variant_id": 1701,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0296",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/release-upload.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 538,
+      "variant_id": 1702,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0297",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/release.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 539,
+      "variant_id": 1703,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0298",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/test-wheel-linux.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 540,
+      "variant_id": 1704,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0299",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/test-wheel-windows.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 541,
+      "variant_id": 1705,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0300",
+      "repo": "NVIDIA/cuda-python",
+      "workflow_path": ".github/workflows/triagelabel.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 542,
+      "variant_id": 1706,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0320",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/basic-checks.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 543,
+      "variant_id": 1707,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0321",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/cherrypick.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 544,
+      "variant_id": 1708,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0322",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/ci.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 545,
+      "variant_id": 1709,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0323",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/code_scanning.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 546,
+      "variant_id": 1710,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0324",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/deploy-to-pages.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 547,
+      "variant_id": 1711,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0325",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/e2e.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 548,
+      "variant_id": 1712,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0326",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/golang.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 549,
+      "variant_id": 1713,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0327",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/helm.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 550,
+      "variant_id": 1714,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0328",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/image.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 551,
+      "variant_id": 1715,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0329",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/publish-helm.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 552,
+      "variant_id": 1716,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0330",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/release.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 553,
+      "variant_id": 1717,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0331",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/stale.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 554,
+      "variant_id": 1718,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0332",
+      "repo": "NVIDIA/k8s-device-plugin",
+      "workflow_path": ".github/workflows/variables.yaml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 555,
+      "variant_id": 1719,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0488",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/auto-release-collection.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 556,
+      "variant_id": 1720,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0499",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/pkg-pr-new.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 557,
+      "variant_id": 1721,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0500",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/pr-spelling.template.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 558,
+      "variant_id": 1722,
+      "canonical_workflow_id": null
+    },
+    {
+      "candidate_id": "cand-0501",
+      "repo": "Tencent/tdesign",
+      "workflow_path": ".github/workflows/preview-publish.yml",
+      "status": "imported",
+      "reason": null,
+      "workflow_id": 559,
+      "variant_id": 1723,
+      "canonical_workflow_id": null
+    }
+  ]
+}

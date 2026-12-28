@@ -1,0 +1,1 @@
+[{"message":"unexpected key \"cache-mode\" for \"workflow\" section. expected one of \"concurrency\", \"defaults\", \"env\", \"jobs\", \"name\", \"on\", \"permissions\", \"run-name\"","filepath":"security-guardian.yml","line":14,"column":1,"kind":"syntax-check","snippet":"cache-mode: read\n^~~~~~~~~~~","end_column":11}]

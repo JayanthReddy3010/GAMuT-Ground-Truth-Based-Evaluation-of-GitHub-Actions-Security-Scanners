@@ -1,0 +1,5690 @@
+[
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_578.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 10
+            },
+            "end_point": {
+              "row": 14,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 176,
+              "end": 206
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_578.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 4
+            },
+            "end_point": {
+              "row": 17,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 241,
+              "end": 257
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_578.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 4
+            },
+            "end_point": {
+              "row": 13,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 147,
+              "end": 165
+            }
+          },
+          "feature": "    name: Invoke build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_578.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 10
+            },
+            "end_point": {
+              "row": 14,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 176,
+              "end": 206
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_578.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_579.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 10
+            },
+            "end_point": {
+              "row": 43,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 1432,
+              "end": 1462
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_579.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 4
+            },
+            "end_point": {
+              "row": 48,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1576,
+              "end": 1592
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_579.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 4
+            },
+            "end_point": {
+              "row": 42,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 1403,
+              "end": 1421
+            }
+          },
+          "feature": "    name: Invoke build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_579.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 10
+            },
+            "end_point": {
+              "row": 43,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 1432,
+              "end": 1462
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_579.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_581.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "apply-labels"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 8
+            },
+            "end_point": {
+              "row": 22,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 372,
+              "end": 478
+            }
+          },
+          "feature": "name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+          "comments": [
+            "# v7.0.1"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_581.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_581.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 6,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 22,
+              "end": 107
+            }
+          },
+          "feature": "on:\n  workflow_run:\n    workflows: [\"PR Label Analysis\"]\n    types:\n      - completed",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_581.yml"
+            }
+          },
+          "annotation": "workflow_run is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "workflow_run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 14
+            },
+            "offset_span": {
+              "start": 28,
+              "end": 40
+            }
+          },
+          "feature": "workflow_run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "secrets-inherit",
+    "desc": "secrets unconditionally inherited by called workflow",
+    "url": "https://docs.zizmor.sh/audits/#secrets-inherit",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "this reusable workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 10
+            },
+            "end_point": {
+              "row": 13,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 190,
+              "end": 220
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "inherits all parent secrets",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "secrets"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 4
+            },
+            "end_point": {
+              "row": 16,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 255,
+              "end": 271
+            }
+          },
+          "feature": "    secrets: inherit",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 8
+            },
+            "end_point": {
+              "row": 45,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 1092,
+              "end": 1112
+            }
+          },
+          "feature": "name: Create release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 46,
+              "column": 14
+            },
+            "end_point": {
+              "row": 46,
+              "column": 82
+            },
+            "offset_span": {
+              "start": 1127,
+              "end": 1195
+            }
+          },
+          "feature": "softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60",
+          "comments": [
+            "# v3"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 8
+            },
+            "end_point": {
+              "row": 57,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1092,
+              "end": 1527
+            }
+          },
+          "feature": "name: Create release\n        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3\n        with:\n          token: ${{ github.token }}\n          name: ${{ github.ref_name }}-prerelease\n          draft: true\n          make_latest: false\n          prerelease: true\n          fail_on_unmatched_files: true\n          files: |\n            outputs/container-package/*.zip\n            outputs/container-package/*.pkg\n",
+          "comments": [
+            "# v3"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 4
+            },
+            "end_point": {
+              "row": 12,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 149,
+              "end": 179
+            }
+          },
+          "feature": "    name: Invoke build and release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_582.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/common.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 10
+            },
+            "end_point": {
+              "row": 13,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 190,
+              "end": 220
+            }
+          },
+          "feature": "./.github/workflows/common.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_582.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_583.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-swift-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 2
+            },
+            "end_point": {
+              "row": 69,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2571,
+              "end": 2898
+            }
+          },
+          "feature": "  android-swift-sdk:\n    name: Android Swift SDK\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Android Swift SDK\"\n      matrix_string: '${{ needs.construct-matrix.outputs.android-sdk-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_583.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-swift-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 10
+            },
+            "end_point": {
+              "row": 65,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 2715,
+              "end": 2775
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_584.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks-linux"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 2
+            },
+            "end_point": {
+              "row": 144,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 6389,
+              "end": 6712
+            }
+          },
+          "feature": "  benchmarks-linux:\n    name: Benchmarks\n    needs: construct-matrix-linux\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Benchmarks\"\n      matrix_string: '${{ needs.construct-matrix-linux.outputs.benchmarks-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_584.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks-linux"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 140,
+              "column": 10
+            },
+            "end_point": {
+              "row": 140,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 6531,
+              "end": 6591
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-images",
+    "desc": "unpinned image references",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-images",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_585.yml"
+            }
+          },
+          "annotation": "container image may be unpinned",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-checks"
+              },
+              {
+                "Key": "container"
+              },
+              {
+                "Key": "image"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 1079,
+              "end": 1105
+            }
+          },
+          "feature": "      image: ${{ inputs.image }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_586.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 140,
+              "column": 2
+            },
+            "end_point": {
+              "row": 148,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 6638,
+              "end": 6947
+            }
+          },
+          "feature": "  cxx-interop:\n    name: Cxx interop\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Cxx interop\"\n      matrix_string: '${{ needs.construct-matrix.outputs.cxx-interop-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_586.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 144,
+              "column": 10
+            },
+            "end_point": {
+              "row": 144,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 6770,
+              "end": 6830
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 26,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 124,
+              "end": 1114
+            }
+          },
+          "feature": "  unit-tests:\n    name: Unit tests\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/unit_tests.yml@main\n    with:\n      linux_6_1_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_2_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_3_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_4_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_nightly_next_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_nightly_main_arguments_override: \"--explicit-target-dependency-import-check error\"\n      windows_6_3_enabled: true\n      windows_6_4_enabled: true\n      windows_nightly_next_enabled: true\n      windows_nightly_main_enabled: true",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/unit_tests.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 10
+            },
+            "end_point": {
+              "row": 15,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 226,
+              "end": 279
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/unit_tests.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 2
+            },
+            "end_point": {
+              "row": 31,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 1118,
+              "end": 1276
+            }
+          },
+          "feature": "  cxx-interop:\n    name: Cxx interop\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/cxx_interop.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/cxx_interop.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 10
+            },
+            "end_point": {
+              "row": 31,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 1222,
+              "end": 1276
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/cxx_interop.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 2
+            },
+            "end_point": {
+              "row": 38,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1280,
+              "end": 1488
+            }
+          },
+          "feature": "  benchmarks:\n    name: Benchmarks\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/benchmarks.yml@main\n    with:\n      benchmark_package_path: \"Benchmarks\"",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/benchmarks.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 10
+            },
+            "end_point": {
+              "row": 36,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 1382,
+              "end": 1435
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/benchmarks.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "integration-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 2
+            },
+            "end_point": {
+              "row": 64,
+              "column": 101
+            },
+            "offset_span": {
+              "start": 2384,
+              "end": 2749
+            }
+          },
+          "feature": "  integration-tests:\n    name: Integration tests\n    needs: construct-integration-test-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Integration tests\"\n      matrix_string: '${{ needs.construct-integration-test-matrix.outputs.integration-test-matrix }}'",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "integration-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 10
+            },
+            "end_point": {
+              "row": 61,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 2545,
+              "end": 2605
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 66,
+              "column": 2
+            },
+            "end_point": {
+              "row": 69,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 2753,
+              "end": 2920
+            }
+          },
+          "feature": "  static-sdk:\n    name: Static Linux Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/static_sdk.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/static_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 10
+            },
+            "end_point": {
+              "row": 69,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 2867,
+              "end": 2920
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/static_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 71,
+              "column": 2
+            },
+            "end_point": {
+              "row": 76,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 2924,
+              "end": 3157
+            }
+          },
+          "feature": "  wasm-sdk:\n    name: WebAssembly Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main\n    with:\n      additional_command_arguments: \"--target NIOCore\"",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 74,
+              "column": 10
+            },
+            "end_point": {
+              "row": 74,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 3035,
+              "end": 3092
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 2
+            },
+            "end_point": {
+              "row": 81,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 3161,
+              "end": 3331
+            }
+          },
+          "feature": "  android-sdk:\n    name: Android Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/android_swift_sdk.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/android_swift_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 81,
+              "column": 10
+            },
+            "end_point": {
+              "row": 81,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 3271,
+              "end": 3331
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/android_swift_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "macos-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 83,
+              "column": 2
+            },
+            "end_point": {
+              "row": 95,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 3335,
+              "end": 3821
+            }
+          },
+          "feature": "  macos-tests:\n    name: macOS tests\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/macos_tests.yml@main\n    with:\n      runner_pool: nightly\n      build_scheme: swift-nio-Package\n      debug_output_enabled: true\n      macos_xcode_test_enabled: false  # Disabled because of an issue\n      ios_xcode_test_enabled: true\n      watchos_xcode_test_enabled: true\n      tvos_xcode_test_enabled: true\n      visionos_xcode_test_enabled: true",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875",
+            "# Disabled because of an issue"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "macos-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/macos_tests.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 86,
+              "column": 10
+            },
+            "end_point": {
+              "row": 86,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 3439,
+              "end": 3493
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/macos_tests.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 97,
+              "column": 2
+            },
+            "end_point": {
+              "row": 100,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3825,
+              "end": 3934
+            }
+          },
+          "feature": "  release-builds:\n    name: Release builds\n    uses: apple/swift-nio/.github/workflows/release_builds.yml@main\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_589.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/release_builds.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 99,
+              "column": 10
+            },
+            "end_point": {
+              "row": 99,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 3876,
+              "end": 3933
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/release_builds.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "soundness"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 2
+            },
+            "end_point": {
+              "row": 16,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 113,
+              "end": 404
+            }
+          },
+          "feature": "  soundness:\n    name: Soundness\n    uses: swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19\n    with:\n      license_header_check_project_name: \"SwiftNIO\"\n      # Workaround https://github.com/swiftlang/swift-docc/issues/1280\n      docs_check_container_image: \"swift:6.1-noble\"",
+          "comments": [
+            "# Workaround https://github.com/swiftlang/swift-docc/issues/1280"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "soundness"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 10
+            },
+            "end_point": {
+              "row": 12,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 154,
+              "end": 219
+            }
+          },
+          "feature": "swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 33,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 408,
+              "end": 1443
+            }
+          },
+          "feature": "  unit-tests:\n    name: Unit tests\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/unit_tests.yml@main\n    with:\n      linux_6_1_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_2_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_3_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_6_4_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_nightly_next_arguments_override: \"-Xswiftc -warnings-as-errors --explicit-target-dependency-import-check error\"\n      linux_nightly_main_arguments_override: \"--explicit-target-dependency-import-check error\"\n      linux_env_vars: '{\"SWIFTNIO_CI\": \"1\"}'\n      windows_6_3_enabled: true\n      windows_6_4_enabled: true\n      windows_nightly_next_enabled: true\n      windows_nightly_main_enabled: true",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/unit_tests.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 10
+            },
+            "end_point": {
+              "row": 21,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 510,
+              "end": 563
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/unit_tests.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 2
+            },
+            "end_point": {
+              "row": 40,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1447,
+              "end": 1655
+            }
+          },
+          "feature": "  benchmarks:\n    name: Benchmarks\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/benchmarks.yml@main\n    with:\n      benchmark_package_path: \"Benchmarks\"",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/benchmarks.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 10
+            },
+            "end_point": {
+              "row": 38,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 1549,
+              "end": 1602
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/benchmarks.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 2
+            },
+            "end_point": {
+              "row": 45,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 1659,
+              "end": 1817
+            }
+          },
+          "feature": "  cxx-interop:\n    name: Cxx interop\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/cxx_interop.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cxx-interop"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/cxx_interop.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 10
+            },
+            "end_point": {
+              "row": 45,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 1763,
+              "end": 1817
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/cxx_interop.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-lists"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 2
+            },
+            "end_point": {
+              "row": 93,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1821,
+              "end": 4538
+            }
+          },
+          "feature": "  cmake-lists:\n    name: Check cmake lists\n    strategy:\n      fail-fast: false\n      matrix:\n        swift_version: [\"6.2\", \"6.3\", \"6.4\"]\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/cmake_tests.yml@main\n    with:\n      image: \"swift:${{ matrix.swift_version }}-noble\"\n      cmake_version: \"3.29.6\"\n      c_compiler: \"clang\"\n      cxx_compiler: \"clang++\"\n      update_cmake_lists_config: >-\n        {\n          \"targets\": [\n            { \"name\": \"CNIOAtomics\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOPosix\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOLinux\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOLLHTTP\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIODarwin\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOSHA1\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOOpenBSD\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOFreeBSD\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOWindows\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"CNIOWASI\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOCore\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"_NIODataStructures\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"_NIOBase64\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOEmbedded\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOPosix\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIO\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"_NIOConcurrency\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOFoundationEssentialsCompat\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOFoundationCompat\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOConcurrencyHelpers\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOHTTP1\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOWebSocket\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOTLS\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOTestUtils\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOFS\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOFSFoundationCompat\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"_NIOFileSystem\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"_NIOFileSystemFoundationCompat\", \"type\": \"source\", \"exceptions\": [] },\n            { \"name\": \"NIOFileSystem\", \"type\": \"source\", \"exceptions\": [] }\n          ]\n        }",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cmake-lists"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/cmake_tests.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 10
+            },
+            "end_point": {
+              "row": 54,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 2027,
+              "end": 2081
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/cmake_tests.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "integration-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 112,
+              "column": 2
+            },
+            "end_point": {
+              "row": 119,
+              "column": 101
+            },
+            "offset_span": {
+              "start": 5434,
+              "end": 5799
+            }
+          },
+          "feature": "  integration-tests:\n    name: Integration tests\n    needs: construct-integration-test-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Integration tests\"\n      matrix_string: '${{ needs.construct-integration-test-matrix.outputs.integration-test-matrix }}'",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "integration-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 116,
+              "column": 10
+            },
+            "end_point": {
+              "row": 116,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 5595,
+              "end": 5655
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "macos-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 139,
+              "column": 2
+            },
+            "end_point": {
+              "row": 146,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 6470,
+              "end": 6742
+            }
+          },
+          "feature": "  macos-tests:\n    name: macOS tests\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/macos_tests.yml@main\n    with:\n      runner_pool: general\n      build_scheme: swift-nio-Package\n      env_vars: '{\"SWIFTNIO_CI\": \"1\"}'",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "macos-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/macos_tests.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 142,
+              "column": 10
+            },
+            "end_point": {
+              "row": 142,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 6574,
+              "end": 6628
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/macos_tests.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 148,
+              "column": 2
+            },
+            "end_point": {
+              "row": 151,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 6746,
+              "end": 6913
+            }
+          },
+          "feature": "  static-sdk:\n    name: Static Linux Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/static_sdk.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/static_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 151,
+              "column": 10
+            },
+            "end_point": {
+              "row": 151,
+              "column": 63
+            },
+            "offset_span": {
+              "start": 6860,
+              "end": 6913
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/static_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 153,
+              "column": 2
+            },
+            "end_point": {
+              "row": 158,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 6917,
+              "end": 7150
+            }
+          },
+          "feature": "  wasm-sdk:\n    name: WebAssembly Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main\n    with:\n      additional_command_arguments: \"--target NIOCore\"",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 156,
+              "column": 10
+            },
+            "end_point": {
+              "row": 156,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 7028,
+              "end": 7085
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/wasm_swift_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 160,
+              "column": 2
+            },
+            "end_point": {
+              "row": 163,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 7154,
+              "end": 7324
+            }
+          },
+          "feature": "  android-sdk:\n    name: Android Swift SDK\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/android_swift_sdk.yml@main",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "android-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/android_swift_sdk.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 163,
+              "column": 10
+            },
+            "end_point": {
+              "row": 163,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 7264,
+              "end": 7324
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/android_swift_sdk.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 165,
+              "column": 2
+            },
+            "end_point": {
+              "row": 168,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7328,
+              "end": 7437
+            }
+          },
+          "feature": "  release-builds:\n    name: Release builds\n    uses: apple/swift-nio/.github/workflows/release_builds.yml@main\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_590.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/release_builds.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 167,
+              "column": 10
+            },
+            "end_point": {
+              "row": 167,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 7379,
+              "end": 7436
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/release_builds.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_591.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "semver-label-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 492,
+              "end": 530
+            }
+          },
+          "feature": "name: Check for Semantic Version label",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_591.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "semver-label-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/actions/pull_request_semver_label_checker/"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 20
+            },
+            "end_point": {
+              "row": 20,
+              "column": 72
+            },
+            "offset_span": {
+              "start": 551,
+              "end": 603
+            }
+          },
+          "feature": "./.github/actions/pull_request_semver_label_checker/",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_591.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_592.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 210,
+              "column": 2
+            },
+            "end_point": {
+              "row": 218,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 10375,
+              "end": 10695
+            }
+          },
+          "feature": "  release-builds:\n    name: Release builds\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Release builds\"\n      matrix_string: '${{ needs.construct-matrix.outputs.release-build-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_592.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-builds"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 214,
+              "column": 10
+            },
+            "end_point": {
+              "row": 214,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 10513,
+              "end": 10573
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_593.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 2
+            },
+            "end_point": {
+              "row": 80,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3116,
+              "end": 3421
+            }
+          },
+          "feature": "  static-sdk:\n    name: Static SDK\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Static SDK\"\n      matrix_string: '${{ needs.construct-matrix.outputs.static-sdk-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_593.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 10
+            },
+            "end_point": {
+              "row": 76,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 3246,
+              "end": 3306
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_595.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "execute-matrix"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1052,
+              "end": 1356
+            }
+          },
+          "feature": "  execute-matrix:\n    name: Execute matrix\n    needs: load-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: ${{ inputs.name }}\n      matrix_string: '${{ needs.load-matrix.outputs.swift-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_595.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "execute-matrix"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 10
+            },
+            "end_point": {
+              "row": 42,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 1185,
+              "end": 1245
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_597.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "execute-matrix"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 8
+            },
+            "end_point": {
+              "row": 61,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 1798,
+              "end": 1923
+            }
+          },
+          "feature": "name: Pull Docker image\n        if: ${{ matrix.config.dockerfile == '' }}\n        run: docker pull ${{ matrix.config.image }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_597.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "execute-matrix"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 13,
+              "fragment": {
+                "Raw": "matrix.config.image"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 29
+            },
+            "end_point": {
+              "row": 61,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 1901,
+              "end": 1920
+            }
+          },
+          "feature": "docker pull ${{ matrix.config.image }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_597.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "execute-matrix"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 8
+            },
+            "end_point": {
+              "row": 61,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 1880,
+              "end": 1883
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_598.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 254,
+              "column": 2
+            },
+            "end_point": {
+              "row": 262,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 12364,
+              "end": 12668
+            }
+          },
+          "feature": "  unit-tests:\n    name: Unit tests\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"Unit tests\"\n      matrix_string: '${{ needs.construct-matrix.outputs.unit-test-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_598.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit-tests"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 258,
+              "column": 10
+            },
+            "end_point": {
+              "row": 258,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 12494,
+              "end": 12554
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_599.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-swift-sdk"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 113,
+              "column": 2
+            },
+            "end_point": {
+              "row": 121,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 4738,
+              "end": 5073
+            }
+          },
+          "feature": "  wasm-swift-sdk:\n    name: WebAssembly Swift SDK\n    needs: construct-matrix\n    # Workaround https://github.com/nektos/act/issues/1875\n    uses: apple/swift-nio/.github/workflows/swift_test_matrix.yml@main\n    with:\n      name: \"WebAssembly Swift SDK\"\n      matrix_string: '${{ needs.construct-matrix.outputs.wasm-swift-sdk-matrix }}'\n",
+          "comments": [
+            "# Workaround https://github.com/nektos/act/issues/1875"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_599.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wasm-swift-sdk"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 117,
+              "column": 10
+            },
+            "end_point": {
+              "row": 117,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 4883,
+              "end": 4943
+            }
+          },
+          "feature": "apple/swift-nio/.github/workflows/swift_test_matrix.yml@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 319,
+              "end": 344
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_600.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 353,
+              "end": 1290
+            }
+          },
+          "feature": "name: Verifies updates to protected/public APIs have been reviewed and approved by the team, if any\n        id: api-surface-area-review-verification\n        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-api-surface-area-change') }}\n        run: |\n          git fetch origin ${{ github.base_ref }} --depth 1\n          FILES=$( git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(internal|test|codegen|codegen-lite|v2-migration|it|release-scripts|scripts)/\"  || true)\n          if [ -n \"$FILES\" ]; then\n            echo \"::error::Changes around protected/public APIs found:\"\n            echo \"$FILES\" | while read file; do\n              echo \"::error::$file\"\n            done\n            echo \"has_matches=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"No changes around protected/public APIs found.\"\n            echo \"has_matches=false\" >> $GITHUB_OUTPUT\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 18,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 31
+            },
+            "end_point": {
+              "row": 22,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 648,
+              "end": 663
+            }
+          },
+          "feature": "|\n          git fetch origin ${{ github.base_ref }} --depth 1\n          FILES=$( git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(internal|test|codegen|codegen-lite|v2-migration|it|release-scripts|scripts)/\"  || true)\n          if [ -n \"$FILES\" ]; then\n            echo \"::error::Changes around protected/public APIs found:\"\n            echo \"$FILES\" | while read file; do\n              echo \"::error::$file\"\n            done\n            echo \"has_matches=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"No changes around protected/public APIs found.\"\n            echo \"has_matches=false\" >> $GITHUB_OUTPUT\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 8
+            },
+            "end_point": {
+              "row": 21,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 610,
+              "end": 613
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_600.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 353,
+              "end": 1290
+            }
+          },
+          "feature": "name: Verifies updates to protected/public APIs have been reviewed and approved by the team, if any\n        id: api-surface-area-review-verification\n        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-api-surface-area-change') }}\n        run: |\n          git fetch origin ${{ github.base_ref }} --depth 1\n          FILES=$( git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(internal|test|codegen|codegen-lite|v2-migration|it|release-scripts|scripts)/\"  || true)\n          if [ -n \"$FILES\" ]; then\n            echo \"::error::Changes around protected/public APIs found:\"\n            echo \"$FILES\" | while read file; do\n              echo \"::error::$file\"\n            done\n            echo \"has_matches=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"No changes around protected/public APIs found.\"\n            echo \"has_matches=false\" >> $GITHUB_OUTPUT\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 84,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 47
+            },
+            "end_point": {
+              "row": 23,
+              "column": 62
+            },
+            "offset_span": {
+              "start": 724,
+              "end": 739
+            }
+          },
+          "feature": "|\n          git fetch origin ${{ github.base_ref }} --depth 1\n          FILES=$( git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(internal|test|codegen|codegen-lite|v2-migration|it|release-scripts|scripts)/\"  || true)\n          if [ -n \"$FILES\" ]; then\n            echo \"::error::Changes around protected/public APIs found:\"\n            echo \"$FILES\" | while read file; do\n              echo \"::error::$file\"\n            done\n            echo \"has_matches=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"No changes around protected/public APIs found.\"\n            echo \"has_matches=false\" >> $GITHUB_OUTPUT\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 8
+            },
+            "end_point": {
+              "row": 21,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 610,
+              "end": 613
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_600.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 319,
+              "end": 344
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_600.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "api-surface-area-review-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 14
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 344
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 316
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_601.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 1454
+            }
+          },
+          "feature": "name: Check for changelog entry\n        if: ${{ !contains(github.event.pull_request.labels.*.name, 'changelog-not-required') }}\n        run: |\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 18,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 31
+            },
+            "end_point": {
+              "row": 21,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 499,
+              "end": 514
+            }
+          },
+          "feature": "|\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 8
+            },
+            "end_point": {
+              "row": 20,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 461,
+              "end": 464
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_601.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 1454
+            }
+          },
+          "feature": "name: Check for changelog entry\n        if: ${{ !contains(github.event.pull_request.labels.*.name, 'changelog-not-required') }}\n        run: |\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 92,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 55
+            },
+            "end_point": {
+              "row": 22,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 583,
+              "end": 598
+            }
+          },
+          "feature": "|\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 8
+            },
+            "end_point": {
+              "row": 20,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 461,
+              "end": 464
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_601.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 1454
+            }
+          },
+          "feature": "name: Check for changelog entry\n        if: ${{ !contains(github.event.pull_request.labels.*.name, 'changelog-not-required') }}\n        run: |\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 432,
+              "fragment": {
+                "Raw": "github.base_ref"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 58
+            },
+            "end_point": {
+              "row": 29,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 993,
+              "end": 1008
+            }
+          },
+          "feature": "|\n          git fetch origin ${{ github.base_ref }} --depth 1\n          NON_TEST_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep \"\\.java$\" | grep -v -E \"(^|/)(test|it)/\" || true)\n          if [ -n \"$NON_TEST_FILES\" ]; then\n            echo \"::notice::Non-test Java changes found:\"\n            echo \"$NON_TEST_FILES\" | while read file; do\n              echo \"::notice::$file\"\n            done\n            echo \"Checking for changelog entry...\"\n            CHANGELOG_FILES=$(git diff remotes/origin/${{ github.base_ref }} --name-only | grep -P \"\\.changes/next-release/.*[a-zA-Z0-9_-]+\\.json\" || true)\n            if [ -z \"$CHANGELOG_FILES\" ]; then\n              echo \"::error::No changelog entry found for Java changes\"\n              exit 1\n            else\n              echo \"::notice::Changelog entry found: $CHANGELOG_FILES\"\n            fi\n          else\n            echo \"::notice::No non-test Java changes found. Changelog verification skipped.\"\n          fi",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 8
+            },
+            "end_point": {
+              "row": 20,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 461,
+              "end": 464
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/.github/workflows/wf_601.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 316
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_601.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "changelog-verification"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 14
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 297,
+              "end": 316
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_602.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "auto_comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 10
+            },
+            "end_point": {
+              "row": 18,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 615
+            }
+          },
+          "feature": "uses: aws-actions/closed-issue-message@v2\n          with:\n            # These inputs are both required\n            repo-token: \"${{ secrets.GITHUB_TOKEN }}\"\n            message: |\n              This issue is now closed. Comments on closed issues are hard for our team to see.\n              If you need more assistance, please open a new issue that references this one.\n",
+          "comments": [
+            "# These inputs are both required"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/.github/workflows/wf_602.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "auto_comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "aws-actions/closed-issue-message@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 16
+            },
+            "end_point": {
+              "row": 11,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 252,
+              "end": 287
+            }
+          },
+          "feature": "aws-actions/closed-issue-message@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

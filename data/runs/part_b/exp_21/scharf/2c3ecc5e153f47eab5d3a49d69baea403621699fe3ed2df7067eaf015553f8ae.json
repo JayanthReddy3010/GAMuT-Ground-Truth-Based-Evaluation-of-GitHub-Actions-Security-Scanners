@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_577.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_577.yml",
+        "line": 46,
+        "column": 15,
+        "repository": "actions/deploy-pages",
+        "ref": "v5",
+        "original": "actions/deploy-pages@v5",
+        "source_text": "actions/deploy-pages@v5",
+        "start_offset": 1119,
+        "end_offset": 1142,
+        "scalar_end_offset": 1142,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/deploy-pages@v5`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v5' is not found on GitHub. Try 'scharf list actions/deploy-pages' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/deploy-pages@v5 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/deploy-pages@v5 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}

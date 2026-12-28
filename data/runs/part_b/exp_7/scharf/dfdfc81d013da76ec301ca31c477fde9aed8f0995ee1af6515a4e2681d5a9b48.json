@@ -1,0 +1,98 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_104.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_104.yml",
+        "line": 26,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v7",
+        "original": "actions/checkout@v7",
+        "source_text": "actions/checkout@v7",
+        "start_offset": 436,
+        "end_offset": 455,
+        "scalar_end_offset": 455,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_104.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_104.yml",
+        "line": 28,
+        "column": 15,
+        "repository": "actions/download-artifact",
+        "ref": "v8",
+        "original": "actions/download-artifact@v8",
+        "source_text": "actions/download-artifact@v8",
+        "start_offset": 503,
+        "end_offset": 531,
+        "scalar_end_offset": 531,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/download-artifact@v8`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v8' is not found on GitHub. Try 'scharf list actions/download-artifact' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/download-artifact@v8 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/download-artifact@v8 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_104.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_104.yml",
+        "line": 37,
+        "column": 15,
+        "repository": "codecov/codecov-action",
+        "ref": "v7",
+        "original": "codecov/codecov-action@v7",
+        "source_text": "codecov/codecov-action@v7",
+        "start_offset": 834,
+        "end_offset": 859,
+        "scalar_end_offset": 859,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `codecov/codecov-action@v7`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7' is not found on GitHub. Try 'scharf list codecov/codecov-action' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference codecov/codecov-action@v7 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin codecov/codecov-action@v7 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 3
+}

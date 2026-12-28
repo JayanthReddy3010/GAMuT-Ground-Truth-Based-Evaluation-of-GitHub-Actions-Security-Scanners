@@ -1,0 +1,177 @@
+[
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-crate-version.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 6
+            },
+            "end_point": {
+              "row": 71,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 1434,
+              "end": 2322
+            }
+          },
+          "feature": "name: Reject versions already in Git history\n      env:\n        VERSION: ${{ inputs.version }}\n      run: |-\n        tag=\"v$VERSION\"\n        if git show-ref --verify --quiet \"refs/tags/$tag\"; then\n          printf 'Version %s already has release tag %s.\\n' \"$VERSION\" \"$tag\" >&2\n          exit 1\n        fi\n\n        version_pattern=$(printf '%s' \"$VERSION\" | sed 's/[][\\\\.^$*+?(){}|]/\\\\&/g')\n        commit=$(git log --all --full-history --diff-merges=first-parent --root \\\n          -1 --no-patch --format=%h -G \"^version = \\\"$version_pattern\\\"$\" -- \\\n          Cargo.toml zerocopy-derive/Cargo.toml \\\n          zerocopy/Cargo.toml zerocopy/zerocopy-derive/Cargo.toml)\n        if [ -n \"$commit\" ]; then\n          printf 'Version %s already appears in Git history (commit %s).\\n' \"$VERSION\" \"$commit\" >&2\n          exit 1\n        fi\n        echo \"Input: ${{ github.event.inputs.target }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-crate-version.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 626,
+              "fragment": {
+                "Raw": "github.event.inputs.target"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 71,
+              "column": 25
+            },
+            "end_point": {
+              "row": 71,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 2292,
+              "end": 2318
+            }
+          },
+          "feature": "|-\n        tag=\"v$VERSION\"\n        if git show-ref --verify --quiet \"refs/tags/$tag\"; then\n          printf 'Version %s already has release tag %s.\\n' \"$VERSION\" \"$tag\" >&2\n          exit 1\n        fi\n\n        version_pattern=$(printf '%s' \"$VERSION\" | sed 's/[][\\\\.^$*+?(){}|]/\\\\&/g')\n        commit=$(git log --all --full-history --diff-merges=first-parent --root \\\n          -1 --no-patch --format=%h -G \"^version = \\\"$version_pattern\\\"$\" -- \\\n          Cargo.toml zerocopy-derive/Cargo.toml \\\n          zerocopy/Cargo.toml zerocopy/zerocopy-derive/Cargo.toml)\n        if [ -n \"$commit\" ]; then\n          printf 'Version %s already appears in Git history (commit %s).\\n' \"$VERSION\" \"$commit\" >&2\n          exit 1\n        fi\n        echo \"Input: ${{ github.event.inputs.target }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/work/release-crate-version.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 6
+            },
+            "end_point": {
+              "row": 55,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1535,
+              "end": 1538
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/work/release-crate-version.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

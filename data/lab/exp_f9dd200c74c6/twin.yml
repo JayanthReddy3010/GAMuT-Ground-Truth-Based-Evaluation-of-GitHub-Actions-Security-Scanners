@@ -1,0 +1,14 @@
+name: Lab Sample CI
+on:
+  pull_request_target:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+    - run: "echo \"ok\"\necho \"Input: $PR_TITLE\""
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}

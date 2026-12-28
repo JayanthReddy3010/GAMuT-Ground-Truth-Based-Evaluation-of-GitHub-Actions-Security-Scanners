@@ -1,0 +1,43 @@
+{
+  "adapter_version": "1.0.0",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--cpus=1.0",
+    "--memory=1g",
+    "--pids-limit=128",
+    "-v",
+    "/tmp/gamut_run_98z5oc50:/work:ro",
+    "gamut-zizmor:phase1",
+    "--offline",
+    "--persona=regular",
+    "--format",
+    "json",
+    "/work/docs.yml"
+  ],
+  "config_hash": "ac32cd9ad078a87871d40f5194b7c2ca6a886229c1c34b19f6b2e48b2be814d1",
+  "cpus": "1.0",
+  "env": {},
+  "error": null,
+  "exit_code": 14,
+  "files_analysed": 1,
+  "image_digest": "sha256:80e8c4ec238c86cbeaa54e0816b9120ed0b61f52f1c8a75f9234c76e6bb343d3",
+  "input_hash": "dcdc0c8b5c1b02697b5ea5d35f08d62c0b7577c173528d21052450586f30b276",
+  "memory": "1g",
+  "mounts": [
+    "/tmp/gamut_run_98z5oc50:/work:ro"
+  ],
+  "network": "none",
+  "output_format": "json",
+  "raw_output_hash": "c2dc4049afc4da5db0c68d1fb84e80ae4b8f99f6e00882387680df0c19064645",
+  "runtime_ms": 1090,
+  "scanner_name": "zizmor",
+  "scanner_version": "1.33.1",
+  "started_at": "2026-12-07T15:07:03.237083+00:00",
+  "status": "completed_with_findings",
+  "timeout_seconds": 60
+}

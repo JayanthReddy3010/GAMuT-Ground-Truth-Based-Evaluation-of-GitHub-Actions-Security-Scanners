@@ -1,0 +1,218 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_534.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_534.yml",
+        "line": 77,
+        "column": 15,
+        "repository": "nv-gha-runners/setup-proxy-cache",
+        "ref": "main",
+        "original": "nv-gha-runners/setup-proxy-cache@main",
+        "source_text": "nv-gha-runners/setup-proxy-cache@main",
+        "start_offset": 2947,
+        "end_offset": 2984,
+        "scalar_end_offset": 2984,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `nv-gha-runners/setup-proxy-cache@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list nv-gha-runners/setup-proxy-cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference nv-gha-runners/setup-proxy-cache@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin nv-gha-runners/setup-proxy-cache@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_534.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_534.yml",
+        "line": 125,
+        "column": 15,
+        "repository": "actions/github-script",
+        "ref": "v9.0.0",
+        "original": "actions/github-script@v9.0.0",
+        "source_text": "actions/github-script@v9.0.0",
+        "start_offset": 5325,
+        "end_offset": 5353,
+        "scalar_end_offset": 5353,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v9.0.0`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v9.0.0' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v9.0.0 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v9.0.0 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_536.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_536.yml",
+        "line": 37,
+        "column": 15,
+        "repository": "actions/checkout",
+        "ref": "v7.0.1",
+        "original": "actions/checkout@v7.0.1",
+        "source_text": "actions/checkout@v7.0.1",
+        "start_offset": 1107,
+        "end_offset": 1130,
+        "scalar_end_offset": 1130,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/checkout@v7.0.1`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7.0.1' is not found on GitHub. Try 'scharf list actions/checkout' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/checkout@v7.0.1 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/checkout@v7.0.1 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_537.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_537.yml",
+        "line": 111,
+        "column": 15,
+        "repository": "nv-gha-runners/setup-proxy-cache",
+        "ref": "main",
+        "original": "nv-gha-runners/setup-proxy-cache@main",
+        "source_text": "nv-gha-runners/setup-proxy-cache@main",
+        "start_offset": 3628,
+        "end_offset": 3665,
+        "scalar_end_offset": 3665,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `nv-gha-runners/setup-proxy-cache@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list nv-gha-runners/setup-proxy-cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference nv-gha-runners/setup-proxy-cache@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin nv-gha-runners/setup-proxy-cache@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_537.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_537.yml",
+        "line": 389,
+        "column": 15,
+        "repository": "nv-gha-runners/setup-proxy-cache",
+        "ref": "main",
+        "original": "nv-gha-runners/setup-proxy-cache@main",
+        "source_text": "nv-gha-runners/setup-proxy-cache@main",
+        "start_offset": 14819,
+        "end_offset": 14856,
+        "scalar_end_offset": 14856,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `nv-gha-runners/setup-proxy-cache@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list nv-gha-runners/setup-proxy-cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference nv-gha-runners/setup-proxy-cache@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin nv-gha-runners/setup-proxy-cache@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_540.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_540.yml",
+        "line": 145,
+        "column": 15,
+        "repository": "nv-gha-runners/setup-proxy-cache",
+        "ref": "main",
+        "original": "nv-gha-runners/setup-proxy-cache@main",
+        "source_text": "nv-gha-runners/setup-proxy-cache@main",
+        "start_offset": 6295,
+        "end_offset": 6332,
+        "scalar_end_offset": 6332,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `nv-gha-runners/setup-proxy-cache@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list nv-gha-runners/setup-proxy-cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference nv-gha-runners/setup-proxy-cache@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin nv-gha-runners/setup-proxy-cache@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    },
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/wf_541.yml",
+      "reference": {
+        "file": "/work/.github/workflows/wf_541.yml",
+        "line": 132,
+        "column": 15,
+        "repository": "nv-gha-runners/setup-proxy-cache",
+        "ref": "main",
+        "original": "nv-gha-runners/setup-proxy-cache@main",
+        "source_text": "nv-gha-runners/setup-proxy-cache@main",
+        "start_offset": 5312,
+        "end_offset": 5349,
+        "scalar_end_offset": 5349,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `nv-gha-runners/setup-proxy-cache@main`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'main' is not found on GitHub. Try 'scharf list nv-gha-runners/setup-proxy-cache' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference nv-gha-runners/setup-proxy-cache@main violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin nv-gha-runners/setup-proxy-cache@main to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 7
+}

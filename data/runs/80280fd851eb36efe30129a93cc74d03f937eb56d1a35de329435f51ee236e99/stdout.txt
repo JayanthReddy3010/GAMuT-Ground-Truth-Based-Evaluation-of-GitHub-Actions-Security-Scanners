@@ -1,0 +1,1 @@
+[{"message":"Expression injection, \"github.event.pull_request.title\" is potentially untrusted.","filepath":"lint.yaml","line":35,"column":216,"kind":"expression-injection","snippet":"        find . -mindepth 1 ! -regex '.*/[()#@,A-Za-z0-9._+-]*' -print0 \\","end_column":216}]

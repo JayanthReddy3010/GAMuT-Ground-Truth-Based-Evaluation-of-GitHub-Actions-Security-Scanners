@@ -1,0 +1,38 @@
+{
+  "status": "complete-with-findings",
+  "complete": true,
+  "outcome": "violations",
+  "findings": [
+    {
+      "rule_id": "SCHARF001",
+      "severity": "error",
+      "file": ".github/workflows/issue-regression-labeler.yml",
+      "reference": {
+        "file": "/work/.github/workflows/issue-regression-labeler.yml",
+        "line": 17,
+        "column": 13,
+        "repository": "actions/github-script",
+        "ref": "v7.1.0",
+        "original": "actions/github-script@v7.1.0",
+        "source_text": "actions/github-script@v7.1.0",
+        "start_offset": 359,
+        "end_offset": 387,
+        "scalar_end_offset": 387,
+        "editable": true,
+        "description": "Unpinned GitHub Action: uses `actions/github-script@v7.1.0`",
+        "fix_sha": "N/A",
+        "fix_message": "Reference 'v7.1.0' is not found on GitHub. Try 'scharf list actions/github-script' to see available versions."
+      },
+      "classification": {
+        "classified": false,
+        "new": true,
+        "changed_line": true
+      },
+      "exception_status": "violation",
+      "blocking": true,
+      "message": "Mutable reference actions/github-script@v7.1.0 violates rule SCHARF001 (full-commit-sha).",
+      "remediation": "Pin actions/github-script@v7.1.0 to a full 40-character commit SHA or add an accountable, time-bound policy exception."
+    }
+  ],
+  "violation_count": 1
+}
