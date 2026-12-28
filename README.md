@@ -112,17 +112,31 @@ gamut/
 
 ---
 
-## 7. Prerequisites
+## 7. Prerequisites & Supported Platforms
 
-- **OS:** Windows 11 with **WSL2 Ubuntu** (recommended; keep repo on the WSL Linux filesystem) or native Linux (`linux/amd64`).
-- **Python:** `3.13` (`>=3.13,<3.14`, verified `3.13.18`) and [`uv`](https://docs.astral.sh/uv/).
-- **Node.js & npm:** Node `v22.x` (verified `v22.22.1`) and npm `9.x+` (verified `9.2.0`).
-- **Docker:** Docker Engine / Docker Desktop with WSL2 backend and Docker Compose.
-- **Git:** `2.x+`.
+- **Supported Platforms:** Ubuntu `x86_64` (native Bash) and Windows `x64` (native PowerShell with Docker Desktop Linux containers). `ARM64` is currently unsupported because pinned scanner images require `x86_64`/`amd64`.
+- **Automatically Provisioned (via `setup` / `start`):** Python `3.13` (`>=3.13,<3.14`), `uv`, Node.js `>= 20` (`22.x` LTS on Ubuntu via NodeSource, `OpenJS.NodeJS.LTS` on Windows via `winget`; tested on `v22.22.1` and `v24.18.0`), `npm`, `.venv`, and `frontend/node_modules`. First-run setup requires internet access and may request `sudo` (Ubuntu) or `winget` / admin approval (Windows) for missing system runtimes or Docker Desktop.
+- **Container Infrastructure:** Docker Engine + Compose v2 (Ubuntu) or Docker Desktop in Linux-container mode (Windows).
 
 ---
 
-## 8. Installation
+## 8. Installation & Quick Start
+
+**Windows (Native PowerShell):**
+```powershell
+.\gamut.ps1 setup
+.\gamut.ps1 start
+# Other commands: status, doctor, verify-scanners, stop
+```
+
+**Ubuntu (Native Bash):**
+```bash
+./gamut.sh setup
+./gamut.sh start
+# Other commands: status, doctor, verify-scanners, stop
+```
+
+Manual step-by-step setup (if preferred):
 
 ```bash
 # 1. Clone the repository

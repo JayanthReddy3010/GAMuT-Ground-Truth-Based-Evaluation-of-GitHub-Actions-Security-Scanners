@@ -10,7 +10,13 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from setup_lib.checks import check_port_open, read_env_map
+from setup_lib.checks import (
+    check_port_open,
+    read_env_map,
+    resolve_npm_executable,
+    venv_bin_dir,
+    venv_python_path,
+)
 
 RUN_DIR_NAME = ".gamut_run"
 
@@ -104,9 +110,9 @@ def ensure_test_database(repo_root: Path) -> None:
 def ensure_python_env(repo_root: Path) -> None:
     """Synchronize .venv from uv.lock using Python 3.13."""
     _run_checked(
-        ["uv", "sync", "--python", "3.13.18"],
+        ["uv", "sync", "--python", "3.13"],
         repo_root,
-        "Install Python 3.13.18 via `uv python install 3.13.18` and retry.",
+        "Install Python 3.13 via `uv python install 3.13` and retry.",
     )
 
 
@@ -120,9 +126,9 @@ def ensure_frontend_deps(repo_root: Path, *, force: bool = False) -> None:
             print("[frontend] node_modules already synchronized with package-lock.json.")
             return
     _run_checked(
-        ["npm", "ci"],
+        [resolve_npm_executable(), "ci"],
         fe_dir,
-        "Run `cd frontend && npm ci` inside WSL2 Ubuntu (not native Windows).",
+        "Run `cd frontend && npm ci` and verify Node.js >= 20.",
     )
 
 
@@ -136,7 +142,7 @@ def _ensure_app_role(repo_root: Path) -> None:
         return
     import textwrap
 
-    py = repo_root / ".venv" / "bin" / "python"
+    py = venv_python_path(repo_root)
     if not py.is_file():
         return
     code = textwrap.dedent("""
@@ -180,7 +186,7 @@ def seed_database_if_empty(repo_root: Path) -> bool:
     seed_gz = repo_root / "data" / "seed" / "gamut_seed.sql.gz"
     if not seed_gz.is_file():
         return False
-    py = repo_root / ".venv" / "bin" / "python"
+    py = venv_python_path(repo_root)
     if not py.is_file():
         raise RuntimeError(f"Missing virtual environment Python at {py}; run uv sync first.")
 
@@ -316,12 +322,15 @@ def seed_database_if_empty(repo_root: Path) -> bool:
 
 def initialize_database(repo_root: Path) -> None:
     """Verify DB connectivity, run Alembic migrations to head, seed if empty, and sync scanners.lock."""
-    venv_bin = repo_root / ".venv" / "bin"
-    _run_checked([str(venv_bin / "gamut"), "db-ping"], repo_root, "Check .env PostgreSQL settings.")
+    venv_bin = venv_bin_dir(repo_root)
+    ext = ".exe" if os.name == "nt" else ""
+    gamut_bin = str(venv_bin / f"gamut{ext}")
+    alembic_bin = str(venv_bin / f"alembic{ext}")
+    _run_checked([gamut_bin, "db-ping"], repo_root, "Check .env PostgreSQL settings.")
     _ensure_app_role(repo_root)
-    _run_checked([str(venv_bin / "alembic"), "upgrade", "head"], repo_root, "Inspect alembic/versions/.")
+    _run_checked([alembic_bin, "upgrade", "head"], repo_root, "Inspect alembic/versions/.")
     seed_database_if_empty(repo_root)
-    _run_checked([str(venv_bin / "gamut"), "sync-scanners"], repo_root, "Check scanners.lock and truth/.")
+    _run_checked([gamut_bin, "sync-scanners"], repo_root, "Check scanners.lock and truth/.")
 
 
 def _http_ok(url: str, timeout: float = 2.0) -> bool:
@@ -367,6 +376,35 @@ def _atomic_write_text(path: Path, content: str) -> None:
 
 def _find_repo_uvicorn_pids(repo_root: Path, proc_root: Path = Path("/proc")) -> list[int]:
     """Return PIDs of running `uvicorn gamut.api.app:app` processes owned by repo_root."""
+    if os.name == "nt" and proc_root == Path("/proc"):
+        repo_norm = str(repo_root.resolve()).lower()
+        ps_script = (
+            "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and "
+            "$_.CommandLine -match 'uvicorn' -and $_.CommandLine -match 'gamut\\.api\\.app:app' } | "
+            "Select-Object ProcessId, CommandLine | ConvertTo-Json -Compress"
+        )
+        try:
+            proc = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps_script],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            if proc.returncode != 0 or not proc.stdout.strip():
+                return []
+            import json as _json
+
+            data = _json.loads(proc.stdout)
+            rows = data if isinstance(data, list) else [data]
+            pids: list[int] = []
+            for row in rows:
+                pid = int(row.get("ProcessId", 0))
+                cmd = str(row.get("CommandLine", "")).lower()
+                if pid and pid != os.getpid() and repo_norm in cmd:
+                    pids.append(pid)
+            return pids
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return []
     if not proc_root.is_dir():
         return []
     repo_real = str(repo_root.resolve())
@@ -398,10 +436,64 @@ def _find_repo_uvicorn_pids(repo_root: Path, proc_root: Path = Path("/proc")) ->
     return pids
 
 
-def _terminate_pid_gracefully(pid: int, timeout_s: float = 5.0) -> None:
-    """Send SIGTERM to process (or its group if leader) and wait for exit."""
+def _verify_windows_pid_ownership(pid: int, repo_root: Path) -> bool:
+    """Verify via Win32_Process that pid (or its npm child) is a GAMuT process for repo_root."""
+    if pid <= 0:
+        return False
+    repo_norm = str(repo_root.resolve()).lower()
+    ps_script = (
+        f"$q = [System.Collections.Generic.Queue[int]]::new(); $q.Enqueue({int(pid)}); "
+        "$seen = [System.Collections.Generic.HashSet[int]]::new(); "
+        "for ($d = 0; $d -lt 5 -and $q.Count -gt 0; $d++) { "
+        "$n = $q.Count; for ($i = 0; $i -lt $n; $i++) { "
+        "$cur = $q.Dequeue(); if (-not $seen.Add($cur)) { continue }; "
+        "$p = Get-CimInstance Win32_Process -Filter \"ProcessId=$cur\" -EA SilentlyContinue; "
+        "if ($p -and $p.CommandLine) { $p.CommandLine }; "
+        "Get-CimInstance Win32_Process -Filter \"ParentProcessId=$cur\" -EA SilentlyContinue | "
+        "ForEach-Object { $q.Enqueue([int]$_.ProcessId) } } }"
+    )
+    try:
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps_script],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if proc.returncode != 0:
+            return False
+        for line in proc.stdout.splitlines():
+            cmd = line.strip().lower()
+            if not cmd or repo_norm not in cmd:
+                continue
+            is_backend = "uvicorn" in cmd and "gamut.api.app:app" in cmd
+            is_frontend = "vite" in cmd or ("node" in cmd and "frontend" in cmd)
+            if is_backend or is_frontend:
+                return True
+        return False
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _terminate_pid_gracefully(
+    pid: int, timeout_s: float = 5.0, *, repo_root: Path | None = None
+) -> bool:
+    """Terminate a repository-owned process (and its tree) gracefully. Returns True if acted."""
     if not _pid_alive(pid):
-        return
+        return False
+    if os.name == "nt":
+        if repo_root is not None and not _verify_windows_pid_ownership(pid, repo_root):
+            print(
+                f"[services] Refusing to terminate PID {pid}: "
+                "not verified as a GAMuT-owned process for this repository."
+            )
+            return False
+        subprocess.run(
+            ["taskkill", "/PID", str(pid), "/T", "/F"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        return True
     try:
         pgid = os.getpgid(pid)
         if pgid == pid:
@@ -409,11 +501,11 @@ def _terminate_pid_gracefully(pid: int, timeout_s: float = 5.0) -> None:
         else:
             os.kill(pid, signal.SIGTERM)
     except OSError:
-        return
+        return False
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
         if not _pid_alive(pid):
-            return
+            return True
         time.sleep(0.1)
     try:
         pgid = os.getpgid(pid)
@@ -423,6 +515,7 @@ def _terminate_pid_gracefully(pid: int, timeout_s: float = 5.0) -> None:
             os.kill(pid, signal.SIGKILL)
     except OSError:
         pass
+    return True
 
 
 def _current_source_fingerprint(repo_root: Path) -> str | None:
@@ -525,6 +618,25 @@ def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
 
 
 def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            k32 = ctypes.windll.kernel32
+            handle = k32.OpenProcess(0x1000, False, int(pid))
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_ulong()
+                if k32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return code.value == 259
+                return False
+            finally:
+                k32.CloseHandle(handle)
+        except Exception:
+            return False
     try:
         os.kill(pid, 0)
         return True
@@ -606,9 +718,14 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
         be_log = be_log_path.open("ab")
         env = os.environ.copy()
         env.setdefault("GAMUT_AUTO_WORKER", "1")
+        popen_kwargs: dict[str, object] = {}
+        if os.name == "nt":
+            popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
+        else:
+            popen_kwargs["start_new_session"] = True
         proc = subprocess.Popen(
             [
-                str(repo_root / ".venv" / "bin" / "python"),
+                str(venv_python_path(repo_root)),
                 "-m",
                 "uvicorn",
                 "gamut.api.app:app",
@@ -621,7 +738,7 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
             env=env,
             stdout=be_log,
             stderr=subprocess.STDOUT,
-            start_new_session=True,
+            **popen_kwargs,
         )
         _atomic_write_text(be_pid_file, str(proc.pid))
         _atomic_write_text(
@@ -678,12 +795,17 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
             raise RuntimeError("Port 5173 is already in use by another process.")
         fe_log_path = run_dir / "frontend.log"
         fe_log = fe_log_path.open("ab")
+        fe_kwargs: dict[str, object] = {}
+        if os.name == "nt":
+            fe_kwargs["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
+        else:
+            fe_kwargs["start_new_session"] = True
         proc = subprocess.Popen(
-            ["npm", "run", "dev"],
+            [resolve_npm_executable(), "run", "dev"],
             cwd=str(repo_root / "frontend"),
             stdout=fe_log,
             stderr=subprocess.STDOUT,
-            start_new_session=True,
+            **fe_kwargs,
         )
         _atomic_write_text(fe_pid_file, str(proc.pid))
         deadline = time.monotonic() + timeout_s
@@ -714,9 +836,9 @@ def _stop_services_locked(repo_root: Path, run_dir: Path, *, with_db: bool = Fal
         pid_file = run_dir / f"{name}.pid"
         pid = _read_pid(pid_file)
         if pid is not None:
-            _terminate_pid_gracefully(pid)
-            stopped_pids.add(pid)
-            print(f"[services] Stopped {name} (PID {pid})")
+            if _terminate_pid_gracefully(pid, repo_root=repo_root):
+                stopped_pids.add(pid)
+                print(f"[services] Stopped {name} (PID {pid})")
         if pid_file.exists():
             pid_file.unlink()
     meta_file = run_dir / "backend.meta.json"

@@ -12,7 +12,13 @@ REPO_ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from setup_lib.checks import ensure_env_file, run_doctor  # noqa: E402
+from setup_lib.checks import (  # noqa: E402  # noqa: E402
+    detect_platform_mode,
+    ensure_env_file,
+    read_env_map,
+    run_doctor,
+    venv_python_path,
+)
 from setup_lib.scanners import (  # noqa: E402
     ensure_semgrep_rules,
     evaluate_scanner_status,
@@ -59,7 +65,7 @@ def cmd_verify_scanners(repo_root: Path) -> int:
             f"[{'OK' if ok else 'FAIL'}] {st.name} ({st.version}) tag={st.image_tag} "
             f"status={st.status} local_id={st.local_image_id or 'none'}"
         )
-    if (repo_root / ".venv" / "bin" / "python").is_file():
+    if venv_python_path(repo_root).is_file():
         try:
             ensure_semgrep_rules(repo_root)
         except RuntimeError as exc:
@@ -68,31 +74,65 @@ def cmd_verify_scanners(repo_root: Path) -> int:
     return 1 if failed else 0
 
 
-def cmd_setup(repo_root: Path, *, rebuild_scanners: bool = False, skip_scanners: bool = False) -> int:
+def _validate_ai_config(repo_root: Path) -> str:
+    env = read_env_map(repo_root / ".env")
+    provider = (env.get("GAMUT_AI_PROVIDER") or "none").strip().lower()
+    has_key = bool((env.get("GAMUT_AI_API_KEY") or "").strip())
+    fallback = (env.get("GAMUT_AI_FALLBACK_PROVIDER") or "").strip().lower()
+    if provider == "gemini" and has_key:
+        return f"configured (primary=gemini, fallback={fallback or 'none'})"
+    if provider in {"ollama"} or fallback == "ollama":
+        return f"local_or_fallback (primary={provider}, fallback={fallback or 'none'})"
+    return (
+        "optional_unconfigured (core benchmark/dashboard ready; deterministic AI fallback active)"
+    )
+
+
+def cmd_setup(
+    repo_root: Path, *, rebuild_scanners: bool = False, skip_scanners: bool = False
+) -> int:
+    mode = detect_platform_mode()
+    launcher = ".\\gamut.ps1" if mode == "windows_native" else "./gamut.sh"
+    print(f"[Phase 1/13] Platform detection: {mode}")
+    print("[Phase 2/13] Prerequisite validation:")
     if cmd_doctor(repo_root) != 0:
         print("\nSetup aborted: resolve prerequisite check failures above.", file=sys.stderr)
         return 1
-    _, created = ensure_env_file(repo_root)
-    print(f"[env] {'.env created from .env.example (chmod 600)' if created else 'Existing .env preserved'}")
+    print("[Phase 3/13] Runtime provisioning: verified")
+    print("[Phase 4/13] Backend dependency installation:")
     ensure_python_env(repo_root)
+    print("[Phase 5/13] Frontend dependency installation:")
     ensure_frontend_deps(repo_root)
+    print("[Phase 6/13] Environment configuration:")
+    _, created = ensure_env_file(repo_root)
+    print(f"[env] {'.env created from .env.example' if created else 'Existing .env preserved'}")
+    print("[Phase 7/13] Container infrastructure readiness: Docker & Compose ready")
+    print("[Phase 8/13] PostgreSQL provisioning:")
     wait_for_postgres(repo_root)
     ensure_test_database(repo_root)
+    print("[Phase 9/13] Safe database initialization:")
     initialize_database(repo_root)
     if not skip_scanners:
+        print("[Phase 10/13] Eight-scanner provisioning:")
         provision_scanners(repo_root, rebuild=rebuild_scanners)
         ensure_semgrep_rules(repo_root)
+    else:
+        print("[Phase 10/13] Eight-scanner provisioning: SKIPPED (--skip-scanners)")
+    print(f"[Phase 11/13] AI configuration validation: {_validate_ai_config(repo_root)}")
+    print("[Phase 12/13] Runtime verification:")
     info = get_backend_runtime_info(repo_root)
     if info["http_ok"] and info["stale"]:
         print(
             f"[warn] Stale backend/worker detected on :8000 ({info['stale_reason']}). "
-            "Run `./gamut.sh start` (or `./gamut.sh stop && ./gamut.sh start`) to reload updated code."
+            f"Run `{launcher} start` (or `{launcher} stop && {launcher} start`) to reload."
         )
-    print("[setup] GAMuT setup complete.")
+    print("[Phase 13/13] Final readiness summary: GAMuT setup complete.")
     return 0
 
 
 def cmd_start(repo_root: Path, *, skip_scanners: bool = False) -> int:
+    mode = detect_platform_mode()
+    launcher = ".\\gamut.ps1" if mode == "windows_native" else "./gamut.sh"
     rc = cmd_setup(repo_root, skip_scanners=skip_scanners)
     if rc != 0:
         return rc
@@ -101,7 +141,7 @@ def cmd_start(repo_root: Path, *, skip_scanners: bool = False) -> int:
     print("  Dashboard UI : http://127.0.0.1:5173")
     print("  Backend API  : http://127.0.0.1:8000/docs")
     print("  Health Check : http://127.0.0.1:8000/api/v1/health")
-    print("  Stop Command : ./gamut.sh stop")
+    print(f"  Stop Command : {launcher} stop")
     return 0
 
 

@@ -48,6 +48,26 @@ def _run_version(cmd: list[str]) -> tuple[bool, str]:
         return False, str(exc)
 
 
+def venv_bin_dir(repo_root: Path) -> Path:
+    """Return the platform-appropriate virtual environment executable directory."""
+    if os.name == "nt":
+        return repo_root / ".venv" / "Scripts"
+    return repo_root / ".venv" / "bin"
+
+
+def venv_python_path(repo_root: Path) -> Path:
+    """Return the platform-appropriate virtual environment Python executable."""
+    exe = "python.exe" if os.name == "nt" else "python"
+    return venv_bin_dir(repo_root) / exe
+
+
+def resolve_npm_executable() -> str:
+    """Resolve npm executable across POSIX and Windows (npm.cmd)."""
+    if os.name == "nt":
+        return shutil.which("npm.cmd") or shutil.which("npm") or "npm.cmd"
+    return shutil.which("npm") or "npm"
+
+
 def check_port_open(host: str, port: int, timeout: float = 0.5) -> bool:
     """Return True if a TCP service is currently listening on host:port."""
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -59,13 +79,23 @@ def run_doctor(repo_root: Path) -> list[CheckResult]:
     """Run all prerequisite and environment checks without modifying state."""
     results: list[CheckResult] = []
     mode = detect_platform_mode()
-    if mode == "windows_native":
+    arch = platform.machine().lower()
+    supported_arch = arch in {"x86_64", "amd64"}
+    if not supported_arch:
         results.append(
             CheckResult(
                 "platform",
                 False,
-                "Running on native Windows (unsupported for Vite Linux Rollup & Linux scanner containers).",
-                "Run `powershell -ExecutionPolicy Bypass -File .\\gamut.ps1 setup` or run inside WSL2 Ubuntu.",
+                f"Unsupported CPU architecture '{arch}' on {mode}; pinned scanner images require x86_64/amd64.",
+                "Run on an x86_64/amd64 Windows or Ubuntu host.",
+            )
+        )
+    elif mode == "windows_native":
+        results.append(
+            CheckResult(
+                "platform",
+                True,
+                f"Verified native Windows environment ({arch})",
             )
         )
     elif is_mnt_c_path(repo_root):
@@ -74,13 +104,13 @@ def run_doctor(repo_root: Path) -> list[CheckResult]:
                 "platform",
                 False,
                 f"Repository is under Windows mount {repo_root}; Docker bind-mounts and npm ci degrade on /mnt/c.",
-                "Clone into the WSL2 Linux filesystem (e.g., ~/gamut).",
+                "Clone into the WSL2 Linux filesystem (e.g., ~/gamut) or run .\\gamut.ps1 from native Windows.",
             )
         )
     else:
-        results.append(CheckResult("platform", True, f"Verified Linux/WSL2 environment ({mode})"))
+        results.append(CheckResult("platform", True, f"Verified Linux/WSL2 environment ({mode}, {arch})"))
 
-    venv_py = repo_root / ".venv" / "bin" / "python"
+    venv_py = venv_python_path(repo_root)
     if venv_py.is_file():
         py_ok, py_ver = _run_version([str(venv_py), "--version"])
         py_ok = py_ok and "3.13." in py_ver
@@ -92,8 +122,8 @@ def run_doctor(repo_root: Path) -> list[CheckResult]:
         CheckResult(
             "python",
             py_ok,
-            py_ver if py_ok else f"Python 3.13 not found (system python3 is {platform.python_version()})",
-            "" if py_ok else "Install Python 3.13.18 via `uv python install 3.13.18`.",
+            py_ver if py_ok else f"Python 3.13 not found (current Python is {platform.python_version()})",
+            "" if py_ok else "Install Python 3.13 via `uv python install 3.13`.",
         )
     )
 
@@ -110,36 +140,52 @@ def run_doctor(repo_root: Path) -> list[CheckResult]:
 
     node_path = shutil.which("node")
     ok, node_ver = _run_version(["node", "--version"]) if node_path else (False, "not found")
-    node_major_ok = ok and node_ver.lstrip("v").split(".")[0].isdigit() and int(node_ver.lstrip("v").split(".")[0]) >= 20
+    node_major_ok = (
+        ok
+        and node_ver.lstrip("v").split(".")[0].isdigit()
+        and int(node_ver.lstrip("v").split(".")[0]) >= 20
+    )
     results.append(
         CheckResult(
             "node",
             node_major_ok,
             node_ver,
-            "" if node_major_ok else "Install Node.js v22.x inside WSL2 Ubuntu.",
+            "" if node_major_ok else "Install Node.js >= 20 LTS (v22 LTS or v24 LTS recommended).",
         )
     )
 
-    npm_path = shutil.which("npm")
-    ok, npm_ver = _run_version(["npm", "--version"]) if npm_path else (False, "not found")
+    npm_cmd = resolve_npm_executable()
+    npm_path = shutil.which(npm_cmd)
+    ok, npm_ver = _run_version([npm_cmd, "--version"]) if npm_path else (False, "not found")
     results.append(
         CheckResult(
             "npm",
             ok,
             f"npm {npm_ver}" if ok else "not found",
-            "" if ok else "Install npm alongside Node.js v22.x inside WSL2 Ubuntu.",
+            "" if ok else "Install npm alongside Node.js >= 20 LTS.",
         )
     )
 
-    docker_ok, docker_ver = _run_version(["docker", "info", "--format", "{{.ServerVersion}}"])
-    results.append(
-        CheckResult(
-            "docker",
-            docker_ok,
-            f"Docker daemon {docker_ver}" if docker_ok else f"Docker unavailable ({docker_ver})",
-            "" if docker_ok else "Start Docker Desktop and enable WSL2 integration for your Ubuntu distro.",
+    docker_ok, docker_ver = _run_version(["docker", "info", "--format", "{{.ServerVersion}} ({{.OSType}})"])
+    linux_containers_ok = docker_ok and "(linux)" in docker_ver.lower()
+    if mode == "windows_native" and docker_ok and not linux_containers_ok:
+        results.append(
+            CheckResult(
+                "docker",
+                False,
+                f"Docker daemon {docker_ver} is not in Linux container mode",
+                "Switch Docker Desktop to Linux containers.",
+            )
         )
-    )
+    else:
+        results.append(
+            CheckResult(
+                "docker",
+                docker_ok,
+                f"Docker daemon {docker_ver}" if docker_ok else f"Docker unavailable ({docker_ver})",
+                "" if docker_ok else "Start Docker Engine / Docker Desktop (Linux containers).",
+            )
+        )
 
     comp_ok, comp_ver = _run_version(["docker", "compose", "version"])
     results.append(
@@ -152,12 +198,13 @@ def run_doctor(repo_root: Path) -> list[CheckResult]:
     )
 
     env_path = repo_root / ".env"
+    setup_cmd = ".\\gamut.ps1 setup" if mode == "windows_native" else "./gamut.sh setup"
     results.append(
         CheckResult(
             "env_file",
             env_path.is_file(),
             ".env present" if env_path.is_file() else ".env not yet created (will be generated from .env.example on setup)",
-            "" if env_path.is_file() else "Run `./gamut.sh setup` or `cp .env.example .env`.",
+            "" if env_path.is_file() else f"Run `{setup_cmd}` or copy `.env.example` to `.env`.",
         )
     )
     return results

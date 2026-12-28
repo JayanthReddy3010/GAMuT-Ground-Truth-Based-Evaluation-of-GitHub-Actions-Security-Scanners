@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+from setup_lib.checks import venv_python_path
+
 
 @dataclass(frozen=True)
 class ScannerImageStatus:
@@ -138,10 +140,10 @@ def provision_scanners(repo_root: Path, *, rebuild: bool = False) -> list[Scanne
 
 def ensure_semgrep_rules(repo_root: Path) -> None:
     """Fetch and SHA-256 verify the pinned 27 Semgrep rules via scripts/fetch_semgrep_rules.py."""
-    py = repo_root / ".venv" / "bin" / "python"
+    py = venv_python_path(repo_root)
     script = repo_root / "scripts" / "fetch_semgrep_rules.py"
     proc = subprocess.run([str(py), str(script)], cwd=str(repo_root))
     if proc.returncode != 0:
         raise RuntimeError(
-            "Semgrep rule fetch/verification failed. Retry: .venv/bin/python scripts/fetch_semgrep_rules.py"
+            f"Semgrep rule fetch/verification failed. Retry: {py} scripts/fetch_semgrep_rules.py"
         )
