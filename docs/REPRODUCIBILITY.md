@@ -1,57 +1,55 @@
-# GAMuT — Reproducibility Guide
+# GAMuT Reproducibility Guide
 
-**Repository:** `/home/gjaya/gamut`
-**Date:** 2026-12-15
-
----
-
-## 1. Environment & Dependencies
-
-- **OS:** Linux / WSL2 Ubuntu (verified on Ubuntu 26.04 under Windows 11)
-- **Python:** `3.13.18` in `.venv/` (`pyproject.toml`, `uv.lock`)
-- **Node.js / npm:** `v22.22.1` / `9.2.0` (`frontend/package.json`, `frontend/package-lock.json`)
-- **Database:** PostgreSQL 16 in Docker (`docker-compose.yml`, container `gamut-postgres` on `127.0.0.1:5433`)
-- **Scanners:** 8 pinned Docker images (`scanners.lock`), vendored Semgrep rules (`data/semgrep_rules/`), capability matrix (`truth/capability.yaml`), rule mappings (`truth/mappings/*.yaml`)
+**Purpose:** Explains GAMuT's pinned software locks, scientific datasets, raw execution evidence, hash verification, and verified reproducibility boundaries.
 
 ---
 
-## 2. Setup, Configuration & Database Selection
+## 1. Pinned Lockfiles & Canonical Checkpoint
 
-1. Copy `.env.example` to `.env` (`chmod 600 .env`) and set `POSTGRES_PASSWORD` and `GAMUT_APP_PASSWORD` (never commit `.env`). Optional AI: set `GAMUT_AI_PROVIDER`, `GAMUT_AI_MODEL`, `GAMUT_AI_API_KEY`.
-2. Start PostgreSQL:
-   ```bash
-   docker compose up -d
-   docker exec gamut-postgres pg_isready -U gamut -d gamut
-   ```
-3. **Database Isolation Safety:**
-   - **Production/benchmark DB:** `gamut` (live Alembic revision `e5f6a7b8c9d0` — `b2e4c19a7f01` + isolated Step 5 `ai_advisory_assessment` table; Phase 8 migrations `c3f9a12d4e80`/`d4a1b2c3e5f6` intentionally unapplied).
-   - **Test DB:** `gamut_test` (Alembic `head` = `f1a2b3c4d5e6` mergepoint). `tests/conftest.py` enforces `POSTGRES_DB=gamut_test`, `GAMUT_APP_USER=gamut_app_test`, and refuses `TRUNCATE` unless `current_database() == 'gamut_test'`.
+| Artifact | Purpose | Verified SHA-256 |
+|---|---|---|
+| [`uv.lock`](../uv.lock) | Locked Python `>=3.13,<3.14` dependencies | `dce637f28cccd268f77b24f2d4490b733d285baff310a084c240391211068bc9` |
+| [`frontend/package-lock.json`](../frontend/package-lock.json) | Locked React/Vite/TypeScript/Playwright dependencies (`lockfileVersion: 3`) | `02a61c0eb37013d85040522efab2ca1fe2ae46146ec99ea2cef60c6a918d40e0` |
+| [`scanners.lock`](../scanners.lock) | Pinned 8 scanner versions, binary/image digests, and Semgrep rule pin | `0084ea4dd42bbf870ee82da2e4fe37a5b83a326e2db0cd51d7c5c58ad7ac0d81` |
+| [`data/seed/gamut_seed.sql.gz`](../data/seed/gamut_seed.sql.gz) | Canonical PostgreSQL seed (`3,509,297` bytes) | `697b817712ca472d94024c1204edac0e091b3f5fad49b8244481d15c48962725` |
 
----
-
-## 3. Verified Commands & Expected Outputs
-
-| Check | Verified Command | Observed Output |
-| --- | --- | --- |
-| DB connectivity | `.venv/bin/gamut db-ping` | `Connected: PostgreSQL 16...` |
-| Non-Docker full pytest (`gamut_test`) | `.venv/bin/pytest tests/ --ignore=tests/test_phase1_probes.py --ignore=tests/test_phase3_real_scanners.py -k 'not docker' -q` | `157 passed, 2 deselected` (last full run after worker fix) |
-| Part B + Step 3/5 + GAP-02 + Gemini pytest (`gamut_test`) | `.venv/bin/pytest tests/test_phase5_part_b.py tests/test_part_b_expansion_prep.py tests/test_part_b_step3_import.py tests/test_gap02_licence_verification.py tests/test_step5_ai_advisory_storage_and_sampling.py tests/test_gemini_provider.py -q` | `29 passed, 2 warnings in 8.39s` |
-| Frontend TypeScript + Vite build | `cd frontend && npm run build` | `✓ 41 modules transformed ... ✓ built in 594ms` |
-| Playwright E2E CLI (`GAP-03`) | `cd frontend && npm run test:e2e` | `1 passed (2.5s)` |
-| Start backend (with auto-worker) | `.venv/bin/uvicorn gamut.api.app:create_app --factory --host 127.0.0.1 --port 8000` | Listening on `http://127.0.0.1:8000` |
-| Start frontend | `cd frontend && npm run dev -- --host 127.0.0.1 --port 5173` | Listening on `http://127.0.0.1:5173` |
-
-*(Docker probe/scanner tests `tests/test_phase1_probes.py` and `tests/test_phase3_real_scanners.py` were not run in the batch suite; real Docker execution was verified directly in `Experiment #21` and the `actionlint` Lab E2E check.)*
+At the R4/R5 repository checkpoint (`36,901` tracked files, `128,924,950` bytes total), the repository includes `32,809` raw scanner execution evidence files under `data/runs/` (largest scientific manifest: `data/corpus/manifests/part_b_step4_exp21_execution_manifest.json` at `2,484,304` bytes).
 
 ---
 
-## 4. Protected Artifacts & Key Evidence Locations
+## 2. Scientific Directories Included in the Repository
 
-- **Protected SHA-256 Hashes:**
-  - `scanners.lock`: `0084ea4dd42bbf870ee82da2e4fe37a5b83a326e2db0cd51d7c5c58ad7ac0d81`
-  - `truth/capability.yaml`: `6870829e194510c77c5536599dcabddfb962a69a8335daeffdaf63526361520d`
-  - `data/bases/part_a_manifest.json`: `9eef8358da35a71a3041305ab7f45af930e3851ecaf8bb5ef8f39ae956789926`
-  - `data/bases/part_a_v2_manifest.json`: `c0f6671e92d9b5c17c25dc36226a06d08f37490b651ffd294798aa9ffcae2d8b`
-  - `results/part_a_v2_metrics_e2.json`: `a13342d5c6c7e05ccbb4ffe50c22175fc2d69c23e0dd288f26de9a2ee730be4c`
-- **Seeds & Manifests:** Part A audit seed `42` (`data/audit/part_a_v2_audit_sample.json`); Part B AI advisory seed `42` (`data/corpus/manifests/part_b_step5_sampling_register_seed42.json`); `Experiment #21` manifest (`data/corpus/manifests/part_b_step4_exp21_execution_manifest.json`).
-- **Known Non-Reproducible External Dependencies:** Unauthenticated GitHub API rate limits (`60/hr`, leaving `320/388` repos unverified in `GAP-02`), external LLM non-determinism & `HTTP 429`/`503` limits (`81/180` failed in Step 5), and local Docker daemon image availability.
+- `truth/`: Capability matrix (`capability.yaml`) and human-verified `rule_mappings/`.
+- `data/bases/`: Part A base workflow manifests (`part_a_manifest.json`, `part_a_v2_manifest.json`).
+- `data/cases/` & `data/cases_v2/`: `(original, hardened, mutant, twin)` workflow triplets.
+- `data/corpus/`: Licence-verified Part B real-world workflows and batch manifests.
+- `data/audit/`: Ground-truth audit sample artifacts.
+- `data/lab/`: Baseline Interactive Lab case variants.
+- `data/probes/`: Synthetic offline scanner validation probes.
+- `data/runs/`: Content-addressed raw scanner outputs (`stdout.txt`, `stderr.txt`, `result.json`, `metadata.json` under `<sha256>/`, plus `part_a_v2/`, `part_b/`, `exp_15/`, `exp_16/`). Runtime `.log` files and ephemeral `data/uploads/` are excluded by `.gitignore`.
+- `results/`: Exported Part A/B metrics, validation, and inventory JSONs.
+
+---
+
+## 3. Verifying Raw Evidence & Seed Integrity
+
+```bash
+# 1. Verify seed archive integrity
+gzip -t data/seed/gamut_seed.sql.gz
+sha256sum data/seed/gamut_seed.sql.gz scanners.lock uv.lock frontend/package-lock.json
+
+# 2. Verify all 8 scanner container identities and Semgrep rules
+./gamut.sh verify-scanners   # or .\gamut.ps1 verify-scanners on Windows
+```
+
+Raw evidence hashes are computed by `src/gamut/runs/evidence.py` (`verify_evidence_hash`):
+- When `result.json` exists, `raw_output_hash = SHA-256(result.json bytes)`.
+- Otherwise, `raw_output_hash = SHA-256(stdout.txt + "\n---STDERR---\n" + stderr.txt)`.
+All `3,604` distinct `raw_output_hash` / `batch_raw_output_hash` references in the restored canonical seed resolve 100% (`0` missing) against `data/runs/`.
+
+---
+
+## 4. Reproducibility Scope & Verified Boundaries
+
+- **Verified:** Clean-clone bootstrap, isolated blank-database Alembic migration and seed restoration, idempotent re-setup, all-8-scanner identity verification, and Interactive Lab `zizmor` execution on both Ubuntu and native Windows; plus 8-scanner real-container execution (`test_phase3_real_scanners.py`), 90-test backend regression suite, frontend TypeScript/production build, and Playwright E2E on Ubuntu.
+- **Environmental Limitations:** Pristine-OS installation (host lacking Python/`uv`/Node/Docker), cold Docker installation, cold scanner image builds from an empty Docker daemon, and live external AI provider execution were not executed in clean-clone verification. Cross-platform bit-for-bit identity of newly generated scanner stdout/stderr timestamps is not assumed; historical evidence is preserved verbatim in `data/runs/`.

@@ -1,115 +1,114 @@
-# GAMuT Setup Guide
+# GAMuT Setup & Operations Guide
 
-## Quick Start (Single-Command Launcher)
+**Audience:** Users and researchers installing, starting, verifying, or stopping GAMuT locally.
+**Scope:** Native Windows PowerShell (`gamut.ps1`) and native Ubuntu Bash (`gamut.sh`) lifecycles backed by `scripts/gamut_dev.py` and `scripts/setup_lib/`.
 
-- **WSL2 Ubuntu / Linux:** `./gamut.sh start` (runs prerequisite checks, `.env` creation, `uv sync`, `npm ci`, PostgreSQL startup + migrations, all 8 scanner image builds/checks, Semgrep rule fetch/verification, and starts backend `:8000` + frontend `:5173`).
-- **Windows PowerShell (delegating into WSL2 Ubuntu):** `.\gamut.ps1 start` (native Windows without WSL2 is unsupported).
-- **Subcommands:** `./gamut.sh doctor`, `./gamut.sh setup`, `./gamut.sh start`, `./gamut.sh stop [--with-db]`, `./gamut.sh status`, `./gamut.sh verify-scanners`, `./gamut.sh reset --yes-destroy-data`.
+---
 
-## 1. Prerequisites
+## 1. Platform & Hardware Requirements
 
-- **OS:** Windows 11 with **WSL2 Ubuntu** (store the repository on the WSL filesystem, e.g. `~/gamut`, to avoid Windows path/bind-mount issues) or native Linux (`linux/amd64` for scanner images).
-- **Python:** `>=3.13,<3.14` (verified on `3.13.18`) + [`uv`](https://docs.astral.sh/uv/).
-- **Node.js & npm:** Node `v22.x` (verified on `v22.22.1`) and npm `9.x+`.
-- **Docker:** Docker Desktop with WSL2 integration (verified on Docker `29.8.2` + Docker Compose).
-- **Git:** `2.x+`.
+- **Supported CPU Architecture:** `x86_64` / `amd64` only. `ARM64` is currently unsupported because pinned scanner images in `scanners.lock` target `linux/amd64`.
+- **Supported Operating Systems:**
+  - **Windows (`x64`):** Native PowerShell (`5.1+`) on an NTFS filesystem with **Docker Desktop** running in **Linux containers** mode. Does **not** require manually opening Ubuntu or operating WSL2.
+  - **Ubuntu (`x86_64`):** Native Bash on Ubuntu (or WSL2 Ubuntu on a Linux filesystem such as `~/gamut`; avoid `/mnt/c` paths inside WSL2 because Docker bind-mounts and `npm ci` degrade across DrvFs).
+- **Network Access:** First-time setup requires internet access to download missing runtimes, Python packages (`uv.lock`), frontend packages (`frontend/package-lock.json`), PostgreSQL container image (`pgvector/pgvector:pg16`), scanner base layers/binaries, and pinned Semgrep rules. Once provisioned, scanner execution runs offline (`--network=none`).
 
-Verify installed versions:
+---
 
-```bash
-python3 --version
-uv --version
-node --version
-npm --version
-docker --version
-git --version
+## 2. Runtime Compatibility & Automatic Provisioning
+
+| Dependency | Requirement | Ubuntu (`./gamut.sh`) | Windows (`.\gamut.ps1`) |
+|---|---|---|---|
+| **Python** | `>=3.13,<3.14` (`pyproject.toml`) | `uv python install 3.13` (tested `3.13.18`) | `winget` `Python.Python.3.13` (tested `3.13.2`) |
+| **uv** | `uv.lock` v1 | Official `https://astral.sh/uv/install.sh` (tested `0.13.13`) | `winget` `astral-sh.uv` or `pip install --user uv` (tested `0.11.25`) |
+| **Node.js** | Major `>= 20` (`package-lock.json` v3) | NodeSource `22.x` LTS via `sudo` apt (tested `v22.22.1`) | `winget` `OpenJS.NodeJS.LTS` (tested `v24.18.0`) |
+| **npm** | Bundled with Node (`>= 7`) | Bundled (tested `9.2.0`) | Bundled (tested `11.16.0`) |
+| **Docker & Compose** | Linux containers + `docker compose` v2 | `docker.io docker-compose-v2` (or Docker CE official apt repo fallback) via `sudo` | `Docker.DockerDesktop` via `winget` if elevated; otherwise instructs user |
+| **PostgreSQL** | `pgvector/pgvector:pg16` | Started via `docker compose up -d` (`127.0.0.1:5433`) | Started via `docker compose up -d` (`127.0.0.1:5433`) |
+
+> **Verification Boundary Note:** Clean-clone bootstrap, isolated database restoration, and runtime execution have been verified on both Ubuntu and native Windows where host prerequisites (Python, `uv`, Node.js, Docker) were already present. Pristine-OS installation from a machine completely lacking Docker, Python, `uv`, and Node.js has not yet been executed in a bare VM.
+
+---
+
+## 3. Windows (Native PowerShell)
+
+Run commands from the repository root in an ordinary Windows PowerShell window (never from a `\\wsl$` UNC path):
+
+```powershell
+# 1. Inspect prerequisites without modifying state
+.\gamut.ps1 doctor
+
+# 2. First-time setup (13 phases: deps, .env, PostgreSQL, migrations, seed, 8 scanners, Semgrep rules)
+.\gamut.ps1 setup
+
+# 3. Start backend (:8000, embedded worker) and frontend (:5173)
+.\gamut.ps1 start
+
+# 4. Check service, worker, and scanner status
+.\gamut.ps1 status
+
+# 5. Verify all 8 scanner images and Semgrep rules
+.\gamut.ps1 verify-scanners
+
+# 6. Stop GAMuT-owned backend and frontend processes (preserves PostgreSQL container & data)
+.\gamut.ps1 stop
 ```
 
-## 2. Clone & Environment Setup
+### Windows-Specific Behavior
+- **Administrator & Reboot Requirements:** Installing `Docker.DockerDesktop` via `winget` requires an elevated (Administrator) PowerShell session and may require enabling WSL2/Hyper-V virtualization and rebooting. If Docker Desktop is not running or is set to Windows containers, `.\gamut.ps1` records `.gamut_run/setup_state.json` and exits with actionable instructions so you can switch Docker Desktop to Linux containers and re-run `.\gamut.ps1 setup`.
+- **Safe Process Ownership:** `.\gamut.ps1 stop` verifies `Win32_Process.CommandLine` ownership up to 5 process-tree levels (covering `cmd.exe -> npm.cmd -> node/vite.js`) before terminating GAMuT-owned PIDs via `taskkill /PID <pid> /T /F`. Foreign or ambiguous PIDs are never terminated.
+
+---
+
+## 4. Ubuntu / Linux (Native Bash)
 
 ```bash
-git clone <REPOSITORY_URL> gamut
-cd gamut
-cp .env.example .env
-chmod 600 .env
-# Edit .env and set POSTGRES_PASSWORD and GAMUT_APP_PASSWORD
+# 1. Inspect prerequisites without modifying state
+./gamut.sh doctor
+
+# 2. First-time setup (prompts for sudo only if apt packages or Docker Engine are missing)
+./gamut.sh setup
+
+# 3. Start backend (:8000, embedded worker) and frontend (:5173)
+./gamut.sh start
+
+# 4. Check service, worker, and scanner status
+./gamut.sh status
+
+# 5. Verify all 8 scanner images and Semgrep rules
+./gamut.sh verify-scanners
+
+# 6. Stop GAMuT-owned backend and frontend processes (preserves PostgreSQL container & data)
+./gamut.sh stop
 ```
 
-## 3. PostgreSQL & Migrations
+### Ubuntu-Specific Behavior
+- **Docker Service & Group Membership:** If `docker` is missing, `./gamut.sh` installs `docker.io docker-compose-v2` (falling back to Docker's official GPG-signed apt repository if unavailable), preserves existing Docker Engine installs when only Compose v2 is missing, runs `sudo systemctl enable --now docker`, and adds `$USER` to the `docker` group if daemon access is denied (disclosing that `docker` group membership grants root-equivalent container access and instructing you to log out/back in or run `newgrp docker` before resuming `./gamut.sh setup`).
+- **Port & Stale Process Handling:** Before starting services, `scripts/setup_lib/services.py` checks `127.0.0.1:8000` (`/api/v1/health`) and `127.0.0.1:5173`. Unrelated foreign processes occupying `:8000` or `:5173` cause startup to abort safely without killing them. Stale GAMuT-owned backend processes (commit or `source_fingerprint` mismatch, or dead embedded worker) are restarted automatically.
 
-See [DATABASE_SETUP.md](DATABASE_SETUP.md) for full details:
+---
 
-```bash
-docker compose up -d
-docker exec gamut-postgres pg_isready -U gamut -d gamut
-docker exec -i gamut-postgres psql -U gamut -d gamut -c "CREATE DATABASE gamut_test;"
-```
+## 5. Lifecycle Commands & Verified Flags
 
-## 4. Backend Setup
+All commands and flags are parsed by `scripts/gamut_dev.py`:
 
-```bash
-uv sync --python 3.13.18
-.venv/bin/gamut db-ping
-.venv/bin/alembic upgrade head
-.venv/bin/gamut sync-scanners
-# Optional: populate Stage D retrieval index (add --no-embeddings if Ollama is unavailable)
-.venv/bin/gamut ai-index --no-embeddings
-```
+| Command | Supported Flags | Behavior |
+|---|---|---|
+| `doctor` | *(none)* | Read-only check of platform/arch, Python 3.13, `uv`, Node.js `>=20`, `npm`, Docker (Linux containers), Docker Compose v2, and `.env`. |
+| `setup` | `--skip-scanners`, `--rebuild-scanners` | Runs the 13-phase idempotent setup (`ensure_env_file`, `uv sync --python 3.13`, `npm ci`, `docker compose up -d`, `alembic upgrade head`, `sync-scanners`, canonical seed restore if empty, 8-scanner verification, AI config check). |
+| `start` | `--skip-scanners` | Runs `setup` if needed, then starts FastAPI (`127.0.0.1:8000`, `GAMUT_AUTO_WORKER=1`) and Vite (`127.0.0.1:5173`). Repeated `start` reuses healthy existing processes. |
+| `status` | *(none)* | Reports Backend (`:8000`), embedded Worker, Frontend (`:5173`), and 8-scanner verification status. |
+| `verify-scanners` | *(none)* | Verifies all 8 scanner Docker image identities against `scanners.lock` and checks Semgrep rule integrity. |
+| `stop` | `--with-db` | Stops GAMuT-owned frontend and backend/worker processes. With `--with-db`, also runs `docker compose stop` on `gamut-postgres` (preserving the `gamut_pgdata` volume). |
+| `reset` | `--yes-destroy-data`, `--force` | **DESTRUCTIVE:** Stops services and runs `docker compose down -v`, permanently deleting the local `gamut_pgdata` PostgreSQL volume. Requires `--yes-destroy-data` and interactive `'RESET'` confirmation unless `--force` is also passed. |
 
-### Stage D Retrieval Indexing & Optional Local Embeddings
+> **Warning:** Never run `reset` against a database containing research or Lab results you wish to keep.
 
-- **Allowlisted sources:** `README.md`, `docs/*.md` (excluding internal `STAGE_*.md` reports), UI `FEATURE_REGISTRY`, scanner capabilities, and approved non-upload Part A/Part B/Lab workflow, case, and finding summaries. Upload workflows and unknown provenance are excluded.
-- **Idempotency & stale cleanup:** Re-running `.venv/bin/gamut ai-index` skips unchanged chunks (via SHA-256 `content_hash`), updates modified chunks, and marks removed chunks inactive (`active = false`).
-- **Lexical-only indexing (no Ollama required):** `.venv/bin/gamut ai-index --no-embeddings` skips embedding calls and populates PostgreSQL native full-text search (`search_tsv` + GIN index).
-- **Skipping DB-derived summaries:** `.venv/bin/gamut ai-index --no-db --no-embeddings` skips workflow/case/finding summaries while still writing documentation and feature chunks to PostgreSQL (PostgreSQL connectivity is still required).
-- **Optional local Ollama semantic embeddings:** By default, `GAMuT` checks `http://127.0.0.1:11434` for `GAMUT_AI_EMBED_MODEL` (default `nomic-embed-text`; hybrid setup uses `bge-m3` with 1024 dimensions). GAMuT never downloads models automatically and never falls back to external/paid embedding APIs. If you want local vector embeddings, install Ollama manually, pull your embedding/fallback models (e.g., `ollama pull bge-m3` and `ollama pull qwen2.5:3b`), verify `curl -s http://127.0.0.1:11434/api/tags`, and run `.venv/bin/gamut ai-index`. When Ollama is unavailable, retrieval degrades honestly to lexical FTS + exact lookup.
+---
 
-### Stage E Session-Scoped Uploads & Multimodal Analysis
+## 6. Related Documentation
 
-- **Supported formats:** `.yaml`, `.yml`, `.json`, `.sarif`, `.md`, `.markdown`, `.txt`, `.log`, `.pdf` (text extraction via `pypdf`; OCR is not enabled), and `.png`, `.jpg`, `.jpeg`, `.webp` images.
-- **Session isolation & lifecycle:** Assistant uploads are stored temporarily under `.gamut_run/ai_uploads/<session_token>` and indexed in `public.ai_upload_chunk` (isolated from `public.ai_retrieval_chunk` and all benchmark tables). Deleting an item or clearing the conversation removes disk bytes, DB chunks, and metadata; closing the tab sends a best-effort `sendBeacon` cleanup to `/api/v1/ai/uploads/sessions/expire`, and any remaining sessions are purged lazily after `GAMUT_UPLOAD_SESSION_TTL_MINUTES` (default 120 minutes).
-- **Local-first & external consent:** Local Ollama vision/text models process uploads without external transmission. If an external provider (`gemini` or non-local `openai_compatible`) is configured, the assistant blocks transmission unless `external_consent=true` is explicitly selected in the composer.
-
-Start the FastAPI backend:
-
-```bash
-.venv/bin/python -m uvicorn gamut.api.app:app --host 127.0.0.1 --port 8000
-```
-
-- Health check: `http://127.0.0.1:8000/api/v1/health`
-- Swagger / OpenAPI docs: `http://127.0.0.1:8000/docs`
-
-## 5. Frontend Setup
-
-```bash
-cd frontend
-npm ci
-npm run typecheck
-npm run dev
-```
-
-- Frontend URL: `http://127.0.0.1:5173`
-- Vite proxies `/api` requests to `http://127.0.0.1:8000` (`frontend/vite.config.ts`).
-- Production build: `cd frontend && npm run build`
-
-## 6. Background Worker Setup (Automatic by Default)
-
-When the FastAPI backend starts, its lifespan manager automatically runs a single supervised background worker thread (`GAMUT_AUTO_WORKER=1` by default) that claims queued Lab/Upload jobs via `SELECT ... FOR UPDATE SKIP LOCKED`, executes the pinned Docker scanners, and stops gracefully on shutdown.
-
-No manual per-experiment worker command is required in normal local usage.
-
-For dedicated/external worker deployments (e.g., separate worker container or manual CLI execution), set `GAMUT_AUTO_WORKER=0` on the API server and run:
-
-```bash
-.venv/bin/gamut worker --experiment-id <ID>
-# Or process a single job and exit:
-.venv/bin/gamut worker --once
-```
-
-Stop an external worker cleanly with `Ctrl+C`.
-
-## 7. Complete Startup Sequence
-
-1. **PostgreSQL:** `docker compose up -d` -> verify with `docker exec gamut-postgres pg_isready -U gamut -d gamut`.
-2. **Backend (includes supervised background worker):** `.venv/bin/python -m uvicorn gamut.api.app:app --host 127.0.0.1 --port 8000` -> verify `http://127.0.0.1:8000/api/v1/health` and `http://127.0.0.1:8000/api/v1/worker/status`.
-3. **Frontend:** `cd frontend && npm run dev` -> open `http://127.0.0.1:5173`.
+- [Environment Variables](ENVIRONMENT_VARIABLES.md)
+- [Database Setup](DATABASE_SETUP.md)
+- [Scanner Setup](SCANNER_SETUP.md)
+- [Troubleshooting](TROUBLESHOOTING.md)
