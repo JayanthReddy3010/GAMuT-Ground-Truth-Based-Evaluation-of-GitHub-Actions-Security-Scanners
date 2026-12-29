@@ -45,6 +45,17 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component boundaries, lif
 
 GAMuT provides native launchers for **Windows PowerShell** (`x64`, Docker Desktop in Linux-container mode) and **Ubuntu Bash** (`x86_64`, Docker Engine + Compose v2). `ARM64` is currently unsupported due to `linux/amd64` pinned scanner images.
 
+> **Deployment Status:** GAMuT is currently configured for local Docker/Compose development and research execution (not yet deployed as a public hosted web service).
+
+**Clone Repository:**
+```bash
+git clone https://github.com/JayanthReddy3010/GAMuT-Ground-Truth-Based-Evaluation-of-GitHub-Actions-Security-Scanners.git
+cd GAMuT-Ground-Truth-Based-Evaluation-of-GitHub-Actions-Security-Scanners
+cp .env.example .env
+```
+
+> **Prerequisites for Direct CLI / Tests:** Running `pytest` directly requires `.env` (or `POSTGRES_PASSWORD`) to be configured, and invoking `uv` or `node` directly outside `./gamut.sh` requires their executables on `PATH`. Scanner images are built/provisioned locally from `docker/` and `scanners.lock` during `setup`.
+
 **Windows (Native PowerShell):**
 ```powershell
 .\gamut.ps1 setup
