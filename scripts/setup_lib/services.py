@@ -181,6 +181,40 @@ def _ensure_app_role(repo_root: Path) -> None:
         raise RuntimeError(f"Failed to configure role {app_user}: {proc.stderr}")
 
 
+def _worker_has_auth_error(worker_status: object) -> bool:
+    """Return True when worker status reports a database authentication failure."""
+    if not isinstance(worker_status, dict):
+        return False
+    err = str(worker_status.get("last_error") or "").lower()
+    return "password authentication failed" in err
+
+
+def verify_app_role_auth(repo_root: Path) -> None:
+    """Verify application-role (gamut_app) PostgreSQL authentication without exposing secrets."""
+    py = venv_python_path(repo_root)
+    if not py.is_file():
+        return
+    env = read_env_map(repo_root / ".env")
+    app_user = os.environ.get("GAMUT_APP_USER") or env.get("GAMUT_APP_USER", "gamut_app")
+    code = (
+        "from sqlalchemy import text\n"
+        "from gamut.db.engine import create_app_engine\n"
+        "eng = create_app_engine()\n"
+        "try:\n"
+        "    with eng.connect() as conn:\n"
+        "        conn.execute(text('SELECT 1')).scalar_one()\n"
+        "finally:\n"
+        "    eng.dispose()\n"
+    )
+    proc = subprocess.run([str(py), "-c", code], cwd=str(repo_root), capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Application database authentication failed for role '{app_user}'. "
+            "Verify GAMUT_APP_PASSWORD in .env matches PostgreSQL or run `./gamut.sh setup` "
+            "to synchronize the role password safely without resetting data."
+        )
+
+
 def seed_database_if_empty(repo_root: Path) -> bool:
     """Restore data/seed/gamut_seed.sql.gz if benchmark tables are empty. Returns True if seeded."""
     seed_gz = repo_root / "data" / "seed" / "gamut_seed.sql.gz"
@@ -328,6 +362,7 @@ def initialize_database(repo_root: Path) -> None:
     alembic_bin = str(venv_bin / f"alembic{ext}")
     _run_checked([gamut_bin, "db-ping"], repo_root, "Check .env PostgreSQL settings.")
     _ensure_app_role(repo_root)
+    verify_app_role_auth(repo_root)
     _run_checked([alembic_bin, "upgrade", "head"], repo_root, "Inspect alembic/versions/.")
     seed_database_if_empty(repo_root)
     _run_checked([gamut_bin, "sync-scanners"], repo_root, "Check scanners.lock and truth/.")
@@ -599,6 +634,8 @@ def get_backend_runtime_info(repo_root: Path) -> dict[str, object]:
             )
         elif isinstance(worker_status, dict) and worker_status.get("enabled") and not worker_status.get("alive"):
             stale_reason = "embedded background worker is not alive"
+        elif _worker_has_auth_error(worker_status):
+            stale_reason = "embedded background worker has database authentication error"
 
     return {
         "http_ok": http_ok,
@@ -691,6 +728,8 @@ def start_services(repo_root: Path, *, timeout_s: int = 30) -> None:
 def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 30) -> None:
     import json
 
+    verify_app_role_auth(repo_root)
+
     # Backend (and embedded auto-worker)
     be_pid_file = run_dir / "backend.pid"
     be_meta_file = run_dir / "backend.meta.json"
@@ -770,12 +809,12 @@ def _start_services_locked(repo_root: Path, run_dir: Path, *, timeout_s: int = 3
 
         worker_status = _http_json("http://127.0.0.1:8000/api/v1/worker/status") or {}
         auto_worker_on = env.get("GAMUT_AUTO_WORKER", "1").strip().lower() not in {"0", "false", "no", "off"}
-        if auto_worker_on and not worker_status.get("alive"):
+        if auto_worker_on and (not worker_status.get("alive") or _worker_has_auth_error(worker_status)):
             _terminate_pid_gracefully(proc.pid)
             be_pid_file.unlink(missing_ok=True)
             be_meta_file.unlink(missing_ok=True)
             raise RuntimeError(
-                f"Backend started (PID {proc.pid}) but embedded worker is not alive: {worker_status}; "
+                f"Backend started (PID {proc.pid}) but embedded worker failed health/auth check: {worker_status}; "
                 f"inspect {be_log_path}"
             )
         print(
