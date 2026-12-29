@@ -151,5 +151,5 @@ def test_lockfile_and_setup_build_input_hashes_match_and_storage_path_resolves()
     for name, spec in specs.items():
         assert spec.build_input_hash == setup_build_hash(_REPO_ROOT, name, lock_dict[name])
 
-    resolved = resolve_storage_path("/home/gjaya/gamut/data/cases/README.md")
+    resolved = resolve_storage_path(str(_REPO_ROOT / "data/cases/README.md"))
     assert resolved.is_file()

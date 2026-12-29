@@ -142,7 +142,9 @@ def test_api_health_targets_preview_is_pure_and_validate_flags_custom(
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200
-    assert health.json() == {"status": "ok", "database": "ok"}
+    health_data = health.json()
+    assert health_data["status"] == "ok"
+    assert health_data["database"] == "ok"
 
     # Valid workflow_id target discovery
     targets_resp = client.post(

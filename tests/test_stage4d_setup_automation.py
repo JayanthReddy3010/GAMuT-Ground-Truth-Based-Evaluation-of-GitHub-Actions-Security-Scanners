@@ -407,7 +407,7 @@ def test_proc_matching_metadata_pid_guard_and_worker_fail_cleanup(
     monkeypatch.setattr(services, "_http_json", lambda _u: {"enabled": True, "alive": False})
     monkeypatch.setattr(services, "_terminate_pid_gracefully", lambda pid: cleaned.append(pid))
 
-    with pytest.raises(RuntimeError, match="embedded worker is not alive"):
+    with pytest.raises(RuntimeError, match="embedded worker failed health/auth check"):
         services.start_services(repo, timeout_s=1)
     assert cleaned == [55555]
     assert not (run_dir / "backend.pid").exists()

@@ -597,7 +597,7 @@ def test_rag_numeric_claim_validation_and_scientific_integrity(
     with SessionLocal() as session:
         res = hybrid_search(
             session,
-            query="PostgreSQL database setup port 5433",
+            query="Search the docs for PostgreSQL database setup.",
             part="reference",
             dashboard_id="about",
             embedding_provider=fake_embed,
