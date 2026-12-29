@@ -121,9 +121,8 @@ gamut/
 ├── truth/                     # Capability matrix (capability.yaml) and rule mappings
 ├── data/                      # Bases, cases, cases_v2, corpus, audit, lab, probes, runs, schemas, seed, semgrep_rules
 ├── results/                   # Exported Part A/B metrics, validation, and provenance JSON artifacts
-├── paper/                     # Research paper materials
-├── docs/                      # Canonical user, architecture, methodology, API, and operations guides
-└── reports/                   # Accepted Part A and Part B scientific reports
+├── paper/                     # Verified paper tables (local manuscript/artifact ignored)
+└── docs/                      # Canonical user, architecture, methodology, API, and operations guides
 ```
 
 ---

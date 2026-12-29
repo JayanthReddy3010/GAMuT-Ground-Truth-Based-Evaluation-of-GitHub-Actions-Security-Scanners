@@ -46,3 +46,10 @@ Thumbs.db
 # Migrated runtime/staging ignores from public_release
 !src/gamut/db/sql/*.sql
 .gamut_run/
+
+# Local-only paper workspace & frozen archives
+/paper/artifact/
+/paper/manuscript/
+/paper/overleaf_final/
+/paper/*.zip
+/paper/*.tar.gz
