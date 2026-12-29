@@ -16,14 +16,36 @@ services:
       timeout: 5s
       retries: 5
 
+  db-init:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-gamut}
+      POSTGRES_USER: ${POSTGRES_USER:-gamut}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      GAMUT_APP_USER: ${GAMUT_APP_USER:-gamut_app}
+      GAMUT_APP_PASSWORD: ${GAMUT_APP_PASSWORD:?GAMUT_APP_PASSWORD is required}
+    command: ["python", "/app/scripts/prod_db_init.py"]
+    volumes:
+      - ./data:/app/data:ro
+    networks:
+      - gamut_internal
+
   api:
     build:
       context: .
       dockerfile: docker/backend.Dockerfile
     restart: unless-stopped
     depends_on:
-      postgres:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     environment:
       GAMUT_ENV: production
       GAMUT_AUTO_WORKER: "0"
@@ -42,7 +64,8 @@ services:
       GAMUT_AI_API_KEY: ${GAMUT_AI_API_KEY:-}
     volumes:
       - gamut_runs:/app/data/runs:ro
-      - gamut_data:/app/data:ro
+      - ./data:/app/data:ro
+      - gamut_uploads:/app/data/uploads
     networks:
       - gamut_internal
     healthcheck:
@@ -57,13 +80,14 @@ services:
       dockerfile: docker/backend.Dockerfile
     restart: unless-stopped
     depends_on:
-      postgres:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     # Worker requires Docker socket ONLY on this isolated worker service (never on public API).
     user: root
     command: ["gamut", "worker"]
     environment:
       GAMUT_ENV: production
+      TMPDIR: /tmp/gamut_worker_tmp
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:-gamut}
@@ -73,7 +97,9 @@ services:
       GAMUT_APP_PASSWORD: ${GAMUT_APP_PASSWORD:?GAMUT_APP_PASSWORD is required}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/gamut_worker_tmp:/tmp/gamut_worker_tmp
       - gamut_runs:/app/data/runs
+      - gamut_uploads:/app/data/uploads:ro
       - ./data/semgrep_rules:/app/data/semgrep_rules:ro
     networks:
       - gamut_internal
@@ -99,7 +125,7 @@ services:
 volumes:
   gamut_pgdata:
   gamut_runs:
-  gamut_data:
+  gamut_uploads:
 
 networks:
   gamut_internal:

@@ -6,11 +6,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates curl docker.io \
+      ca-certificates curl docker.io git \
     && rm -rf /var/lib/apt/lists/* \
     && pip install --no-cache-dir uv
 
-COPY pyproject.toml uv.lock alembic.ini scanners.lock ./
+COPY pyproject.toml uv.lock alembic.ini scanners.lock README.md ./
 COPY src ./src
 COPY alembic ./alembic
 COPY scripts ./scripts
