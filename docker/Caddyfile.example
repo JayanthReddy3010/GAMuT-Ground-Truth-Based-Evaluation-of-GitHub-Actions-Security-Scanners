@@ -1,0 +1,11 @@
+# Example Caddy reverse proxy for automatic Let's Encrypt HTTPS termination.
+# Replace gamut.example.com with your real domain pointing to the VPS.
+# Prerequisites: ports 80 and 443 open; `frontend` container listening on 127.0.0.1:8080.
+
+gamut.example.com {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

@@ -127,3 +127,50 @@ def test_scanner_build_docker_argv_rejects_unsafe_config() -> None:
     assert "--cap-drop=ALL" in argv
     assert "--security-opt=no-new-privileges" in argv
     assert "--pids-limit=128" in argv
+
+
+def test_proxy_forwarded_ip_isolates_visitor_rate_limits(
+    app_engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GAMUT_ENV", "production")
+    monkeypatch.setenv("GAMUT_API_TOKEN", "prod-secret-token-value-1234567890")
+    monkeypatch.setenv("GAMUT_CORS_ORIGINS", "https://gamut.example")
+    monkeypatch.setenv("GAMUT_AUTO_WORKER", "0")
+    monkeypatch.setenv("GAMUT_TRUST_PROXY_HEADERS", "1")
+    monkeypatch.setenv("GAMUT_WRITE_RATE_LIMIT_PER_MIN", "1")
+
+    prod_app = create_app()
+    prod_app.state.db_engine = app_engine
+    client = TestClient(prod_app)
+
+    r1 = client.post(
+        "/api/v1/mutations/preview",
+        json={},
+        headers={
+            "Authorization": "Bearer prod-secret-token-value-1234567890",
+            "X-Real-IP": "203.0.113.10",
+        },
+    )
+    assert r1.status_code == 422
+
+    # Same visitor hits rate limit
+    r1_dup = client.post(
+        "/api/v1/mutations/preview",
+        json={},
+        headers={
+            "Authorization": "Bearer prod-secret-token-value-1234567890",
+            "X-Real-IP": "203.0.113.10",
+        },
+    )
+    assert r1_dup.status_code == 429
+
+    # Different visitor IP has its own bucket
+    r2 = client.post(
+        "/api/v1/mutations/preview",
+        json={},
+        headers={
+            "Authorization": "Bearer prod-secret-token-value-1234567890",
+            "X-Real-IP": "203.0.113.20",
+        },
+    )
+    assert r2.status_code == 422

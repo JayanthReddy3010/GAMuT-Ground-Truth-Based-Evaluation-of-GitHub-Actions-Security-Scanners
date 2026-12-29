@@ -8,7 +8,7 @@
 
 1. **`postgres` (`pgvector/pgvector:pg16`):** Persistent `gamut_pgdata` volume with **no public host port**.
 2. **`db-init` (`docker/backend.Dockerfile` -> `scripts/prod_db_init.py`):** One-shot initializer that runs `alembic upgrade head`, creates/updates restricted role `gamut_app`, restores `data/seed/gamut_seed.sql.gz` **only if benchmark tables are empty**, and runs `gamut sync-scanners`.
-3. **`api` (`docker/backend.Dockerfile`):** Runs `uvicorn gamut.api.app:app` as non-root user `gamut` with `GAMUT_AUTO_WORKER=0`, writable `gamut_uploads:/app/data/uploads`, read-only `./data:/app/data:ro`, and **no Docker socket mount**.
+3. **`api` (`docker/backend.Dockerfile`):** Runs `uvicorn gamut.api.app:app` (`GAMUT_API_WORKERS=2`, `--proxy-headers`) as non-root user `gamut` with `GAMUT_AUTO_WORKER=0`, `GAMUT_TRUST_PROXY_HEADERS=1`, writable `gamut_uploads:/app/data/uploads`, read-only `./data:/app/data:ro`, and **no Docker socket mount**.
 4. **`worker` (`docker/backend.Dockerfile`):** Dedicated `gamut worker` service with isolated `/var/run/docker.sock`, `/tmp/gamut_worker_tmp:/tmp/gamut_worker_tmp` (`TMPDIR=/tmp/gamut_worker_tmp`), writable `gamut_runs`, and read-only `gamut_uploads` + `data/semgrep_rules`.
 5. **`frontend` (`docker/frontend.Dockerfile` + `docker/nginx/gamut.conf`):** Serves the compiled React/Vite SPA, adds security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), enforces `client_max_body_size 10m`, and reverse-proxies `/api/` to `api:8000`.
 
@@ -38,10 +38,6 @@
 
 ## 5. Firewall, TLS, Backup & Rollback
 
-- **Firewall & SSH:** Allow only `22/tcp` (key-only SSH, `PasswordAuthentication no`), `80/tcp`, and `443/tcp` via `ufw`; never expose `5432`, `5433`, `8000`, or the Docker daemon. Terminate TLS at a host reverse proxy (Caddy/Nginx + Let's Encrypt) forwarding to `127.0.0.1:8080`.
-- **Backup & Restore:**
-  ```bash
-  docker compose -f docker-compose.prod.yml exec -T postgres \
-    pg_dump -U "${POSTGRES_USER:-gamut}" -d "${POSTGRES_DB:-gamut}" -Fc > gamut_backup_$(date +%F).dump
-  ```
+- **Firewall & SSH:** Allow only `22/tcp` (key-only SSH, `PasswordAuthentication no`), `80/tcp`, and `443/tcp` via `ufw`; never expose `5432`, `5433`, `8000`, or the Docker daemon. Terminate TLS at a host reverse proxy (see `docker/Caddyfile.example` for automatic Let's Encrypt HTTPS forwarding to `127.0.0.1:8080`).
+- **Backup & Restore:** Run `./scripts/prod_backup.sh ./backups` before upgrades or resets (creates timestamped `pg_dump -Fc` + `.sha256`).
 - **Rollback:** Check out the previous verified Git commit (`git checkout <prev_sha>`), run `docker compose --env-file .env -f docker-compose.prod.yml up -d --build`, and restore the pre-upgrade `pg_dump` archive if schema migrations were applied.

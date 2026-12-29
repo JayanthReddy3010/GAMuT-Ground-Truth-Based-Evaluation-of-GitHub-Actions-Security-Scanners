@@ -124,3 +124,15 @@ def rate_limited_response() -> JSONResponse:
 def requires_write_auth(request: Request) -> bool:
     """Return True for mutating API endpoints under /api/."""
     return request.method.upper() in _MUTATING_METHODS and request.url.path.startswith("/api/")
+
+
+def resolve_client_ip(request: Request) -> str:
+    """Resolve client IP, honoring proxy headers only when GAMUT_TRUST_PROXY_HEADERS=1."""
+    if os.environ.get("GAMUT_TRUST_PROXY_HEADERS", "0").strip() in {"1", "true", "yes"}:
+        x_real_ip = request.headers.get("x-real-ip", "").strip()
+        if x_real_ip:
+            return x_real_ip
+        xff = request.headers.get("x-forwarded-for", "").strip()
+        if xff:
+            return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"

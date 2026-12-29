@@ -33,6 +33,7 @@ from gamut.security import (
     is_production_env,
     rate_limited_response,
     requires_write_auth,
+    resolve_client_ip,
     unauthorized_response,
     validate_production_security_config,
 )
@@ -80,7 +81,7 @@ def create_app() -> FastAPI:
     @application.middleware("http")
     async def security_and_rate_limit_middleware(request: Request, call_next: Any) -> Any:
         if requires_write_auth(request):
-            client_ip = request.client.host if request.client else "unknown"
+            client_ip = resolve_client_ip(request)
             if not write_limiter.allow(client_ip):
                 return rate_limited_response()
             tokens = get_configured_api_tokens()

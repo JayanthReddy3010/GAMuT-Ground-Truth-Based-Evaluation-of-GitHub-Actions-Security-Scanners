@@ -26,4 +26,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 USER gamut
 EXPOSE 8000
-CMD ["uvicorn", "gamut.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec uvicorn gamut.api.app:app --host 0.0.0.0 --port 8000 --workers ${GAMUT_API_WORKERS:-2} --proxy-headers --forwarded-allow-ips='*'"]
