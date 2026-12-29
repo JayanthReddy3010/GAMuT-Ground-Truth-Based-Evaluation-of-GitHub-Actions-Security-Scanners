@@ -89,7 +89,7 @@ export default function AiInsightsTab() {
     if (!res.ok) {
       if (res.status === 502 && !j?.error) {
         throw new Error(
-          "Backend API unreachable (HTTP 502 Bad Gateway). Ensure the FastAPI server is running on 127.0.0.1:8000.",
+          "Backend API unreachable (HTTP 502 Bad Gateway). Ensure the GAMuT API service is running.",
         );
       }
       if (j?.error?.code === "ai_provider_error") {

@@ -1,0 +1,106 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gamut}
+      POSTGRES_USER: ${POSTGRES_USER:-gamut}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - gamut_pgdata:/var/lib/postgresql/data
+    networks:
+      - gamut_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gamut} -d ${POSTGRES_DB:-gamut}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GAMUT_ENV: production
+      GAMUT_AUTO_WORKER: "0"
+      GAMUT_API_TOKEN: ${GAMUT_API_TOKEN:?GAMUT_API_TOKEN is required}
+      GAMUT_CORS_ORIGINS: ${GAMUT_CORS_ORIGINS:?GAMUT_CORS_ORIGINS is required}
+      GAMUT_WRITE_RATE_LIMIT_PER_MIN: ${GAMUT_WRITE_RATE_LIMIT_PER_MIN:-60}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-gamut}
+      POSTGRES_USER: ${POSTGRES_USER:-gamut}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      GAMUT_APP_USER: ${GAMUT_APP_USER:-gamut_app}
+      GAMUT_APP_PASSWORD: ${GAMUT_APP_PASSWORD:?GAMUT_APP_PASSWORD is required}
+      GAMUT_AI_PROVIDER: ${GAMUT_AI_PROVIDER:-}
+      GAMUT_AI_MODEL: ${GAMUT_AI_MODEL:-}
+      GAMUT_AI_API_KEY: ${GAMUT_AI_API_KEY:-}
+    volumes:
+      - gamut_runs:/app/data/runs:ro
+      - gamut_data:/app/data:ro
+    networks:
+      - gamut_internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Worker requires Docker socket ONLY on this isolated worker service (never on public API).
+    user: root
+    command: ["gamut", "worker"]
+    environment:
+      GAMUT_ENV: production
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-gamut}
+      POSTGRES_USER: ${POSTGRES_USER:-gamut}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      GAMUT_APP_USER: ${GAMUT_APP_USER:-gamut_app}
+      GAMUT_APP_PASSWORD: ${GAMUT_APP_PASSWORD:?GAMUT_APP_PASSWORD is required}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - gamut_runs:/app/data/runs
+      - ./data/semgrep_rules:/app/data/semgrep_rules:ro
+    networks:
+      - gamut_internal
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - gamut_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/api/v1/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  gamut_pgdata:
+  gamut_runs:
+  gamut_data:
+
+networks:
+  gamut_internal:
+    driver: bridge

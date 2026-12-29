@@ -97,6 +97,16 @@ def verify_image_digest(
     return ok
 
 
+def _validate_execution_config(cfg: ExecutionConfig) -> None:
+    """Enforce non-privileged, network-isolated, resource-bounded scanner execution settings."""
+    if cfg.network.strip().lower() != "none":
+        raise ValueError(f"Unsafe scanner container network '{cfg.network}'; must be 'none'")
+    if cfg.timeout_seconds <= 0 or cfg.timeout_seconds > 600:
+        raise ValueError(f"Invalid scanner timeout_seconds={cfg.timeout_seconds}; must be in 1..600")
+    if cfg.pids_limit <= 0 or cfg.pids_limit > 512:
+        raise ValueError(f"Invalid scanner pids_limit={cfg.pids_limit}; must be in 1..512")
+
+
 def build_docker_argv(
     *,
     spec: ScannerSpec,
@@ -107,6 +117,7 @@ def build_docker_argv(
     container_name: str | None = None,
 ) -> tuple[str, ...]:
     """Build a hardened, non-privileged `docker run` argument vector."""
+    _validate_execution_config(cfg)
     argv: list[str] = [
         "docker",
         "run",
